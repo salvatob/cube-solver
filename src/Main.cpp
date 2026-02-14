@@ -8,6 +8,6 @@ int main() {
     std::cout << "Hello World!" << std::endl;
 
 
-    auto s = State2::solved();
+    auto s = State2::initial();
     s.print();
 }
