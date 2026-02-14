@@ -56,6 +56,14 @@ public:
     constexpr static State2 initial();
     void print(std::ostream& os = std::cout) const;
     constexpr void RMove();
+    constexpr void UMove();
+    constexpr void FMove();
+    constexpr void R2Move();
+    constexpr void U2Move();
+    constexpr void F2Move();
+    constexpr void RpMove();
+    constexpr void UpMove();
+    constexpr void FpMove();
 };
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.
@@ -122,8 +130,90 @@ constexpr void State2::RMove() {
     auto temp1 = face(CubeFace::UP)[1];
     auto temp2 = face(CubeFace::UP)[3];
 
+    face(CubeFace::UP)[1] = face(CubeFace::FRONT)[1];
+    face(CubeFace::UP)[3] = face(CubeFace::FRONT)[3];
 
+    face(CubeFace::FRONT)[1] = face(CubeFace::DOWN)[1];
+    face(CubeFace::FRONT)[3] = face(CubeFace::DOWN)[3];
+
+    face(CubeFace::DOWN)[1] = face(CubeFace::BACK)[2];
+    face(CubeFace::DOWN)[3] = face(CubeFace::BACK)[0];
+
+    face(CubeFace::BACK)[2] = temp1;
+    face(CubeFace::BACK)[0] = temp2;
+
+    spinFace(face(CubeFace::RIGHT));
 }
 
+constexpr void State2::UMove() {
+    auto temp1 = face(CubeFace::LEFT)[0];
+    auto temp2 = face(CubeFace::LEFT)[1];
+
+    face(CubeFace::LEFT)[0] = face(CubeFace::FRONT)[0];
+    face(CubeFace::LEFT)[1] = face(CubeFace::FRONT)[1];
+
+    face(CubeFace::FRONT)[0] = face(CubeFace::RIGHT)[0];
+    face(CubeFace::FRONT)[1] = face(CubeFace::RIGHT)[1];
+
+    face(CubeFace::RIGHT)[0] = face(CubeFace::BACK)[0];
+    face(CubeFace::RIGHT)[1] = face(CubeFace::BACK)[1];
+
+    face(CubeFace::BACK)[0] = temp1;
+    face(CubeFace::BACK)[1] = temp2;
+
+    spinFace(face(CubeFace::UP));
+}
+
+constexpr void State2::FMove() {
+    auto temp1 = face(CubeFace::UP)[2];
+    auto temp2 = face(CubeFace::UP)[3];
+
+    face(CubeFace::UP)[2] = face(CubeFace::LEFT)[3];
+    face(CubeFace::UP)[3] = face(CubeFace::LEFT)[1];
+
+    face(CubeFace::LEFT)[3] = face(CubeFace::DOWN)[1];
+    face(CubeFace::LEFT)[1] = face(CubeFace::DOWN)[0];
+
+    face(CubeFace::DOWN)[1] = face(CubeFace::RIGHT)[0];
+    face(CubeFace::DOWN)[0] = face(CubeFace::RIGHT)[2];
+
+    face(CubeFace::RIGHT)[0] = temp1;
+    face(CubeFace::RIGHT)[2] = temp2;
+
+    spinFace(face(CubeFace::FRONT));
+}
+
+constexpr void State2::R2Move() {
+    RMove();
+    RMove();
+}
+
+constexpr void State2::U2Move() {
+    UMove();
+    UMove();
+}
+
+constexpr void State2::F2Move() {
+    FMove();
+    FMove();
+}
+
+constexpr void State2::RpMove() {
+    RMove();
+    RMove();
+    RMove();
+}
+
+constexpr void State2::UpMove() {
+    UMove();
+    UMove();
+    UMove();
+}
+
+constexpr void State2::FpMove() {
+    FMove();
+    FMove();
+    FMove();
+}
 
 #endif // CPPCLASS_STATE2_H

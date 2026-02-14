@@ -77,5 +77,6 @@ void State2::print(std::ostream &os) const {
     printShort(os, face(CubeFace::DOWN)[3]);
     os << "     ";
     os << std::endl;
+    os << std::endl;
 
 }
