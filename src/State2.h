@@ -12,6 +12,8 @@
 #include <ranges>
 #include <span>
 
+#include "Search.h"
+
 
 enum class CubeFace {
 // Ordering is VERY important
@@ -55,6 +57,9 @@ public:
     constexpr bool isSolved() const;
     constexpr static State2 initial();
     void print(std::ostream& os = std::cout) const;
+
+
+    constexpr void makeMove(Move m);
     constexpr void RMove();
     constexpr void UMove();
     constexpr void FMove();
@@ -118,6 +123,7 @@ constexpr bool State2::isSolved() const {
     return true;
 }
 
+/// Spins stickers on the selected face (not layer) clockwise
 constexpr void spinFace(State2::value_face2 face) {
     auto temp = face[0];
     face[0] = face[2];
@@ -216,4 +222,35 @@ constexpr void State2::FpMove() {
     FMove();
 }
 
+constexpr void State2::makeMove(Move m) {
+    switch (m) {
+        case Move::R:
+            RMove();
+            break;
+        case Move::R2:
+            R2Move();
+            break;
+        case Move::Rp:
+            RpMove();
+            break;
+        case Move::U:
+            UMove();
+            break;
+        case Move::U2:
+            U2Move();
+            break;
+        case Move::Up:
+            UpMove();
+            break;
+        case Move::F:
+            FMove();
+            break;
+        case Move::F2:
+            F2Move();
+            break;
+        case Move::Fp:
+            FpMove();
+            break;
+    }
+}
 #endif // CPPCLASS_STATE2_H
