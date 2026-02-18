@@ -35,11 +35,13 @@ enum class Color : std::uint8_t {
     O
 };
 
-enum class Move {
+enum class Move : std::uint8_t {
     R, R2, Rp,
     U, U2, Up,
-    F, F2, Fp,
+    F, F2, Fp
 };
+
+std::ostream& operator<<(std::ostream& os, const Move& m);
 
 
 /// Encapsulates a state of a 2x2 cube.
@@ -51,7 +53,7 @@ public:
     using const_face2 = std::span<const color_t, FACE_AREA>;
     using value_face2 = std::span<color_t, FACE_AREA>;
 
-    friend class Parser;
+    friend class CubeParser;
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 

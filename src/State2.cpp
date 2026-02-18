@@ -1,6 +1,8 @@
 
 #include "State2.h"
 
+#include <format>
+
 std::ostream& operator<<(std::ostream& os, Color c) {
     switch (c) {
         case Color::R:   return os << "Red";
@@ -13,6 +15,23 @@ std::ostream& operator<<(std::ostream& os, Color c) {
     return os << "Unknown";
 }
 
+
+std::ostream& operator<<(std::ostream& os, const Move& m) {
+    switch (m) {
+        case Move::R : return os << "R";
+        case Move::R2 : return os << "R2";
+        case Move::Rp : return os << "R'";
+        case Move::U : return os << "U";
+        case Move::U2 : return os << "U2";
+        case Move::Up : return os << "U'";
+        case Move::F : return os << "F";
+        case Move::F2 : return os << "F2";
+        case Move::Fp : return os << "F'";
+    }
+
+    throw std::invalid_argument("Printing of an unsupported Move value has been called");
+}
+
 std::ostream& printShort(std::ostream& os, Color c) {
     switch (c) {
         case Color::R:  return os << "R";
@@ -21,8 +40,8 @@ std::ostream& printShort(std::ostream& os, Color c) {
         case Color::O:  return os << "O";
         case Color::W:  return os << "W";
         case Color::Y:  return os << "Y";
+        default:        return os << "X";
     }
-    return os << "X";
 }
 
 

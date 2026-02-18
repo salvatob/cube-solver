@@ -4,12 +4,6 @@
 
 #include "../State2.h"
 
-
-template<typename Generator>
-concept Rubiks2x2MoveGenerator =
-    std::constructible_from<Generator, const State2&> &&
-    std::ranges::range<State2>;
-
 constexpr std::array<Move, 9> possibleMoves_ = {
     Move::R,
     Move::R2,
@@ -27,12 +21,18 @@ struct BFSState {
     std::vector<Move> moves;
 };
 
+template<typename Generator>
+concept Rubiks2x2MoveGenerator =
+    std::constructible_from<Generator, const BFSState&> &&
+    std::ranges::input_range<Generator>;
+
 
 class SimpleMoveGenerator {
 
     const BFSState &initial_;
     static constexpr size_t count_ = possibleMoves_.size();
     std::array<BFSState, count_> nextStates_;
+
 
 public:
     explicit SimpleMoveGenerator(const BFSState &state) : initial_(state) {
@@ -48,12 +48,14 @@ public:
     }
 
     auto begin() { return nextStates_.begin(); }
-    auto end() { return nextStates_.begin(); }
+    auto end() { return nextStates_.end(); }
     auto cbegin() const { return nextStates_.begin(); }
-    auto cend() const { return nextStates_.begin(); }
+    auto cend() const { return nextStates_.end(); }
     // WARNING: wanted to try warning comment
 
 };
+
+static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator>);
 
 
 #endif // CPPCLASS_MOVEGENERATOR_H

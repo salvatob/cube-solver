@@ -9,11 +9,9 @@
 
 
 
-template<Rubiks2x2MoveGenerator MoveGenerator>
+template<Rubiks2x2MoveGenerator>
 class BFSSolver {
     std::queue<BFSState> moveQueue_;
-
-    bool bfs(State2 &state2);
 
 public:
     std::vector<Move> solve(State2 state);
@@ -27,17 +25,18 @@ std::vector<Move> BFSSolver<MoveGenerator>::solve(State2 state) {
 
 
     size_t counter = 0;
-    for (auto&& nextState: MoveGenerator{state}) {
+    while (!moveQueue_.empty()) {
         BFSState currNode = std::move(moveQueue_.front());
         moveQueue_.pop();
 
-        for (auto& move : MoveGenerator{currNode}) {
+        for (auto& move : MoveGenerator(currNode)) {
 
-            std::cout << "Counter: " << counter++ << std::endl;
-            move.state.print();
-            if (move.isSolved())
+            // std::cout << "Counter: " << counter++ << "\n";
+            // move.state.print();
+            if (move.state.isSolved())
                 return move.moves;
 
+            moveQueue_.emplace(std::move(move));
 
         }
 
