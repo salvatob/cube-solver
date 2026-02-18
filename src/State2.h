@@ -6,13 +6,11 @@
 #define CPPCLASS_STATE2_H
 #include <algorithm>
 #include <array>
-#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <ranges>
 #include <span>
 
-#include "Search.h"
 
 
 enum class CubeFace {
@@ -36,6 +34,13 @@ enum class Color : std::uint8_t {
     B,
     O
 };
+
+enum class Move {
+    R, R2, Rp,
+    U, U2, Up,
+    F, F2, Fp,
+};
+
 
 /// Encapsulates a state of a 2x2 cube.
 class State2 {
