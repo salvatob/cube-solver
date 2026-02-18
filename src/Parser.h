@@ -1,14 +1,13 @@
-//
-// Created by tobia on 12-Feb-26.
-//
 
 #ifndef CPPCLASS_PARSER_H
 #define CPPCLASS_PARSER_H
+#include "State2.h"
 
 
-class Parser {
-    public:
-    
+class CubeParser {
+    static Color charToColor(char c);
+public:
+    static State2 parse(std::string_view input);
 };
 
 

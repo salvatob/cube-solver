@@ -46,8 +46,9 @@ public:
     using const_face2 = std::span<const color_t, FACE_AREA>;
     using value_face2 = std::span<color_t, FACE_AREA>;
 
+    friend class Parser;
 private:
-    [[maybe_unused]] std::array<color_t, NUM_OF_STICKERS> stickers_{};
+    std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
 public:
     constexpr State2();

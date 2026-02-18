@@ -2,34 +2,15 @@
 #include <iostream>
 #include <ostream>
 
+#include "Parser.h"
 #include "State2.h"
 
 int main() {
-    std::cout << "Hello World!" << std::endl;
 
 
-    auto s = State2::initial();
+    auto str = "YWWGBBRYOOGBYGRGROOYRWBWR";
+    std::cout << str << std::endl;
+    State2 s = CubeParser::parse(str);
+
     s.print();
-
-    s.RMove();
-    s.print();
-
-    s.UMove();
-    s.print();
-
-    s.RpMove();
-    s.print();
-
-    s.UpMove();
-    s.print();
-
-    //
-    // s.R2Move();
-    // s.F2Move();
-    // s.R2Move();
-    // s.F2Move();
-    // s.R2Move();
-    // s.F2Move();
-    //
-    // s.print();
 }
