@@ -8,10 +8,6 @@
 #include "MoveGenerator.h"
 
 
-struct BFSState {
-    const State2 state;
-    const std::vector<Move> moves;
-};
 
 template<Rubiks2x2MoveGenerator MoveGenerator>
 class BFSSolver {
@@ -24,24 +20,27 @@ public:
 };
 
 
-template<Rubiks2x2MoveGenerator MoveGenerator>
-bool BFSSolver<MoveGenerator>::bfs(State2 &state) {
-    if (state.isSolved()) return true;
-
-    for (auto&& nextState: MoveGenerator{state}) {
-
-    }
-    return false;
-}
 
 template<Rubiks2x2MoveGenerator MoveGenerator>
 std::vector<Move> BFSSolver<MoveGenerator>::solve(State2 state) {
     moveQueue_.emplace(state); // set initial state
 
-    while (!moveQueue_.empty()) {
-        for (auto errlist: _sys_errlist) {
+
+    size_t counter = 0;
+    for (auto&& nextState: MoveGenerator{state}) {
+        BFSState currNode = std::move(moveQueue_.front());
+        moveQueue_.pop();
+
+        for (auto& move : MoveGenerator{currNode}) {
+
+            std::cout << "Counter: " << counter++ << std::endl;
+            move.state.print();
+            if (move.isSolved())
+                return move.moves;
+
 
         }
+
     }
 
     return {};

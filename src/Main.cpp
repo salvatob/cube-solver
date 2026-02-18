@@ -5,6 +5,13 @@
 #include "Parser.h"
 #include "State2.h"
 
+void trySearch() {
+
+
+
+}
+
+
 int main() {
 
 
