@@ -10,12 +10,12 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(benchmark)
 
-add_executable(final_project_bench
+add_executable( CubeBenchmarks
         SearchBench.cpp
 )
 
-target_link_libraries(final_project_bench
+target_link_libraries( CubeBenchmarks
         PRIVATE
-        final_project_lib
+        cube_solver_lib
         benchmark::benchmark
 )
