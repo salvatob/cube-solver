@@ -23,21 +23,15 @@ template<Rubiks2x2MoveGenerator MoveGenerator>
 std::vector<Move> BFSSolver<MoveGenerator>::solve(State2 state) {
     moveQueue_.emplace(state); // set initial state
 
-
-    size_t counter = 0;
     while (!moveQueue_.empty()) {
-        BFSState currNode = std::move(moveQueue_.front());
+        BFSState currState = std::move(moveQueue_.front());
         moveQueue_.pop();
 
-        for (auto& move : MoveGenerator(currNode)) {
+        for (auto& nextState : MoveGenerator(currState)) {
+            if (nextState.state.isSolved())
+                return nextState.moves;
 
-            // std::cout << "Counter: " << counter++ << "\n";
-            // move.state.print();
-            if (move.state.isSolved())
-                return move.moves;
-
-            moveQueue_.emplace(std::move(move));
-
+            moveQueue_.emplace(std::move(nextState));
         }
 
     }
