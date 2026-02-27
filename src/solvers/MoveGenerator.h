@@ -9,10 +9,13 @@ struct BFSState {
     std::vector<Move> moves;
 };
 
+
+/// Represents a class, that is able to generate new states from an initial one
 template<typename Generator>
 concept Rubiks2x2MoveGenerator =
     std::constructible_from<Generator, const BFSState&> &&
-    std::ranges::input_range<Generator>;
+    std::ranges::input_range<Generator> &&
+    std::same_as<std::ranges::range_value_t<Generator>, BFSState>;
 
 
 class SimpleMoveGenerator {
