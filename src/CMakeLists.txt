@@ -1,5 +1,4 @@
-add_executable( CubeSolver
-        Main.cpp
+add_library( cube_solver_lib
         Parser.cpp
         Parser.h
         State2.cpp
@@ -9,3 +8,10 @@ add_executable( CubeSolver
         solvers/MoveGenerator.h
         Move.h
 )
+
+#target_include_directories(cube_solver_lib
+#        PUBLIC
+#        ${CMAKE_CURRENT_SOURCE_DIR}
+#)
+
+target_compile_features(cube_solver_lib PUBLIC cxx_std_23)

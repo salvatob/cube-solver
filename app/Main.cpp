@@ -2,9 +2,9 @@
 #include <iostream>
 #include <ostream>
 
-#include "Parser.h"
-#include "State2.h"
-#include "solvers/BFSSolver.h"
+#include "../src/Parser.h"
+#include "../src/State2.h"
+#include "../src/solvers/BFSSolver.h"
 
 void trySearch() {
     auto initial = State2::initial();
@@ -36,8 +36,8 @@ int main() {
     // checkFilteredMoveLookup();
     // return 0;
 
-    // auto str = "YYROBYBWBGRWWGBYOOGOGRWR";
-    auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
+    auto str = "YYROBYBWBGRWWGBYOOGOGRWR";
+    // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
     std::cout << str << std::endl;
     State2 s = CubeParser::parse(str);
     s.print();
