@@ -7,4 +7,5 @@ add_executable( CubeSolver
         solvers/BFSSolver.cpp
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
+        Move.h
 )

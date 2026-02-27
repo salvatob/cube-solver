@@ -49,4 +49,51 @@ public:
 static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator>);
 
 
+
+class SmartMoveGenerator {
+    const BFSState &initial_;
+    std::vector<BFSState> nextStates_;
+
+    void initiateNextStates();
+    std::span<const Move> getPossibleMoves();
+
+public:
+    explicit SmartMoveGenerator(const BFSState &state);
+
+    auto begin() { return nextStates_.begin(); }
+    auto end() { return nextStates_.end(); }
+    auto cbegin() const { return nextStates_.begin(); }
+    auto cend() const { return nextStates_.end(); }
+};
+
+
+inline std::span<const Move> SmartMoveGenerator::getPossibleMoves() {
+    if (initial_.moves.empty())
+        return POSSIBLE_MOVES;
+
+    const CubeFace lastMoveLayer = layer(initial_.moves.back());
+
+    return filteredMovesLookup(lastMoveLayer);
+}
+
+inline void SmartMoveGenerator::initiateNextStates() {
+    const auto possibleMoves = getPossibleMoves();
+
+    for (auto move : possibleMoves) {
+        auto newState = initial_.state;
+        newState.makeMove(move);
+        auto newMoves = initial_.moves;
+        newMoves.push_back(move);
+
+        nextStates_.emplace_back( newState, std::move(newMoves));
+    }
+}
+
+
+inline SmartMoveGenerator::SmartMoveGenerator(const BFSState &state) : initial_(state) {
+    initiateNextStates();
+}
+
+static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator>);
+
 #endif // CPPCLASS_MOVEGENERATOR_H
