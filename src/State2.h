@@ -11,35 +11,8 @@
 #include <ranges>
 #include <span>
 
+#include "Move.h"
 
-
-enum class CubeFace {
-// Ordering is VERY important
-    UP = 0,
-    LEFT,
-    FRONT,
-    RIGHT,
-    BACK,
-    DOWN
-};
-
-
-
-enum class Color : std::uint8_t {
-    UNKNOWN = 0,
-    R,
-    G,
-    W,
-    Y,
-    B,
-    O
-};
-
-enum class Move : std::uint8_t {
-    R, R2, Rp,
-    U, U2, Up,
-    F, F2, Fp
-};
 
 std::ostream& operator<<(std::ostream& os, const Move& m);
 
