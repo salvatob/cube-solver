@@ -1,6 +1,7 @@
 
 #ifndef CPPCLASS_MOVE_H
 #define CPPCLASS_MOVE_H
+#include <assert.h>
 #include <cstdint>
 #include <vector>
 
@@ -25,6 +26,11 @@ enum class Color : std::uint8_t {
     O
 };
 
+constexpr Color bitsToColor(size_t bits) {
+    assert(bits < 7);
+    return static_cast<Color>(bits);
+}
+
 enum class Move : std::uint8_t {
     R, R2, Rp,
     U, U2, Up,
@@ -32,7 +38,7 @@ enum class Move : std::uint8_t {
 };
 
 
-constexpr std::array<Move, 9> POSSIBLE_MOVES = {
+constexpr std::array POSSIBLE_MOVES = {
     Move::R,
     Move::R2,
     Move::Rp,

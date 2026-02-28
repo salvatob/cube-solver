@@ -7,6 +7,8 @@ add_library( cube_solver_lib
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
         Move.h
+        NCState.h
+        NCState.cpp
 )
 
 #target_include_directories(cube_solver_lib

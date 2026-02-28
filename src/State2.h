@@ -16,7 +16,6 @@
 
 std::ostream& operator<<(std::ostream& os, const Move& m);
 
-
 /// Encapsulates a state of a 2x2 cube.
 class State2 {
 public:
@@ -27,6 +26,7 @@ public:
     using value_face2 = std::span<color_t, FACE_AREA>;
 
     friend class CubeParser;
+    friend class NCState;
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
