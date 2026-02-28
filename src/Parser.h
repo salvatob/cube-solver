@@ -1,13 +1,13 @@
 
 #ifndef CPPCLASS_PARSER_H
 #define CPPCLASS_PARSER_H
-#include "State2.h"
+#include "state/Simple2x2State.h"
 
 
 class CubeParser {
     static Color charToColor(char c);
 public:
-    static State2 parse(std::string_view input);
+    static Simple2x2State parse(std::string_view input);
 };
 
 

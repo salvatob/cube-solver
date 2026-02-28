@@ -4,27 +4,27 @@
 #include <vector>
 
 
-#include "../State2.h"
+#include "../state/Simple2x2State.h"
 #include "MoveGenerator.h"
 
 
 
 template<Rubiks2x2MoveGenerator>
 class BFSSolver {
-    std::queue<BFSState> moveQueue_;
+    std::queue<BFSNode> moveQueue_;
 
 public:
-    std::vector<Move> solve(State2 state);
+    std::vector<Move> solve(Simple2x2State state);
 };
 
 
 
 template<Rubiks2x2MoveGenerator MoveGenerator>
-std::vector<Move> BFSSolver<MoveGenerator>::solve(State2 state) {
+std::vector<Move> BFSSolver<MoveGenerator>::solve(Simple2x2State state) {
     moveQueue_.emplace(state); // set initial state
 
     while (!moveQueue_.empty()) {
-        BFSState currState = std::move(moveQueue_.front());
+        BFSNode currState = std::move(moveQueue_.front());
         moveQueue_.pop();
 
         for (auto& nextState : MoveGenerator(currState)) {

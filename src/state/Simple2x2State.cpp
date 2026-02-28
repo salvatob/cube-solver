@@ -1,5 +1,5 @@
 
-#include "State2.h"
+#include "Simple2x2State.h"
 
 #include <format>
 
@@ -46,7 +46,7 @@ std::ostream& printShort(std::ostream& os, Color c) {
 
 
 
-void State2::print(std::ostream &os) const {
+void Simple2x2State::print(std::ostream &os) const {
     os << "   ";
     printShort(os, face(CubeFace::UP)[0]);
     printShort(os, face(CubeFace::UP)[1]);

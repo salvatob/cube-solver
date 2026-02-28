@@ -18,7 +18,7 @@ std::ostream& operator<<(std::ostream& os, const Move& m);
 
 
 /// Encapsulates a state of a 2x2 cube.
-class State2 {
+class Simple2x2State {
 public:
     constexpr static size_t NUM_OF_STICKERS = 6*2*2;
     constexpr static size_t FACE_AREA = 2*2;
@@ -31,12 +31,12 @@ private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
 public:
-    constexpr State2();
+    constexpr Simple2x2State();
     constexpr const_face2 face(CubeFace f) const;
     constexpr value_face2 face(CubeFace f);
 
     constexpr bool isSolved() const;
-    constexpr static State2 initial();
+    constexpr static Simple2x2State initial();
     void print(std::ostream& os = std::cout) const;
 
 
@@ -53,18 +53,18 @@ public:
 };
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.
-/// For a predefined correctly colored cube, see
-constexpr State2::State2() = default;
+/// For a predefined correctly colored cube, see State2::initial()
+constexpr Simple2x2State::Simple2x2State() = default;
 
-constexpr void setFace(State2::value_face2 face, Color c) {
+constexpr void setFace(Simple2x2State::value_face2 face, Color c) {
     std::ranges::for_each(face,
         [c](auto& r){r=c;}
     );
 }
 
 /// Initial state of a solved 2x2 sube.
-constexpr State2 State2::initial() {
-    State2 state;
+constexpr Simple2x2State Simple2x2State::initial() {
+    Simple2x2State state;
     setFace(state.face(CubeFace::UP), Color::Y);
     setFace(state.face(CubeFace::LEFT), Color::G);
     setFace(state.face(CubeFace::FRONT), Color::O);
@@ -76,25 +76,25 @@ constexpr State2 State2::initial() {
 }
 
 /// Returns a read-only span of a selected face.
-constexpr State2::const_face2 State2::face(CubeFace f) const {
+constexpr Simple2x2State::const_face2 Simple2x2State::face(CubeFace f) const {
     auto offset = static_cast<size_t>(f);
     return const_face2(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
 /// Returns a read-write span of a selected face.
-constexpr State2::value_face2 State2::face(CubeFace f) {
+constexpr Simple2x2State::value_face2 Simple2x2State::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
     return value_face2(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
-constexpr bool faceIsSolved(State2::const_face2 f) {
+constexpr bool faceIsSolved(Simple2x2State::const_face2 f) {
     return std::ranges::all_of(f,
         [f](auto s) -> bool {return s==f[0];}
     );
 }
 
 /// Determines, whether each face of the cube has stickers of the same color.
-constexpr bool State2::isSolved() const {
+constexpr bool Simple2x2State::isSolved() const {
     if (!faceIsSolved(face(CubeFace::UP))) return false;
     if (!faceIsSolved(face(CubeFace::DOWN))) return false;
     if (!faceIsSolved(face(CubeFace::LEFT))) return false;
@@ -105,7 +105,7 @@ constexpr bool State2::isSolved() const {
 }
 
 /// Spins stickers on the selected face (not layer) clockwise
-constexpr void spinFace(State2::value_face2 face) {
+constexpr void spinFace(Simple2x2State::value_face2 face) {
     auto temp = face[0];
     face[0] = face[2];
     face[2] = face[3];
@@ -113,7 +113,7 @@ constexpr void spinFace(State2::value_face2 face) {
     face[1] = temp;
 }
 
-constexpr void State2::RMove() {
+constexpr void Simple2x2State::RMove() {
     auto temp1 = face(CubeFace::UP)[1];
     auto temp2 = face(CubeFace::UP)[3];
 
@@ -132,7 +132,7 @@ constexpr void State2::RMove() {
     spinFace(face(CubeFace::RIGHT));
 }
 
-constexpr void State2::UMove() {
+constexpr void Simple2x2State::UMove() {
     auto temp1 = face(CubeFace::LEFT)[0];
     auto temp2 = face(CubeFace::LEFT)[1];
 
@@ -151,7 +151,7 @@ constexpr void State2::UMove() {
     spinFace(face(CubeFace::UP));
 }
 
-constexpr void State2::FMove() {
+constexpr void Simple2x2State::FMove() {
     auto temp1 = face(CubeFace::UP)[2];
     auto temp2 = face(CubeFace::UP)[3];
 
@@ -170,40 +170,40 @@ constexpr void State2::FMove() {
     spinFace(face(CubeFace::FRONT));
 }
 
-constexpr void State2::R2Move() {
+constexpr void Simple2x2State::R2Move() {
     RMove();
     RMove();
 }
 
-constexpr void State2::U2Move() {
+constexpr void Simple2x2State::U2Move() {
     UMove();
     UMove();
 }
 
-constexpr void State2::F2Move() {
+constexpr void Simple2x2State::F2Move() {
     FMove();
     FMove();
 }
 
-constexpr void State2::RpMove() {
+constexpr void Simple2x2State::RpMove() {
     RMove();
     RMove();
     RMove();
 }
 
-constexpr void State2::UpMove() {
+constexpr void Simple2x2State::UpMove() {
     UMove();
     UMove();
     UMove();
 }
 
-constexpr void State2::FpMove() {
+constexpr void Simple2x2State::FpMove() {
     FMove();
     FMove();
     FMove();
 }
 
-constexpr void State2::makeMove(Move m) {
+constexpr void Simple2x2State::makeMove(Move m) {
     switch (m) {
         case Move::R:
             RMove();
