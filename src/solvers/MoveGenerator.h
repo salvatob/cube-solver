@@ -2,7 +2,7 @@
 #ifndef CPPCLASS_MOVEGENERATOR_H
 #define CPPCLASS_MOVEGENERATOR_H
 
-
+#include "../state/Simple2x2State.h"
 
 template<State2x2 State>
 struct BFSNode {
@@ -12,22 +12,33 @@ struct BFSNode {
 
 
 /// Represents a class, that is able to generate new states from an initial one
-template<typename Generator, typename  State>
+template<typename Generator, typename State>
 concept Rubiks2x2MoveGenerator =
     State2x2<State> &&
-    std::constructible_from<Generator, const BFSNode<State>&> &&
+    std::constructible_from<
+        Generator,
+        const BFSNode<State>&
+        > &&
     std::ranges::input_range<Generator> &&
     std::same_as<std::ranges::range_value_t<Generator>, BFSNode<State>>;
         // std::convertible_to<std::ranges::range_reference_t<Generator>,BFSNode<State>>
 
+
+
 template<State2x2 StateType>
 class SimpleMoveGenerator {
+public:
+    using state_type = StateType;
+
+private:
     const BFSNode<StateType> &initial_;
     static constexpr size_t count_ = POSSIBLE_MOVES.size();
     std::array<BFSNode<StateType>, count_> nextStates_;
 
 
 public:
+
+
     explicit SimpleMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
         for (int i = 0; i < count_; ++i) {
             Move move = POSSIBLE_MOVES[i];
@@ -48,7 +59,7 @@ public:
 
 };
 
-// static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<State2>>);
+static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<Simple2x2State>, Simple2x2State>);
 
 
 template<State2x2 StateType>

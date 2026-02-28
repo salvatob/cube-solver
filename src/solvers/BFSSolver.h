@@ -9,9 +9,9 @@
 
 
 
-template<Rubiks2x2MoveGenerator>
+template<Rubiks2x2MoveGenerator<Simple2x2State>, State2x2 Simple2x2State>
 class BFSSolver {
-    std::queue<BFSNode> moveQueue_;
+    std::queue<BFSNode<Simple2x2State>> moveQueue_;
 
 public:
     std::vector<Move> solve(Simple2x2State state);
