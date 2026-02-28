@@ -9,18 +9,18 @@
 
 
 
-template<Rubiks2x2MoveGenerator<Simple2x2State>, State2x2 Simple2x2State>
+template<Rubiks2x2MoveGenerator Generator>
 class BFSSolver {
-    std::queue<BFSNode<Simple2x2State>> moveQueue_;
+    std::queue<BFSNode<typename Generator::state_type>> moveQueue_;
 
 public:
-    std::vector<Move> solve(Simple2x2State state);
+    std::vector<Move> solve(Generator::state_type state);
 };
 
 
 
 template<Rubiks2x2MoveGenerator MoveGenerator>
-std::vector<Move> BFSSolver<MoveGenerator>::solve(Simple2x2State state) {
+std::vector<Move> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_type state) {
     moveQueue_.emplace(state); // set initial state
 
     while (!moveQueue_.empty()) {

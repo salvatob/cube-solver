@@ -12,16 +12,20 @@ struct BFSNode {
 
 
 /// Represents a class, that is able to generate new states from an initial one
-template<typename Generator, typename State>
+template<typename Generator>
 concept Rubiks2x2MoveGenerator =
-    State2x2<State> &&
+    requires {
+    typename Generator::state_type;
+    } &&
     std::constructible_from<
         Generator,
-        const BFSNode<State>&
+        const BFSNode<typename Generator::state_type>&
         > &&
     std::ranges::input_range<Generator> &&
-    std::same_as<std::ranges::range_value_t<Generator>, BFSNode<State>>;
-        // std::convertible_to<std::ranges::range_reference_t<Generator>,BFSNode<State>>
+    std::same_as<
+        std::ranges::range_value_t<Generator>,
+        BFSNode<typename Generator::state_type>
+    >;
 
 
 
@@ -59,11 +63,15 @@ public:
 
 };
 
-static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<Simple2x2State>, Simple2x2State>);
+static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<Simple2x2State>>);
 
 
 template<State2x2 StateType>
 class SmartMoveGenerator {
+public:
+    using state_type = StateType;
+
+private:
     const BFSNode<StateType> &initial_;
     std::vector<BFSNode<StateType>> nextStates_;
 
@@ -106,10 +114,10 @@ void SmartMoveGenerator<StateType>::initiateNextStates() {
 
 
 template<State2x2 StateType>
-SmartMoveGenerator<StateType>::SmartMoveGenerator(const BFSNode &state) : initial_(state) {
+SmartMoveGenerator<StateType>::SmartMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
     initiateNextStates();
 }
 
-static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator>);
+static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator<Simple2x2State>>);
 
 #endif // CPPCLASS_MOVEGENERATOR_H
