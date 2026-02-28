@@ -4,6 +4,7 @@
 
 #include "../src/Parser.h"
 #include "../src/State2.h"
+#include "../src/NCState.h"
 #include "../src/solvers/BFSSolver.h"
 
 void trySearch() {
@@ -30,11 +31,26 @@ void checkFilteredMoveLookup() {
     }
 }
 
+void testNCState() {
+    State2 empty;
+
+    empty.face(CubeFace::UP)[0] = Color::B;
+    empty.face(CubeFace::UP)[1] = Color::R;
+    empty.face(CubeFace::LEFT)[2] = Color::W;
+
+    empty.print();
+
+    NCState s(empty);
+
+    s.print();
+}
+
 int main() {
     // trySearch();
 
     // checkFilteredMoveLookup();
-    // return 0;
+    testNCState();
+    return 0;
 
     auto str = "YYROBYBWBGRWWGBYOOGOGRWR";
     // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
