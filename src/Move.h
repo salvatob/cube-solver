@@ -37,6 +37,13 @@ enum class Move : std::uint8_t {
     F, F2, Fp
 };
 
+enum class RotationMove : std::uint8_t {
+    X, X2, Xp,
+    Y, Y2, Yp,
+    Z, Z2, Zp,
+    Identity
+};
+
 
 constexpr std::array POSSIBLE_MOVES = {
     Move::R,

@@ -45,18 +45,41 @@ void testNCState() {
     s.print();
 }
 
+void testNormalization() {
+    auto str = "WYRGRBYBWOYBYRWWGGGOROBO";
+    // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
+    // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
+    // std::cout << str << std::endl;
+    State2 s = CubeParser::parse(str);
+    // State2 s = State2::initial();
+    s.print();
+    std::cout << s.isNormalized() << std::endl;
+    s.normalize();
+    s.print();
+    std::cout << s.isNormalized() << std::endl;
+}
+
 int main() {
+
+    testNormalization();
+    return 0;
     // trySearch();
 
     // checkFilteredMoveLookup();
-    testNCState();
-    return 0;
+    // testNCState();
+    // return 0;
 
-    auto str = "YYROBYBWBGRWWGBYOOGOGRWR";
+    auto str = "GORRWBOOWYBOBYWYGRGBWGYR";
+    // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
     // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
     std::cout << str << std::endl;
-    State2 s = CubeParser::parse(str);
-    s.print();
+    // State2 s = CubeParser::parse(str);
+    State2 s = State2::initial();
+
+    // s.print();
+    // s.rotateZ();
+    // s.print();
+    return 0;
 
     BFSSolver<SmartMoveGenerator> solver;
     // BFSSolver<SimpleMoveGenerator> solver;

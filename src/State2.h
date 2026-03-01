@@ -1,7 +1,3 @@
-//
-// Created by tobia on 12-Feb-26.
-//
-
 #ifndef CPPCLASS_STATE2_H
 #define CPPCLASS_STATE2_H
 #include <algorithm>
@@ -30,15 +26,19 @@ public:
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
+    constexpr void spinFace(CubeFace face);
+
 public:
     constexpr State2();
     constexpr const_face2 face(CubeFace f) const;
     constexpr value_face2 face(CubeFace f);
 
-    constexpr bool isSolved() const;
     constexpr static State2 initial();
     void print(std::ostream& os = std::cout) const;
 
+    constexpr bool isSolved() const;
+    bool isNormalized() const;
+    void normalize();
 
     constexpr void makeMove(Move m);
     constexpr void RMove();
@@ -50,6 +50,18 @@ public:
     constexpr void RpMove();
     constexpr void UpMove();
     constexpr void FpMove();
+
+    void makeRotation(RotationMove r);
+    void rotateX();
+    void rotateX2();
+    void rotateXp();
+    void rotateY();
+    void rotateY2();
+    void rotateYp();
+    void rotateZ();
+    void rotateZ2();
+    void rotateZp();
+
 };
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.
@@ -65,12 +77,12 @@ constexpr void setFace(State2::value_face2 face, Color c) {
 /// Initial state of a solved 2x2 sube.
 constexpr State2 State2::initial() {
     State2 state;
-    setFace(state.face(CubeFace::UP), Color::Y);
-    setFace(state.face(CubeFace::LEFT), Color::G);
-    setFace(state.face(CubeFace::FRONT), Color::O);
-    setFace(state.face(CubeFace::RIGHT), Color::B);
-    setFace(state.face(CubeFace::BACK), Color::R);
-    setFace(state.face(CubeFace::DOWN), Color::W);
+    setFace(state.face(CubeFace::UP), Color::W);
+    setFace(state.face(CubeFace::LEFT), Color::O);
+    setFace(state.face(CubeFace::FRONT), Color::G);
+    setFace(state.face(CubeFace::RIGHT), Color::R);
+    setFace(state.face(CubeFace::BACK), Color::B);
+    setFace(state.face(CubeFace::DOWN), Color::Y);
 
     return state;
 }
@@ -105,12 +117,13 @@ constexpr bool State2::isSolved() const {
 }
 
 /// Spins stickers on the selected face (not layer) clockwise
-constexpr void spinFace(State2::value_face2 face) {
-    auto temp = face[0];
-    face[0] = face[2];
-    face[2] = face[3];
-    face[3] = face[1];
-    face[1] = temp;
+constexpr void State2::spinFace(CubeFace faceName) {
+    value_face2 faceStickers = face(faceName);
+    auto temp = faceStickers[0];
+    faceStickers[0] = faceStickers[2];
+    faceStickers[2] = faceStickers[3];
+    faceStickers[3] = faceStickers[1];
+    faceStickers[1] = temp;
 }
 
 constexpr void State2::RMove() {
@@ -129,7 +142,7 @@ constexpr void State2::RMove() {
     face(CubeFace::BACK)[2] = temp1;
     face(CubeFace::BACK)[0] = temp2;
 
-    spinFace(face(CubeFace::RIGHT));
+    spinFace(CubeFace::RIGHT);
 }
 
 constexpr void State2::UMove() {
@@ -148,7 +161,7 @@ constexpr void State2::UMove() {
     face(CubeFace::BACK)[0] = temp1;
     face(CubeFace::BACK)[1] = temp2;
 
-    spinFace(face(CubeFace::UP));
+    spinFace(CubeFace::UP);
 }
 
 constexpr void State2::FMove() {
@@ -167,7 +180,7 @@ constexpr void State2::FMove() {
     face(CubeFace::RIGHT)[0] = temp1;
     face(CubeFace::RIGHT)[2] = temp2;
 
-    spinFace(face(CubeFace::FRONT));
+    spinFace(CubeFace::FRONT);
 }
 
 constexpr void State2::R2Move() {
