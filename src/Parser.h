@@ -1,7 +1,7 @@
 
 #ifndef CPPCLASS_PARSER_H
 #define CPPCLASS_PARSER_H
-#include "state/Simple2x2State.h"
+#include "state/State2.h"
 
 
 class CubeParser {

@@ -3,8 +3,8 @@
 #include <ostream>
 
 #include "../src/Parser.h"
-#include "../src/NCState.h"
 #include "../src/solvers/BFSSolver.h"
+#include "../src/state/NCState.h"
 #include "../src/state/State2.h"
 
 void trySearch() {

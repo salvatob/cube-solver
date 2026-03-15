@@ -1,5 +1,5 @@
 
-#include "Simple2x2State.h"
+#include "State2.h"
 
 #include <format>
 void State2::rotateY() {
