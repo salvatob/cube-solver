@@ -7,7 +7,7 @@
 class CubeParser {
     static Color charToColor(char c);
 public:
-    static Simple2x2State parse(std::string_view input);
+    static State2 parse(std::string_view input);
 };
 
 

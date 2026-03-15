@@ -5,10 +5,10 @@
 #include "../src/Parser.h"
 #include "../src/NCState.h"
 #include "../src/solvers/BFSSolver.h"
-#include "../src/state/Simple2x2State.h"
+#include "../src/state/State2.h"
 
 void trySearch() {
-    auto initial = Simple2x2State::initial();
+    auto initial = State2::initial();
     BFSNode currNode = {initial};
 
     auto moves = SimpleMoveGenerator(currNode);
@@ -80,7 +80,7 @@ int main() {
     // s.rotateZ();
     // s.print();
     return 0;
-    Simple2x2State s = CubeParser::parse(str);
+    State2 s = CubeParser::parse(str);
     s.print();
 
     BFSSolver<SmartMoveGenerator> solver;

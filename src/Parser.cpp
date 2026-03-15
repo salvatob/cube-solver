@@ -18,19 +18,19 @@ Color CubeParser::charToColor(char c) {
 }
 
 
-Simple2x2State CubeParser::parse(std::string_view input) {
-    if (input.length() != Simple2x2State::NUM_OF_STICKERS)
+State2 CubeParser::parse(std::string_view input) {
+    if (input.length() != State2::NUM_OF_STICKERS)
         throw std::invalid_argument(
             std::format(
                 "Provided color string for 2x2 cube should have {} characters, but has {}.",
-                Simple2x2State::NUM_OF_STICKERS,
+                State2::NUM_OF_STICKERS,
                 input.length()
             )
         );
 
-    auto state = Simple2x2State();
+    auto state = State2();
 
-    for (int i = 0; i < Simple2x2State::NUM_OF_STICKERS; i++) {
+    for (int i = 0; i < State2::NUM_OF_STICKERS; i++) {
         state.stickers_[i] = charToColor(input[i]);
     }
 

@@ -2,7 +2,6 @@
 #define CPPCLASS_STATE2_H
 #include <algorithm>
 #include <array>
-#include <cstdint>
 #include <iostream>
 #include <ranges>
 #include <span>
@@ -28,7 +27,7 @@ concept State2x2 = requires(State s, const State cs, Move m) {
     { s.UpMove() } -> std::same_as<void>;
     { s.FpMove() } -> std::same_as<void>;
 
-    {cs.toSimple()} -> std::same_as<Simple2x2State>;
+    // {cs.toSimple()} -> std::same_as<Simple2x2State>;
 };
 
 

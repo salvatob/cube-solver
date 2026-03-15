@@ -1,8 +1,8 @@
 add_library( cube_solver_lib
         Parser.cpp
         Parser.h
-        state/Simple2x2State.cpp
-        state/Simple2x2State.h
+        state/State2.cpp
+        state/State2.h
         solvers/BFSSolver.cpp
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
