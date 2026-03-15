@@ -3,13 +3,13 @@
 #include <ostream>
 
 #include "../src/Parser.h"
-#include "../src/State2.h"
 #include "../src/NCState.h"
 #include "../src/solvers/BFSSolver.h"
+#include "../src/state/Simple2x2State.h"
 
 void trySearch() {
-    auto initial = State2::initial();
-    BFSState currNode = {initial};
+    auto initial = Simple2x2State::initial();
+    BFSNode currNode = {initial};
 
     auto moves = SimpleMoveGenerator(currNode);
     for (auto& move : moves) {
@@ -80,6 +80,8 @@ int main() {
     // s.rotateZ();
     // s.print();
     return 0;
+    Simple2x2State s = CubeParser::parse(str);
+    s.print();
 
     BFSSolver<SmartMoveGenerator> solver;
     // BFSSolver<SimpleMoveGenerator> solver;

@@ -7,10 +7,33 @@
 #include <ranges>
 #include <span>
 
-#include "Move.h"
+#include "../Move.h"
+
+
+class Simple2x2State;
+
+
+template<typename State>
+concept State2x2 = requires(State s, const State cs, Move m) {
+    { cs.isSolved() } -> std::same_as<bool>;
+
+    { s.makeMove(m) } -> std::same_as<void>;
+    { s.RMove() } -> std::same_as<void>;
+    { s.UMove() } -> std::same_as<void>;
+    { s.FMove() } -> std::same_as<void>;
+    { s.R2Move() } -> std::same_as<void>;
+    { s.U2Move() } -> std::same_as<void>;
+    { s.F2Move() } -> std::same_as<void>;
+    { s.RpMove() } -> std::same_as<void>;
+    { s.UpMove() } -> std::same_as<void>;
+    { s.FpMove() } -> std::same_as<void>;
+
+    {cs.toSimple()} -> std::same_as<Simple2x2State>;
+};
 
 
 std::ostream& operator<<(std::ostream& os, const Move& m);
+
 
 /// Encapsulates a state of a 2x2 cube.
 class State2 {
@@ -64,6 +87,9 @@ public:
 
 };
 
+static_assert(State2x2<Simple2x2State>);
+
+
 /// Creates an EMPTY instance. Colors needs to be set by the user.
 /// For a predefined correctly colored cube, see
 constexpr State2::State2() = default;
@@ -77,12 +103,12 @@ constexpr void setFace(State2::value_face2 face, Color c) {
 /// Initial state of a solved 2x2 sube.
 constexpr State2 State2::initial() {
     State2 state;
-    setFace(state.face(CubeFace::UP), Color::W);
-    setFace(state.face(CubeFace::LEFT), Color::O);
-    setFace(state.face(CubeFace::FRONT), Color::G);
-    setFace(state.face(CubeFace::RIGHT), Color::R);
-    setFace(state.face(CubeFace::BACK), Color::B);
-    setFace(state.face(CubeFace::DOWN), Color::Y);
+    setFace(state.face(CubeFace::UP), Color::Y);
+    setFace(state.face(CubeFace::LEFT), Color::G);
+    setFace(state.face(CubeFace::FRONT), Color::O);
+    setFace(state.face(CubeFace::RIGHT), Color::B);
+    setFace(state.face(CubeFace::BACK), Color::R);
+    setFace(state.face(CubeFace::DOWN), Color::W);
 
     return state;
 }

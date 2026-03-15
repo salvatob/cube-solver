@@ -1,5 +1,5 @@
 
-#include "State2.h"
+#include "Simple2x2State.h"
 
 #include <format>
 void State2::rotateY() {
@@ -141,68 +141,47 @@ void State2::normalize() {
 }
 
 
-std::ostream &operator<<(std::ostream &os, Color c) {
+std::ostream& operator<<(std::ostream& os, Color c) {
     switch (c) {
-        case Color::R:
-            return os << "Red";
-        case Color::G:
-            return os << "Green";
-        case Color::B:
-            return os << "Blue";
-        case Color::O:
-            return os << "Orange";
-        case Color::W:
-            return os << "White";
-        case Color::Y:
-            return os << "Yellow";
+        case Color::R:   return os << "Red";
+        case Color::G: return os << "Green";
+        case Color::B:  return os << "Blue";
+        case Color::O:  return os << "Orange";
+        case Color::W:  return os << "White";
+        case Color::Y:  return os << "Yellow";
     }
     return os << "Unknown";
 }
 
 
-std::ostream &operator<<(std::ostream &os, const Move &m) {
+std::ostream& operator<<(std::ostream& os, const Move& m) {
     switch (m) {
-        case Move::R:
-            return os << "R";
-        case Move::R2:
-            return os << "R2";
-        case Move::Rp:
-            return os << "R'";
-        case Move::U:
-            return os << "U";
-        case Move::U2:
-            return os << "U2";
-        case Move::Up:
-            return os << "U'";
-        case Move::F:
-            return os << "F";
-        case Move::F2:
-            return os << "F2";
-        case Move::Fp:
-            return os << "F'";
+        case Move::R : return os << "R";
+        case Move::R2 : return os << "R2";
+        case Move::Rp : return os << "R'";
+        case Move::U : return os << "U";
+        case Move::U2 : return os << "U2";
+        case Move::Up : return os << "U'";
+        case Move::F : return os << "F";
+        case Move::F2 : return os << "F2";
+        case Move::Fp : return os << "F'";
     }
 
     throw std::invalid_argument("Printing of an unsupported Move value has been called");
 }
 
-std::ostream &printShort(std::ostream &os, Color c) {
+std::ostream& printShort(std::ostream& os, Color c) {
     switch (c) {
-        case Color::R:
-            return os << "R";
-        case Color::G:
-            return os << "G";
-        case Color::B:
-            return os << "B";
-        case Color::O:
-            return os << "O";
-        case Color::W:
-            return os << "W";
-        case Color::Y:
-            return os << "Y";
-        default:
-            return os << "X";
+        case Color::R:  return os << "R";
+        case Color::G:  return os << "G";
+        case Color::B:  return os << "B";
+        case Color::O:  return os << "O";
+        case Color::W:  return os << "W";
+        case Color::Y:  return os << "Y";
+        default:        return os << "X";
     }
 }
+
 
 
 void State2::print(std::ostream &os) const {
@@ -256,4 +235,5 @@ void State2::print(std::ostream &os) const {
     os << "     ";
     os << std::endl;
     os << std::endl;
+
 }

@@ -2,10 +2,11 @@
 #ifndef CPPCLASS_MOVEGENERATOR_H
 #define CPPCLASS_MOVEGENERATOR_H
 
-#include "../State2.h"
+#include "../state/Simple2x2State.h"
 
-struct BFSState {
-    State2 state;
+template<State2x2 State>
+struct BFSNode {
+    State state;
     std::vector<Move> moves;
 };
 
@@ -13,20 +14,36 @@ struct BFSState {
 /// Represents a class, that is able to generate new states from an initial one
 template<typename Generator>
 concept Rubiks2x2MoveGenerator =
-    std::constructible_from<Generator, const BFSState&> &&
+    requires {
+    typename Generator::state_type;
+    } &&
+    std::constructible_from<
+        Generator,
+        const BFSNode<typename Generator::state_type>&
+        > &&
     std::ranges::input_range<Generator> &&
-    std::same_as<std::ranges::range_value_t<Generator>, BFSState>;
+    std::same_as<
+        std::ranges::range_value_t<Generator>,
+        BFSNode<typename Generator::state_type>
+    >;
 
 
+
+template<State2x2 StateType>
 class SimpleMoveGenerator {
+public:
+    using state_type = StateType;
 
-    const BFSState &initial_;
+private:
+    const BFSNode<StateType> &initial_;
     static constexpr size_t count_ = POSSIBLE_MOVES.size();
-    std::array<BFSState, count_> nextStates_;
+    std::array<BFSNode<StateType>, count_> nextStates_;
 
 
 public:
-    explicit SimpleMoveGenerator(const BFSState &state) : initial_(state) {
+
+
+    explicit SimpleMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
         for (int i = 0; i < count_; ++i) {
             Move move = POSSIBLE_MOVES[i];
             auto newState = initial_.state;
@@ -46,19 +63,23 @@ public:
 
 };
 
-static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator>);
+static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<Simple2x2State>>);
 
 
-
+template<State2x2 StateType>
 class SmartMoveGenerator {
-    const BFSState &initial_;
-    std::vector<BFSState> nextStates_;
+public:
+    using state_type = StateType;
+
+private:
+    const BFSNode<StateType> &initial_;
+    std::vector<BFSNode<StateType>> nextStates_;
 
     void initiateNextStates();
     std::span<const Move> getPossibleMoves();
 
 public:
-    explicit SmartMoveGenerator(const BFSState &state);
+    explicit SmartMoveGenerator(const BFSNode<StateType> &state);
 
     auto begin() { return nextStates_.begin(); }
     auto end() { return nextStates_.end(); }
@@ -66,8 +87,8 @@ public:
     auto cend() const { return nextStates_.end(); }
 };
 
-
-inline std::span<const Move> SmartMoveGenerator::getPossibleMoves() {
+template<State2x2 StateType>
+std::span<const Move> SmartMoveGenerator<StateType>::getPossibleMoves() {
     if (initial_.moves.empty())
         return POSSIBLE_MOVES;
 
@@ -76,7 +97,9 @@ inline std::span<const Move> SmartMoveGenerator::getPossibleMoves() {
     return filteredMovesLookup(lastMoveLayer);
 }
 
-inline void SmartMoveGenerator::initiateNextStates() {
+
+template<State2x2 StateType>
+void SmartMoveGenerator<StateType>::initiateNextStates() {
     const auto possibleMoves = getPossibleMoves();
 
     for (auto move : possibleMoves) {
@@ -90,10 +113,11 @@ inline void SmartMoveGenerator::initiateNextStates() {
 }
 
 
-inline SmartMoveGenerator::SmartMoveGenerator(const BFSState &state) : initial_(state) {
+template<State2x2 StateType>
+SmartMoveGenerator<StateType>::SmartMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
     initiateNextStates();
 }
 
-static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator>);
+static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator<Simple2x2State>>);
 
 #endif // CPPCLASS_MOVEGENERATOR_H

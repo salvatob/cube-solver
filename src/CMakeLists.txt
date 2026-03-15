@@ -1,14 +1,14 @@
 add_library( cube_solver_lib
         Parser.cpp
         Parser.h
-        State2.cpp
-        State2.h
+        state/Simple2x2State.cpp
+        state/Simple2x2State.h
         solvers/BFSSolver.cpp
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
         Move.h
-        NCState.h
-        NCState.cpp
+        state/NCState.cpp
+        state/NCState.h
 )
 
 #target_include_directories(cube_solver_lib
