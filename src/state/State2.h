@@ -44,7 +44,7 @@ public:
     using value_face2 = std::span<color_t, FACE_AREA>;
 
     friend class CubeParser;
-    friend class NCState;
+    friend class NCState2;
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 

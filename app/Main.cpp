@@ -4,7 +4,7 @@
 
 #include "../src/Parser.h"
 #include "../src/solvers/BFSSolver.h"
-#include "../src/state/NCState.h"
+#include "../src/state/NCState2.h"
 #include "../src/state/State2.h"
 
 void trySearch() {
@@ -40,7 +40,7 @@ void testNCState() {
 
     empty.print();
 
-    NCState s(empty);
+    NCState2 s(empty);
 
     s.print();
 }
