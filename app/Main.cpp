@@ -32,17 +32,19 @@ void checkFilteredMoveLookup() {
 }
 
 void testNCState() {
-    State2 empty;
+    auto empty = State2::initial();
+    // auto empty = State2{Color::B};
 
-    empty.face(CubeFace::UP)[0] = Color::B;
-    empty.face(CubeFace::UP)[1] = Color::R;
-    empty.face(CubeFace::LEFT)[2] = Color::W;
+
+    // empty.face(CubeFace::UP)[0] = Color::B;
+    // empty.face(CubeFace::UP)[1] = Color::R;
+    // empty.face(CubeFace::LEFT)[2] = Color::W;
 
     empty.print();
 
     NCState2 s(empty);
 
-    s.print();
+    // s.print();
 }
 
 void testNormalization() {
@@ -61,12 +63,12 @@ void testNormalization() {
 
 int main() {
 
-    testNormalization();
+    testNCState();
+    // testNormalization();
     return 0;
     // trySearch();
 
     // checkFilteredMoveLookup();
-    // testNCState();
     // return 0;
 
     auto str = "GORRWBOOWYBOBYWYGRGBWGYR";
@@ -80,23 +82,23 @@ int main() {
     // s.rotateZ();
     // s.print();
     return 0;
-    State2 s = CubeParser::parse(str);
+    // State2 s = CubeParser::parse(str);
     s.print();
 
-    BFSSolver<SmartMoveGenerator> solver;
+    // BFSSolver<SmartMoveGenerator> solver;
     // BFSSolver<SimpleMoveGenerator> solver;
-    std::vector<Move> solution;
-    try {
-        solution = solver.solve(s);
-
-    } catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-
-    std::cout << solution.size() << " moves" << std::endl;
-
-    for (Move move: solution) {
-        std::cout << move << " ";
-    }
-    std::cout << std::endl;
+    // std::vector<Move> solution;
+    // try {
+    //     solution = solver.solve(s);
+    //
+    // } catch (std::exception& e) {
+    //     std::cout << e.what() << std::endl;
+    // }
+    //
+    // std::cout << solution.size() << " moves" << std::endl;
+    //
+    // for (Move move: solution) {
+    //     std::cout << move << " ";
+    // }
+    // std::cout << std::endl;
 }
