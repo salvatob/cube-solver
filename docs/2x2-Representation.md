@@ -23,10 +23,30 @@ There are 24 stickers on a 2x2 cube, and 6 colors, represented by an enum, that 
 ## 2x2 Normalized Compressed State
 The stickers are still the core data encoded in this state.
 
-However this state offers a normalization, where the blue-orange-yellow is always in position back-left-down.
+However this state offers a normalization, where the blue-orange-yellow corner is always in position back-left-down.
 This doesn't affect the state search itself, but rather offers a more unified way of representation.
 
-The second benefit is, that with fixing three stickers, we only need to store 21.
+The second feature is, that with fixing three stickers, we only need to store 21.
 Combined with the fact, that 7 color values (one is unknown) can be stored in 3 bits,
- we can store the entire 2x2 cube in 21*3=63 bits, so in one 64b integer.
-This also allows for very easy way to keep track of visited states during search.
+ we can store the entire 2x2 cube in 21*3=63 bits, so in one 64b integer.\
+This 'compression' allows for a very easy way to keep track of visited states during search.
+
+The stickers still have indices, however the three, that are fixed, are skipped 
+
+```
+
+          +----+----+
+          |  0 |  1 |
+          +----+----+
+          |  2 |  3 |
++----+----+----+----+----+----+----+----+
+|  4 |  5 |  7 |  8 | 11 | 12 | 15 | 16 |
++----+----+----+----+----+----+----+----+
+|    |  6 |  9 | 10 | 13 | 14 | 17 |    |
++----+----+----+----+----+----+----+----+
+          | 18 | 19 |
+          +----+----+
+          |    | 20 |
+          +----+----+
+```
+
