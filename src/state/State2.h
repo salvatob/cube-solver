@@ -52,14 +52,17 @@ private:
 
 public:
     constexpr State2();
+    explicit constexpr  State2(Color c);
+
+    constexpr static State2 initial();
+
+    void print(std::ostream& os = std::cout) const;
     constexpr const_face2 face(CubeFace f) const;
     constexpr value_face2 face(CubeFace f);
 
-    constexpr static State2 initial();
-    void print(std::ostream& os = std::cout) const;
-
     constexpr bool isSolved() const;
     bool isNormalized() const;
+    // TODO normalize() should return the rotations it did
     void normalize();
 
     constexpr void makeMove(Move m);
@@ -92,6 +95,12 @@ static_assert(State2x2<State2>);
 /// Creates an EMPTY instance. Colors needs to be set by the user.
 /// For a predefined correctly colored cube, see
 constexpr State2::State2() = default;
+
+/// Fills all stickers with a single color.
+/// Useful for debugging
+constexpr State2::State2(Color c) {
+    stickers_.fill(c);
+}
 
 constexpr void setFace(State2::value_face2 face, Color c) {
     std::ranges::for_each(face,
