@@ -86,7 +86,7 @@ public:
 
 };
 
-static_assert(State2x2<Simple2x2State>);
+static_assert(State2x2<State2>);
 
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.
