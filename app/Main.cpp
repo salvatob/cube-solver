@@ -31,21 +31,23 @@ void checkFilteredMoveLookup() {
 }
 
 void testNCState() {
-    auto empty = State2::initial();
-    // auto empty = State2{Color::B};
+    State2 initial = State2::initial();
+    NCState2 fast_initial(initial);
 
+    // auto moves = "R F U' R2 U' R F F U2 F'";
+    auto moves = "R U";
+    executeMoves(initial, moves);
+    executeMoves(fast_initial, moves);
 
-    // empty.face(CubeFace::UP)[0] = Color::B;
-    // empty.face(CubeFace::UP)[1] = Color::R;
-    // empty.face(CubeFace::LEFT)[2] = Color::W;
+    initial.print();
+    fast_initial.print();
 
-    empty.print();
-    std::cout << "----------------------" << std::endl;
-    NCState2 s(empty);
-    // s.print();
-    // s.FMove();
-    // s.print();
-    // s.printBits();
+    if (initial == fast_initial) {
+        std::cout << "states are identical" << std::endl;
+    } else {
+        std::cout << "states are different" << std::endl;
+    }
+
 }
 
 void testNormalization() {

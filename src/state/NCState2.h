@@ -26,7 +26,6 @@ class NCState2 {
     void cycleStickers(std::array<size_t, 4> perm);
     void swapStickers(std::array<size_t, 2> pair);
 
-    // void permute(const int* loop);
 public:
     constexpr bool isSolved() const;
 

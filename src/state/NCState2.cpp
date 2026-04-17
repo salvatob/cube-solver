@@ -8,19 +8,19 @@ std::string NCState2::toString() const {
 
 State2 NCState2::toSimple() const {
     auto empty = State2();
-    for (size_t i=0; i<24; i++) {
+    for (size_t i = 0; i < 24; i++) {
         empty.stickers_[i] = bitsToColor(get(i));
     }
     return empty;
 }
 
 
-std::ostream & NCState2::print(std::ostream &os) const {
+std::ostream &NCState2::print(std::ostream &os) const {
     toSimple().print(os);
     return os;
 }
 
-std::ostream & NCState2::printBits(std::ostream &os) const {
+std::ostream &NCState2::printBits(std::ostream &os) const {
     std::bitset<63> bits(data_);
     return os << bits << std::endl;
 }
@@ -51,12 +51,12 @@ void NCState2::RMove() {
 }
 
 void NCState2::R2Move() {
-    swapStickers({12,14});
-    swapStickers({13,15});
-    swapStickers({1,21});
-    swapStickers({9,18});
-    swapStickers({3,23});
-    swapStickers({11,16});
+    swapStickers({12, 14});
+    swapStickers({13, 15});
+    swapStickers({1, 21});
+    swapStickers({9, 18});
+    swapStickers({3, 23});
+    swapStickers({11, 16});
 }
 
 
@@ -67,43 +67,75 @@ void NCState2::RpMove() {
 }
 
 void NCState2::UMove() {
-    cycleStickers({0,1,2,3});
-    cycleStickers({4,8,12,16});
-    cycleStickers({5,9,13,17});
+    cycleStickers({0, 1, 2, 3});
+    cycleStickers({4, 8, 12, 16});
+    cycleStickers({5, 9, 13, 17});
 }
 
 void NCState2::UpMove() {
-    cycleStickers({3,2,1,0});
-    cycleStickers({16,12,8,4});
-    cycleStickers({17,13,9,5});
+    cycleStickers({3, 2, 1, 0});
+    cycleStickers({16, 12, 8, 4});
+    cycleStickers({17, 13, 9, 5});
 }
 
 void NCState2::U2Move() {
-    swapStickers({0,2});
-    swapStickers({1,3});
-    swapStickers({4,12});
-    swapStickers({8,16});
-    swapStickers({5,13});
-    swapStickers({9,17});
+    swapStickers({0, 2});
+    swapStickers({1, 3});
+    swapStickers({4, 12});
+    swapStickers({8, 16});
+    swapStickers({5, 13});
+    swapStickers({9, 17});
 }
 
 void NCState2::FMove() {
-    cycleStickers({11,10,9,8});
-    cycleStickers({7,21,12,2});
-    cycleStickers({5,20,14,3});
+    cycleStickers({11, 10, 9, 8});
+    cycleStickers({7, 21, 12, 2});
+    cycleStickers({5, 20, 14, 3});
 }
 
 void NCState2::FpMove() {
-    cycleStickers({8,9,10,11});
-    cycleStickers({2,12,21,7});
-    cycleStickers({3,14,20,5});
+    cycleStickers({8, 9, 10, 11});
+    cycleStickers({2, 12, 21, 7});
+    cycleStickers({3, 14, 20, 5});
 }
 void NCState2::F2Move() {
-    swapStickers({8,10});
-    swapStickers({9,11});
-    swapStickers({2,21});
-    swapStickers({7,12});
-    swapStickers({3,20});
-    swapStickers({5,14});
+    swapStickers({8, 10});
+    swapStickers({9, 11});
+    swapStickers({2, 21});
+    swapStickers({7, 12});
+    swapStickers({3, 20});
+    swapStickers({5, 14});
 }
 
+
+void NCState2::makeMove(Move m) {
+    switch (m) {
+        case Move::R:
+            RMove();
+            break;
+        case Move::R2:
+            R2Move();
+            break;
+        case Move::Rp:
+            RpMove();
+            break;
+        case Move::U:
+            UMove();
+            break;
+        case Move::U2:
+            U2Move();
+            break;
+        case Move::Up:
+            UpMove();
+            break;
+        case Move::F:
+            FMove();
+            break;
+        case Move::F2:
+            F2Move();
+            break;
+        case Move::Fp:
+            FpMove();
+            break;
+    }
+}
