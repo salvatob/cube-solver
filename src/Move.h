@@ -1,7 +1,7 @@
 
 #ifndef CPPCLASS_MOVE_H
 #define CPPCLASS_MOVE_H
-#include <assert.h>
+#include <cassert>
 #include <cstdint>
 #include <vector>
 
@@ -108,11 +108,11 @@ constexpr auto filteredMoves(Move m) {
 }
 
 static_assert(layer(Move::F2) == CubeFace::FRONT);
-
-
 constexpr auto withoutF = filteredMoves(Move::F);
 static_assert(std::ranges::find(withoutF, Move::F) == withoutF.end());
 static_assert(std::ranges::find(withoutF, Move::R) != withoutF.end());
+
+
 
 constexpr std::array<std::array<Move, FILTERED_MOVES_SIZE>, 3> FILTERED_MOVES_LOOKUP = [] {
     std::array<std::array<Move, FILTERED_MOVES_SIZE>, 3> result{};
