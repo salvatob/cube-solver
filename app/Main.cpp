@@ -32,10 +32,20 @@ void checkFilteredMoveLookup() {
 
 void testNCState() {
     State2 initial = State2::initial();
+    initial.face(CubeFace::FRONT)[0] = Color::R;
+    initial.face(CubeFace::FRONT)[1] = Color::W;
+    initial.face(CubeFace::FRONT)[2] = Color::G;
+    initial.face(CubeFace::FRONT)[3] = Color::Y;
+
     NCState2 fast_initial(initial);
 
-    // auto moves = "R F U' R2 U' R F F U2 F'";
-    auto moves = "R U";
+    initial.print();
+
+    std::cout << (initial == fast_initial ? "identical": "DIFFERENT")   <<std::endl;
+
+
+    auto moves = "R F U' R2 U R' F' U2 F2 R2 F' U' R'";
+    // auto moves = "R F U' R2";
     executeMoves(initial, moves);
     executeMoves(fast_initial, moves);
 
