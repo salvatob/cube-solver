@@ -24,6 +24,7 @@ concept State2x2 = requires(State s, const State cs, Move m) {
     {cs.toSimple()} -> std::same_as<State2>;
 };
 
+
 template<State2x2 A, State2x2 B>
 bool operator==(const A& a, const B& b) {
     return a.toSimple() == b.toSimple();
@@ -31,19 +32,18 @@ bool operator==(const A& a, const B& b) {
 
 
 template<State2x2 State, std::ranges::input_range R>
-// requires State2x2<State>
 void executeMoves(State& s, R moves) {
     for (auto m: moves) {
         s.makeMove(m);
     }
 }
 
-// template<typename State>
-// requires State2x2<State>
+
 template<State2x2 State>
 void executeMoves(State& s, std::string moves) {
     auto split = moves |
         std::ranges::views::split(' ') |
+        std::ranges::views::filter([](auto&& x){return ! x.empty();}) |
         std::ranges::views::transform([](auto&& m) -> Move {return parseMove(std::string_view(m));});
 
     executeMoves(s, split);
