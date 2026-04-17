@@ -9,6 +9,7 @@ add_library( cube_solver_lib
         Move.h
         state/NCState2.cpp
         state/NCState2.h
+        state/StateConcept.h
 )
 
 #target_include_directories(cube_solver_lib

@@ -44,6 +44,23 @@ enum class RotationMove : std::uint8_t {
     Identity
 };
 
+std::ostream& operator<<(std::ostream& os, const Move& m);
+
+
+inline Move parseMove(std::string_view move) {
+    if (move == "R") return Move::R;
+    if (move == "R2") return Move::R2;
+    if (move == "Rp" || move == "R'") return Move::Rp;
+
+    if (move == "U") return Move::U;
+    if (move == "U2") return Move::U2;
+    if (move == "Up" || move == "U'") return Move::Up;
+
+    if (move == "F") return Move::F;
+    if (move == "F2") return Move::F2;
+    if (move == "Fp" || move == "F'") return Move::Fp;
+    throw std::invalid_argument("invalid move signature");
+}
 
 constexpr std::array POSSIBLE_MOVES = {
     Move::R,

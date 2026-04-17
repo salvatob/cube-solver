@@ -5,7 +5,6 @@
 #include "../src/Parser.h"
 #include "../src/solvers/BFSSolver.h"
 #include "../src/state/NCState2.h"
-#include "../src/state/State2.h"
 
 void trySearch() {
     auto initial = State2::initial();

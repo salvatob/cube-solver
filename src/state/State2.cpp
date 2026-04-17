@@ -141,6 +141,12 @@ void State2::normalize() {
 }
 
 
+State2 State2::toSimple() const {
+    auto copy = *this;
+    return copy;
+}
+
+
 std::ostream& operator<<(std::ostream& os, Color c) {
     switch (c) {
         case Color::R:   return os << "Red";

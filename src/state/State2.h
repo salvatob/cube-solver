@@ -3,34 +3,11 @@
 #include <algorithm>
 #include <array>
 #include <iostream>
-#include <ranges>
 #include <span>
 
-#include "../Move.h"
+#include "StateConcept.h"
 
 
-class Simple2x2State;
-
-
-template<typename State>
-concept State2x2 = requires(State s, const State cs, Move m) {
-    { cs.isSolved() } -> std::same_as<bool>;
-
-    { s.makeMove(m) } -> std::same_as<void>;
-    { s.RMove() } -> std::same_as<void>;
-    { s.UMove() } -> std::same_as<void>;
-    { s.FMove() } -> std::same_as<void>;
-    { s.R2Move() } -> std::same_as<void>;
-    { s.U2Move() } -> std::same_as<void>;
-    { s.F2Move() } -> std::same_as<void>;
-    { s.RpMove() } -> std::same_as<void>;
-    { s.UpMove() } -> std::same_as<void>;
-    { s.FpMove() } -> std::same_as<void>;
-
-};
-
-
-std::ostream& operator<<(std::ostream& os, const Move& m);
 
 
 /// Encapsulates a state of a 2x2 cube.
@@ -59,10 +36,14 @@ public:
     constexpr const_face2 face(CubeFace f) const;
     constexpr value_face2 face(CubeFace f);
 
+    bool operator==(const State2 &) const = default;
+
     constexpr bool isSolved() const;
     bool isNormalized() const;
     // TODO normalize() should return the rotations it did
     void normalize();
+
+    State2 toSimple() const;
 
     constexpr void makeMove(Move m);
     constexpr void RMove();
