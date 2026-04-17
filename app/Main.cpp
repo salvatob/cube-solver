@@ -41,10 +41,12 @@ void testNCState() {
     // empty.face(CubeFace::LEFT)[2] = Color::W;
 
     empty.print();
-
+    std::cout << "----------------------" << std::endl;
     NCState2 s(empty);
-
     // s.print();
+    // s.FMove();
+    // s.print();
+    // s.printBits();
 }
 
 void testNormalization() {

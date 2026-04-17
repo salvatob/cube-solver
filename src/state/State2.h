@@ -27,7 +27,6 @@ concept State2x2 = requires(State s, const State cs, Move m) {
     { s.UpMove() } -> std::same_as<void>;
     { s.FpMove() } -> std::same_as<void>;
 
-    // {cs.toSimple()} -> std::same_as<Simple2x2State>;
 };
 
 
@@ -52,7 +51,7 @@ private:
 
 public:
     constexpr State2();
-    explicit constexpr  State2(Color c);
+    explicit constexpr State2(Color c);
 
     constexpr static State2 initial();
 
@@ -111,12 +110,12 @@ constexpr void setFace(State2::value_face2 face, Color c) {
 /// Initial state of a solved 2x2 sube.
 constexpr State2 State2::initial() {
     State2 state;
-    setFace(state.face(CubeFace::UP), Color::Y);
-    setFace(state.face(CubeFace::LEFT), Color::G);
-    setFace(state.face(CubeFace::FRONT), Color::O);
-    setFace(state.face(CubeFace::RIGHT), Color::B);
-    setFace(state.face(CubeFace::BACK), Color::R);
-    setFace(state.face(CubeFace::DOWN), Color::W);
+    setFace(state.face(CubeFace::UP), Color::W);
+    setFace(state.face(CubeFace::LEFT), Color::O);
+    setFace(state.face(CubeFace::FRONT), Color::G);
+    setFace(state.face(CubeFace::RIGHT), Color::R);
+    setFace(state.face(CubeFace::BACK), Color::B);
+    setFace(state.face(CubeFace::DOWN), Color::Y);
 
     return state;
 }

@@ -1,6 +1,7 @@
 
 #ifndef CPPCLASS_NCSTATE_H
 #define CPPCLASS_NCSTATE_H
+#include <bitset>
 #include <cstdint>
 #include <iomanip>
 
@@ -18,29 +19,35 @@ class NCState2 {
 
     NCState2() = default;
     static constexpr size_t calculateIndex(size_t index);
-    constexpr void set(size_t index, uint8_t colorBits);
-    // constexpr uint8_t get(size_t index);
 
+    constexpr void set(size_t index, uint8_t colorBits);
+    constexpr uint8_t get(size_t index) const;
+
+    void cycleStickers(std::array<size_t, 4> perm);
+    void swapStickers(std::array<size_t, 2> pair);
+
+    // void permute(const int* loop);
 public:
     constexpr bool isSolved() const;
-    constexpr Color operator[](size_t index) const;
 
     constexpr explicit NCState2(State2 s);
 
     std::ostream& print(std::ostream &os = std::cout) const;
-    std::ostream& print_bits(std::ostream &os = std::cout) const;
+    std::ostream& printBits(std::ostream &os = std::cout) const;
     std::string toString() const;
 
-    constexpr void makeMove(Move m);
-    constexpr void RMove();
-    constexpr void UMove();
-    constexpr void FMove();
-    constexpr void R2Move();
-    constexpr void U2Move();
-    constexpr void F2Move();
-    constexpr void RpMove();
-    constexpr void UpMove();
-    constexpr void FpMove();
+    State2 toSimple() const;
+
+    void makeMove(Move m);
+    void RMove();
+    void UMove();
+    void FMove();
+    void R2Move();
+    void U2Move();
+    void F2Move();
+    void RpMove();
+    void UpMove();
+    void FpMove();
 
 };
 
@@ -58,7 +65,7 @@ constexpr NCState2::NCState2(State2 s) {
         uint8_t colorBits = static_cast<uint8_t>(s.stickers_[i]);
         set(i, colorBits);
         // std::cout << std::setw (4) << i << " :";
-        // print();
+        // printBits();
     }
 }
 
@@ -67,54 +74,40 @@ constexpr NCState2::NCState2(State2 s) {
 /// index shift should be left to the method.
 /// If called on a FIXED sticker index (6,19,22), it does NOTHING
 constexpr void NCState2::set(size_t index, uint8_t colorBits) {
-    std::uint64_t bits = colorBits;
     if (index == 6 || index == 19 || index == 22) return;
-    auto offset = index * STICKER_BIT_SIZE;
+    std::uint64_t bits = colorBits;
+    auto offset = calculateIndex(index) * STICKER_BIT_SIZE;
+    data_ &= ~(SINGLE_STICKER_MASK << offset);
     data_ |= (bits << offset);
 }
 
 
-// constexpr uint8_t NCState2::get(size_t index) {
-//     if (index == 6) return static_cast<uint8_t>(Color::O);
-//     if (index == 19) return static_cast<uint8_t>(Color::B);
-//     if (index == 22) return static_cast<uint8_t>(Color::Y);
-//
-//     return
-// }
+/// Get bits of
+constexpr uint8_t NCState2::get(size_t index) const {
+    if (index == 6) return static_cast<uint8_t>(Color::O);
+    if (index == 19) return static_cast<uint8_t>(Color::B);
+    if (index == 22) return static_cast<uint8_t>(Color::Y);
 
-// /// Utility for correctly indexing into the actual stickers data.
-// /// Use only for
-// constexpr size_t NCState2::calculateIndex(size_t index) {
-//     int index_offset = 0;
-//     if (index >= 6) {
-//         index_offset = -1;
-//     }
-//     if (index >= 19) {
-//         index_offset = -2;
-//     }
-//
-//     if (index >= 22) {
-//         index_offset = -3;
-//     }
-//
-//     return index_offset + index;
-// }
+    size_t dataIndex = calculateIndex(index) * STICKER_BIT_SIZE;
+    return (data_ >> dataIndex) & SINGLE_STICKER_MASK;
+}
 
 
-constexpr Color NCState2::operator[](size_t index) const {
-    if (index == 6)  // Left sticker of the fixed corner
-        return Color::O;
+/// Utility for correctly indexing into the actual stickers data.
+constexpr size_t NCState2::calculateIndex(size_t index) {
+    int index_offset = 0;
+    if (index >= 6) {
+        index_offset = -1;
+    }
+    if (index >= 19) {
+        index_offset = -2;
+    }
 
-    if (index == 19)  // Back sticker of the fixed corner
-        return Color::B;
+    if (index >= 22) {
+        index_offset = -3;
+    }
 
-    if (index == 22)  // Bottom sticker of the fixed corner
-        return Color::Y;
-
-    // auto finalIndex = calculateIndex(index);
-
-    size_t colorBits = (data_ >> index) & SINGLE_STICKER_MASK ;
-    return bitsToColor(colorBits);
+    return index_offset + index;
 }
 
 
