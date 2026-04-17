@@ -34,7 +34,6 @@ This 'compression' allows for a very easy way to keep track of visited states du
 The stickers still have indices, however the three, that are fixed, are skipped 
 
 ```
-
           +----+----+
           |  0 |  1 |
           +----+----+
@@ -47,6 +46,22 @@ The stickers still have indices, however the three, that are fixed, are skipped
           | 18 | 19 |
           +----+----+
           |    | 20 |
+          +----+----+
+```
+
+```
+          +----+----+
+          |  0 |  1 |
+          +----+----+
+          |  2 |  3 |
++----+----+----+----+----+----+----+----+
+|  4 |  5 |  8 |  9 | 12 | 13 | 16 | 17 |
++----+----+----+----+----+----+----+----+
+|    |  7 | 10 | 11 | 14 | 15 | 18 |    |
++----+----+----+----+----+----+----+----+
+          | 20 | 21 |
+          +----+----+
+          |    | 23 |
           +----+----+
 ```
 
