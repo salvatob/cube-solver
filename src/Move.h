@@ -27,7 +27,7 @@ enum class Color : std::uint8_t {
 };
 
 constexpr Color bitsToColor(size_t bits) {
-    assert(bits < 7);
+    assert(bits < 0b111);
     return static_cast<Color>(bits);
 }
 
