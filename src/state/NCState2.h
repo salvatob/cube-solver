@@ -15,9 +15,8 @@ class NCState2 {
 
     constexpr static size_t STICKER_BIT_SIZE = 3;
     constexpr static size_t SINGLE_STICKER_MASK = 0b111;
-    constexpr static size_t SOLVED_STICKER_STATE = 0b011011011001001001101101101101110110110110010010010100100100100;
+    constexpr static size_t SOLVED_STICKER_STATE = 0b100100100101101101001001001001010010010010110110110011011011011;
 
-    NCState2() = default;
     static constexpr size_t calculateIndex(size_t index);
 
     constexpr void set(size_t index, uint8_t colorBits);
@@ -26,7 +25,11 @@ class NCState2 {
     void cycleStickers(std::array<size_t, 4> perm);
     void swapStickers(std::array<size_t, 2> pair);
 
+    friend inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b);
+    friend struct std::hash<NCState2>;
 public:
+    NCState2() = default;
+
     constexpr bool isSolved() const;
 
     constexpr explicit NCState2(State2 s);
@@ -36,6 +39,7 @@ public:
     std::string toString() const;
 
     State2 toSimple() const;
+
 
     void makeMove(Move m);
     void RMove();
@@ -52,6 +56,14 @@ public:
 
 static_assert(State2x2<NCState2>);
 
+inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b) {
+    return a.data_ <=> b.data_;
+}
+
+template<>
+struct std::hash<NCState2> {
+    size_t operator()(const NCState2 &obj) const noexcept { return obj.data_; }
+};
 
 constexpr bool NCState2::isSolved() const {
     return data_ == SOLVED_STICKER_STATE;
