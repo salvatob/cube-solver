@@ -4,7 +4,7 @@
 
 #include "../src/Parser.h"
 #include "../src/solvers/BFSSolver.h"
-#include "../src/state/NCState2.h"
+#include "../src/state/2x2/NCState2.h"
 
 void trySearch() {
     auto initial = State2::initial();
@@ -106,7 +106,7 @@ int main() {
 
     // BFSSolver<SimpleMoveGenerator<NCState2>> solver;
     // BFSSolver<SmartMoveGenerator<NCState2>> solver;
-    CacheSolver solver;
+    CacheSolver<std::set<NCState2>> solver;
 
     auto gen = SmartMoveGenerator(node);
 

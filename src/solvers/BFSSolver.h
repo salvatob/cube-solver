@@ -6,7 +6,7 @@
 #include <vector>
 
 
-#include "../state/State2.h"
+#include "../state/2x2/State2.h"
 #include "MoveGenerator.h"
 
 

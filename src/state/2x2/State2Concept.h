@@ -1,7 +1,7 @@
 #ifndef CPPCLASS_STATECONCEPT_H
 #define CPPCLASS_STATECONCEPT_H
-#include "../Move.h"
 #include <ranges>
+#include "../../Move.h"
 
 // forward declaration of the simple 2x2 State class
 class State2;

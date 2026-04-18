@@ -2,7 +2,7 @@
 #ifndef CPPCLASS_MOVEGENERATOR_H
 #define CPPCLASS_MOVEGENERATOR_H
 
-#include "../state/NCState2.h"
+#include "../state/2x2/NCState2.h"
 
 template<State2x2 State>
 struct BFSNode {
