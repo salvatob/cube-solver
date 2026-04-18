@@ -2,30 +2,29 @@
 
 #include "../src/Parser.h"
 #include "../src/solvers/BFSSolver.h"
-#include "../src/state/Simple2x2State.h"
+#include "../src/state/State2.h"
 
 
 // Replace this with your real generator
-static Simple2x2State generate_problem(int difficulty) {
+static State2 generate_problem(int difficulty) {
     switch (difficulty) {
         case 3:
             return CubeParser::parse("GROBYWGOBRYWYWBRGOYWBROG");
     }
-    Simple2x2State s = CubeParser::parse("YYROBYBWBGRWWGBYOOGOGRWR");
+    State2 s = CubeParser::parse("YYROBYBWBGRWWGBYOOGOGRWR");
 
     return s;
 }
 
-static void basic_generator_BFS(benchmark::State& state) {
+
+static void simple_gen_simple_state(benchmark::State& state) {
     const int difficulty = state.range(0);
 
-    // Generate once per benchmark run (NOT per iteration)
-    const Simple2x2State base_problem = generate_problem(difficulty);
+    const State2 base_problem = generate_problem(difficulty);
 
-    for (auto _ : state)
-    {
-        Simple2x2State problem = base_problem;  // copy
-        BFSSolver<SimpleMoveGenerator> solver;
+    for (auto _ : state) {
+        State2 problem = base_problem;  // copy
+        BFSSolver<SimpleMoveGenerator<State2>> solver;
 
         auto result = solver.solve(problem);
 
@@ -33,22 +32,20 @@ static void basic_generator_BFS(benchmark::State& state) {
     }
 }
 
-BENCHMARK(basic_generator_BFS)
+BENCHMARK(simple_gen_simple_state)
     ->Arg(3)
     // ->Arg(8)
     ->Arg(9)
 ;
 
-static void smart_generator_BFS(benchmark::State& state) {
+static void smart_gen_simple_state(benchmark::State& state) {
     const int difficulty = state.range(0);
 
-    // Generate once per benchmark run (NOT per iteration)
-    const Simple2x2State base_problem = generate_problem(difficulty);
+    const State2 base_problem = generate_problem(difficulty);
 
-    for (auto _ : state)
-    {
-        Simple2x2State problem = base_problem;  // copy
-        BFSSolver<SmartMoveGenerator> solver;
+    for (auto _ : state) {
+        State2 problem = base_problem;  // copy
+        BFSSolver<SmartMoveGenerator<State2>> solver;
 
         auto result = solver.solve(problem);
 
@@ -56,7 +53,75 @@ static void smart_generator_BFS(benchmark::State& state) {
     }
 }
 
-BENCHMARK(smart_generator_BFS)
+BENCHMARK(smart_gen_simple_state)
+    ->Arg(3)
+    // ->Arg(8)
+    ->Arg(9);
+
+
+static void simple_gen_smart_state(benchmark::State& state) {
+    const int difficulty = state.range(0);
+
+    auto problem = generate_problem(difficulty);
+    problem.normalize();
+    const NCState2 base_problem = NCState2(problem);
+
+    for (auto _ : state) {
+        NCState2 problem = base_problem;  // copy
+        BFSSolver<SimpleMoveGenerator<NCState2>> solver;
+
+        auto result = solver.solve(problem);
+
+        benchmark::DoNotOptimize(result);
+    }
+}
+
+BENCHMARK(simple_gen_smart_state)
+    ->Arg(3)
+    // ->Arg(8)
+    ->Arg(9)
+;
+
+static void smart_gen_smart_state(benchmark::State& state) {
+    const int difficulty = state.range(0);
+
+    auto problem = generate_problem(difficulty);
+    problem.normalize();
+    const NCState2 base_problem = NCState2(problem);
+
+    for (auto _ : state) {
+        NCState2 problem = base_problem;  // copy
+        BFSSolver<SmartMoveGenerator<NCState2>> solver;
+
+        auto result = solver.solve(problem);
+
+        benchmark::DoNotOptimize(result);
+    }
+}
+
+BENCHMARK(smart_gen_smart_state)
+    ->Arg(3)
+    // ->Arg(8)
+    ->Arg(9);
+
+
+static void smart_gen_smart_state_cache(benchmark::State& state) {
+    const int difficulty = state.range(0);
+
+    auto problem = generate_problem(difficulty);
+    problem.normalize();
+
+    for (auto _ : state) {
+        const State2 problem = problem;
+        CacheSolver solver;
+
+        auto result = solver.solve(problem);
+
+        benchmark::DoNotOptimize(result);
+    }
+}
+
+BENCHMARK(smart_gen_smart_state_cache)
     ->Arg(3)
     // ->Arg(8)
     ->Arg(9);
