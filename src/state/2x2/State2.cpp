@@ -121,6 +121,7 @@ bool State2::isNormalized() const {
 
 
 void State2::normalize() {
+    if (isNormalized()) return;
     auto primaryMoves = {RotationMove::Identity, RotationMove::X, RotationMove::X2, RotationMove::Xp, RotationMove::Z, RotationMove::Zp};
     auto secondaryMoves = {RotationMove::Identity, RotationMove::Y, RotationMove::Y2, RotationMove::Yp};
 
@@ -136,7 +137,7 @@ void State2::normalize() {
             }
         }
     }
-    throw std::logic_error("Can't normalize state, it is probably in an incorrect ");
+    throw std::logic_error("Can't normalize state, it is probably in an incorrect format");
 
 }
 

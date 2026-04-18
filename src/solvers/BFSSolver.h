@@ -43,10 +43,11 @@ std::vector<Move> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_
 
 template <typename C, typename T>
 concept SeenCache =
-    requires(C c, T value)
+    requires(C c, const C cc, T value)
 {
     { c.insert(value) };
     { c.contains(value) } -> std::convertible_to<bool>;
+    { cc.size() } -> std::same_as<size_t>;
 };
 
 template <typename Cache>
@@ -76,8 +77,10 @@ std::vector<Move> CacheSolver<Cache>::solve(State2 initial) {
         moveQueue_.pop();
 
         for (auto& nextState : SmartMoveGenerator(currState)) {
-            if (nextState.state.isSolved())
+            if (nextState.state.isSolved()) {
+                // std::cout << visited_.size() << " nodes have been visited." << std::endl;
                 return nextState.moves;
+            }
 
             if (visited_.contains(nextState.state))
                 continue;

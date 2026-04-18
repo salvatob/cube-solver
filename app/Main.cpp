@@ -91,7 +91,8 @@ int main() {
     // checkFilteredMoveLookup();
     // return 0;
 
-    // auto str = "GORRWBOOWYBOBYWYGRGBWGYR";
+    // auto str = "BYRGRGRWYOGWYBOORWYWOBGB";
+    // auto str = "GROBYWGOBRYWYWBRGOYWBROG";
     // auto str = "RYGOGOGWYBOWYRBBGWYWBROR"; // 3 moves
     // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
     auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
@@ -108,7 +109,7 @@ int main() {
     // BFSSolver<SmartMoveGenerator<NCState2>> solver;
     CacheSolver<std::set<NCState2>> solver;
 
-    auto gen = SmartMoveGenerator(node);
+    // auto gen = SmartMoveGenerator(node);
 
     std::vector<Move> solution;
     try {
