@@ -49,23 +49,22 @@ concept SeenCache =
     { c.contains(value) } -> std::convertible_to<bool>;
 };
 
-// template <typename Cache>
-// requires SeenCache<Cache, NCState2>
+template <typename Cache>
+requires SeenCache<Cache, NCState2>
 class CacheSolver {
     std::queue<BFSNode<NCState2>> moveQueue_;
     // std::set<NCState2> visited_;
-    std::unordered_set<NCState2> visited_;
-    // Cache visited_;
+    // std::unordered_set<NCState2> visited_;
+    Cache visited_;
 public:
     std::vector<Move> solve(State2 initial);
 
 };
 
-// template <SeenCache<NCState2> Cache>
 
-// template <typename Cache>
-// requires SeenCache<Cache, NCState2>
-std::vector<Move> CacheSolver::solve(State2 initial) {
+template <typename Cache>
+requires SeenCache<Cache, NCState2>
+std::vector<Move> CacheSolver<Cache>::solve(State2 initial) {
     if (initial.isSolved()) return {};
     initial.normalize();
     auto fastInitial = NCState2(initial);
@@ -91,6 +90,9 @@ std::vector<Move> CacheSolver::solve(State2 initial) {
     return {};
 }
 
+static_assert(SeenCache<std::set<NCState2>, NCState2>);
+
+static_assert(SeenCache<std::unordered_set<NCState2>, NCState2>);
 
 
 #endif // CPPCLASS_BFSSOLVER_H
