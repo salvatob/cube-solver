@@ -1,6 +1,8 @@
 #ifndef CPPCLASS_BFSSOLVER_H
 #define CPPCLASS_BFSSOLVER_H
 #include <queue>
+#include <set>
+#include <unordered_set>
 #include <vector>
 
 
@@ -38,6 +40,57 @@ std::vector<Move> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_
 
     return {};
 }
+
+template <typename C, typename T>
+concept SeenCache =
+    requires(C c, T value)
+{
+    { c.insert(value) };
+    { c.contains(value) } -> std::convertible_to<bool>;
+};
+
+// template <typename Cache>
+// requires SeenCache<Cache, NCState2>
+class CacheSolver {
+    std::queue<BFSNode<NCState2>> moveQueue_;
+    // std::set<NCState2> visited_;
+    std::unordered_set<NCState2> visited_;
+    // Cache visited_;
+public:
+    std::vector<Move> solve(State2 initial);
+
+};
+
+// template <SeenCache<NCState2> Cache>
+
+// template <typename Cache>
+// requires SeenCache<Cache, NCState2>
+std::vector<Move> CacheSolver::solve(State2 initial) {
+    if (initial.isSolved()) return {};
+    initial.normalize();
+    auto fastInitial = NCState2(initial);
+
+    moveQueue_.emplace(fastInitial); // set initial state
+
+    while (!moveQueue_.empty()) {
+        BFSNode currState = std::move(moveQueue_.front());
+        moveQueue_.pop();
+
+        for (auto& nextState : SmartMoveGenerator(currState)) {
+            if (nextState.state.isSolved())
+                return nextState.moves;
+
+            if (visited_.contains(nextState.state))
+                continue;
+            visited_.insert(nextState.state);
+            moveQueue_.emplace(std::move(nextState));
+        }
+
+    }
+
+    return {};
+}
+
 
 
 #endif // CPPCLASS_BFSSOLVER_H

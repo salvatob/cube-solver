@@ -74,44 +74,54 @@ void testNormalization() {
     std::cout << s.isNormalized() << std::endl;
 }
 
-int main() {
+void idk() {
+    auto s = State2::initial();
+    auto fs = NCState2(s);
+    fs.printBits();
+    std::cout << (fs.isSolved() ? "yes" : "no") << std::endl;
+}
 
-    testNCState();
+int main() {
+    // idk();
+    // testNCState();
     // testNormalization();
-    return 0;
+    // return 0;
     // trySearch();
 
     // checkFilteredMoveLookup();
     // return 0;
 
-    auto str = "GORRWBOOWYBOBYWYGRGBWGYR";
+    // auto str = "GORRWBOOWYBOBYWYGRGBWGYR";
+    // auto str = "RYGOGOGWYBOWYRBBGWYWBROR"; // 3 moves
     // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
-    // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
-    std::cout << str << std::endl;
-    // State2 s = CubeParser::parse(str);
-    State2 s = State2::initial();
+    auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
+    // std::cout << str << std::endl;
 
-    // s.print();
-    // s.rotateZ();
-    // s.print();
-    return 0;
-    // State2 s = CubeParser::parse(str);
-    s.print();
+    State2 s = CubeParser::parse(str);
+    s.normalize();
 
-    // BFSSolver<SmartMoveGenerator> solver;
-    // BFSSolver<SimpleMoveGenerator> solver;
-    // std::vector<Move> solution;
-    // try {
-    //     solution = solver.solve(s);
-    //
-    // } catch (std::exception& e) {
-    //     std::cout << e.what() << std::endl;
-    // }
-    //
-    // std::cout << solution.size() << " moves" << std::endl;
-    //
-    // for (Move move: solution) {
-    //     std::cout << move << " ";
-    // }
-    // std::cout << std::endl;
+    auto fs = NCState2(s);
+
+    auto node = BFSNode(fs);
+
+    // BFSSolver<SimpleMoveGenerator<NCState2>> solver;
+    // BFSSolver<SmartMoveGenerator<NCState2>> solver;
+    CacheSolver solver;
+
+    auto gen = SmartMoveGenerator(node);
+
+    std::vector<Move> solution;
+    try {
+        solution = solver.solve(s);
+
+    } catch (std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+
+    std::cout << solution.size() << " moves" << std::endl;
+
+    for (Move move: solution) {
+        std::cout << move << " ";
+    }
+    std::cout << std::endl;
 }

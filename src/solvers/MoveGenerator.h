@@ -2,7 +2,7 @@
 #ifndef CPPCLASS_MOVEGENERATOR_H
 #define CPPCLASS_MOVEGENERATOR_H
 
-#include "../state/State2.h"
+#include "../state/NCState2.h"
 
 template<State2x2 State>
 struct BFSNode {
@@ -41,8 +41,6 @@ private:
 
 
 public:
-
-
     explicit SimpleMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
         for (int i = 0; i < count_; ++i) {
             Move move = POSSIBLE_MOVES[i];
@@ -59,11 +57,10 @@ public:
     auto end() { return nextStates_.end(); }
     auto cbegin() const { return nextStates_.begin(); }
     auto cend() const { return nextStates_.end(); }
-    // WARNING: wanted to try warning comment
-
 };
 
 static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<State2>>);
+static_assert(Rubiks2x2MoveGenerator<SimpleMoveGenerator<NCState2>>);
 
 
 template<State2x2 StateType>
@@ -119,5 +116,6 @@ SmartMoveGenerator<StateType>::SmartMoveGenerator(const BFSNode<StateType> &stat
 }
 
 static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator<State2>>);
+static_assert(Rubiks2x2MoveGenerator<SmartMoveGenerator<NCState2>>);
 
 #endif // CPPCLASS_MOVEGENERATOR_H
