@@ -41,7 +41,7 @@ public:
     State2 toSimple() const;
 
 
-    void makeMove(Move m);
+    void makeMove(Move2 m);
     void RMove();
     void UMove();
     void FMove();

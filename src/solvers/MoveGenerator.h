@@ -7,7 +7,7 @@
 template<State2x2 State>
 struct BFSNode {
     State state;
-    std::vector<Move> moves;
+    std::vector<Move2> moves;
 };
 
 
@@ -43,7 +43,7 @@ private:
 public:
     explicit SimpleMoveGenerator(const BFSNode<StateType> &state) : initial_(state) {
         for (int i = 0; i < count_; ++i) {
-            Move move = POSSIBLE_MOVES[i];
+            Move2 move = POSSIBLE_MOVES[i];
             auto newState = initial_.state;
             newState.makeMove(move);
             auto newMoves = initial_.moves;
@@ -73,7 +73,7 @@ private:
     std::vector<BFSNode<StateType>> nextStates_;
 
     void initiateNextStates();
-    std::span<const Move> getPossibleMoves();
+    std::span<const Move2> getPossibleMoves();
 
 public:
     explicit SmartMoveGenerator(const BFSNode<StateType> &state);
@@ -85,7 +85,7 @@ public:
 };
 
 template<State2x2 StateType>
-std::span<const Move> SmartMoveGenerator<StateType>::getPossibleMoves() {
+std::span<const Move2> SmartMoveGenerator<StateType>::getPossibleMoves() {
     if (initial_.moves.empty())
         return POSSIBLE_MOVES;
 

@@ -16,13 +16,13 @@ class BFSSolver {
     std::queue<BFSNode<typename Generator::state_type>> moveQueue_;
 
 public:
-    std::vector<Move> solve(Generator::state_type state);
+    std::vector<Move2> solve(Generator::state_type state);
 };
 
 
 
 template<Rubiks2x2MoveGenerator MoveGenerator>
-std::vector<Move> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_type state) {
+std::vector<Move2> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_type state) {
     moveQueue_.emplace(state); // set initial state
 
     while (!moveQueue_.empty()) {
@@ -58,14 +58,14 @@ class CacheSolver {
     // std::unordered_set<NCState2> visited_;
     Cache visited_;
 public:
-    std::vector<Move> solve(State2 initial);
+    std::vector<Move2> solve(State2 initial);
 
 };
 
 
 template <typename Cache>
 requires SeenCache<Cache, NCState2>
-std::vector<Move> CacheSolver<Cache>::solve(State2 initial) {
+std::vector<Move2> CacheSolver<Cache>::solve(State2 initial) {
     if (initial.isSolved()) return {};
     initial.normalize();
     auto fastInitial = NCState2(initial);

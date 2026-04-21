@@ -31,7 +31,7 @@ constexpr Color bitsToColor(size_t bits) {
     return static_cast<Color>(bits);
 }
 
-enum class Move : std::uint8_t {
+enum class Move2 : std::uint8_t {
     R, R2, Rp,
     U, U2, Up,
     F, F2, Fp
@@ -44,47 +44,47 @@ enum class RotationMove : std::uint8_t {
     Z, Z2, Zp
 };
 
-std::ostream& operator<<(std::ostream& os, const Move& m);
+std::ostream& operator<<(std::ostream& os, const Move2& m);
 
 
-inline Move parseMove(std::string_view move) {
-    if (move == "R") return Move::R;
-    if (move == "R2") return Move::R2;
-    if (move == "Rp" || move == "R'") return Move::Rp;
+inline Move2 parseMove(std::string_view move) {
+    if (move == "R") return Move2::R;
+    if (move == "R2") return Move2::R2;
+    if (move == "Rp" || move == "R'") return Move2::Rp;
 
-    if (move == "U") return Move::U;
-    if (move == "U2") return Move::U2;
-    if (move == "Up" || move == "U'") return Move::Up;
+    if (move == "U") return Move2::U;
+    if (move == "U2") return Move2::U2;
+    if (move == "Up" || move == "U'") return Move2::Up;
 
-    if (move == "F") return Move::F;
-    if (move == "F2") return Move::F2;
-    if (move == "Fp" || move == "F'") return Move::Fp;
+    if (move == "F") return Move2::F;
+    if (move == "F2") return Move2::F2;
+    if (move == "Fp" || move == "F'") return Move2::Fp;
     throw std::invalid_argument("invalid move signature");
 }
 
 constexpr std::array POSSIBLE_MOVES = {
-    Move::R,
-    Move::R2,
-    Move::Rp,
-    Move::U,
-    Move::U2,
-    Move::Up,
-    Move::F,
-    Move::F2,
-    Move::Fp
+    Move2::R,
+    Move2::R2,
+    Move2::Rp,
+    Move2::U,
+    Move2::U2,
+    Move2::Up,
+    Move2::F,
+    Move2::F2,
+    Move2::Fp
 };
 
-constexpr CubeFace layer(Move m) {
+constexpr CubeFace layer(Move2 m) {
     switch (m) {
-        case Move::R:   return CubeFace::RIGHT;
-        case Move::R2:  return CubeFace::RIGHT;
-        case Move::Rp:  return CubeFace::RIGHT;
-        case Move::U:   return CubeFace::UP;
-        case Move::U2:  return CubeFace::UP;
-        case Move::Up:  return CubeFace::UP;
-        case Move::F:   return CubeFace::FRONT;
-        case Move::F2:  return CubeFace::FRONT;
-        case Move::Fp:  return CubeFace::FRONT;
+        case Move2::R:   return CubeFace::RIGHT;
+        case Move2::R2:  return CubeFace::RIGHT;
+        case Move2::Rp:  return CubeFace::RIGHT;
+        case Move2::U:   return CubeFace::UP;
+        case Move2::U2:  return CubeFace::UP;
+        case Move2::Up:  return CubeFace::UP;
+        case Move2::F:   return CubeFace::FRONT;
+        case Move2::F2:  return CubeFace::FRONT;
+        case Move2::Fp:  return CubeFace::FRONT;
     }
     throw std::invalid_argument("Move is not supported for function \"layer()\"");
 }
@@ -93,11 +93,11 @@ constexpr CubeFace layer(Move m) {
 constexpr size_t FILTERED_MOVES_SIZE = POSSIBLE_MOVES.size() - 3;
 
 /// Returns all moves, that would move different layer that m
-constexpr auto filteredMoves(Move m) {
+constexpr auto filteredMoves(Move2 m) {
     auto forbiddenLayer = layer(m);
 
     size_t i = 0;
-    std::array<Move, FILTERED_MOVES_SIZE> result{};
+    std::array<Move2, FILTERED_MOVES_SIZE> result{};
     for (auto move : POSSIBLE_MOVES) {
         if (layer(move) != forbiddenLayer) {
             result[i++] = move;
@@ -107,22 +107,22 @@ constexpr auto filteredMoves(Move m) {
     return result;
 }
 
-static_assert(layer(Move::F2) == CubeFace::FRONT);
-constexpr auto withoutF = filteredMoves(Move::F);
-static_assert(std::ranges::find(withoutF, Move::F) == withoutF.end());
-static_assert(std::ranges::find(withoutF, Move::R) != withoutF.end());
+static_assert(layer(Move2::F2) == CubeFace::FRONT);
+constexpr auto withoutF = filteredMoves(Move2::F);
+static_assert(std::ranges::find(withoutF, Move2::F) == withoutF.end());
+static_assert(std::ranges::find(withoutF, Move2::R) != withoutF.end());
 
 
 
-constexpr std::array<std::array<Move, FILTERED_MOVES_SIZE>, 3> FILTERED_MOVES_LOOKUP = [] {
-    std::array<std::array<Move, FILTERED_MOVES_SIZE>, 3> result{};
-    result[0] = filteredMoves(Move::R);
-    result[1] = filteredMoves(Move::U);
-    result[2] = filteredMoves(Move::F);
+constexpr std::array<std::array<Move2, FILTERED_MOVES_SIZE>, 3> FILTERED_MOVES_LOOKUP = [] {
+    std::array<std::array<Move2, FILTERED_MOVES_SIZE>, 3> result{};
+    result[0] = filteredMoves(Move2::R);
+    result[1] = filteredMoves(Move2::U);
+    result[2] = filteredMoves(Move2::F);
     return result;
 }();
 
-constexpr const std::array<Move, FILTERED_MOVES_SIZE>& filteredMovesLookup(CubeFace layer) {
+constexpr const std::array<Move2, FILTERED_MOVES_SIZE>& filteredMovesLookup(CubeFace layer) {
     switch (layer) {
         case CubeFace::RIGHT:   return FILTERED_MOVES_LOOKUP[0];
         case CubeFace::UP:      return FILTERED_MOVES_LOOKUP[1];

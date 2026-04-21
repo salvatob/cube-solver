@@ -44,7 +44,7 @@ public:
 
     State2 toSimple() const;
 
-    constexpr void makeMove(Move m);
+    constexpr void makeMove(Move2 m);
     constexpr void RMove();
     constexpr void UMove();
     constexpr void FMove();
@@ -234,33 +234,33 @@ constexpr void State2::FpMove() {
     FMove();
 }
 
-constexpr void State2::makeMove(Move m) {
+constexpr void State2::makeMove(Move2 m) {
     switch (m) {
-        case Move::R:
+        case Move2::R:
             RMove();
             break;
-        case Move::R2:
+        case Move2::R2:
             R2Move();
             break;
-        case Move::Rp:
+        case Move2::Rp:
             RpMove();
             break;
-        case Move::U:
+        case Move2::U:
             UMove();
             break;
-        case Move::U2:
+        case Move2::U2:
             U2Move();
             break;
-        case Move::Up:
+        case Move2::Up:
             UpMove();
             break;
-        case Move::F:
+        case Move2::F:
             FMove();
             break;
-        case Move::F2:
+        case Move2::F2:
             F2Move();
             break;
-        case Move::Fp:
+        case Move2::Fp:
             FpMove();
             break;
     }

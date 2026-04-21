@@ -7,7 +7,7 @@
 class State2;
 
 template<typename State>
-concept State2x2 = requires(State s, const State cs, Move m) {
+concept State2x2 = requires(State s, const State cs, Move2 m) {
     { cs.isSolved() } -> std::same_as<bool>;
 
     { s.makeMove(m) } -> std::same_as<void>;
@@ -44,7 +44,7 @@ void executeMoves(State& s, std::string moves) {
     auto split = moves |
         std::ranges::views::split(' ') |
         std::ranges::views::filter([](auto&& x){return ! x.empty();}) |
-        std::ranges::views::transform([](auto&& m) -> Move {return parseMove(std::string_view(m));});
+        std::ranges::views::transform([](auto&& m) -> Move2 {return parseMove(std::string_view(m));});
 
     executeMoves(s, split);
 }

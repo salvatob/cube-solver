@@ -94,8 +94,8 @@ int main() {
     // auto str = "BYRGRGRWYOGWYBOORWYWOBGB";
     // auto str = "GROBYWGOBRYWYWBRGOYWBROG";
     // auto str = "RYGOGOGWYBOWYRBBGWYWBROR"; // 3 moves
-    // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
-    auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
+    auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
+    // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
     // std::cout << str << std::endl;
 
     State2 s = CubeParser::parse(str);
@@ -111,7 +111,7 @@ int main() {
 
     // auto gen = SmartMoveGenerator(node);
 
-    std::vector<Move> solution;
+    std::vector<Move2> solution;
     try {
         solution = solver.solve(s);
 
@@ -121,7 +121,7 @@ int main() {
 
     std::cout << solution.size() << " moves" << std::endl;
 
-    for (Move move: solution) {
+    for (Move2 move: solution) {
         std::cout << move << " ";
     }
     std::cout << std::endl;

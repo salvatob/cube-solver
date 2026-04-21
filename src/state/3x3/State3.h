@@ -41,28 +41,9 @@ public:
 
     State3 toSimple() const;
 
-    constexpr void makeMove(Move m);
-    constexpr void RMove();
-    constexpr void UMove();
-    constexpr void FMove();
-    constexpr void R2Move();
-    constexpr void U2Move();
-    constexpr void F2Move();
-    constexpr void RpMove();
-    constexpr void UpMove();
-    constexpr void FpMove();
+    constexpr void makeMove(Move2 m);
 
     void makeRotation(RotationMove r);
-    void rotateX();
-    void rotateX2();
-    void rotateXp();
-    void rotateY();
-    void rotateY2();
-    void rotateYp();
-    void rotateZ();
-    void rotateZ2();
-    void rotateZp();
-
 };
 
 
