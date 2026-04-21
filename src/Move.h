@@ -38,10 +38,10 @@ enum class Move : std::uint8_t {
 };
 
 enum class RotationMove : std::uint8_t {
+    Identity, // Identity must be first because it is the default value
     X, X2, Xp,
     Y, Y2, Yp,
-    Z, Z2, Zp,
-    Identity
+    Z, Z2, Zp
 };
 
 std::ostream& operator<<(std::ostream& os, const Move& m);

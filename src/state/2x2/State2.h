@@ -40,8 +40,7 @@ public:
 
     constexpr bool isSolved() const;
     bool isNormalized() const;
-    // TODO normalize() should return the rotations it did
-    void normalize();
+    std::tuple<RotationMove, RotationMove> normalize();
 
     State2 toSimple() const;
 
