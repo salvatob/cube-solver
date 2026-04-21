@@ -4,9 +4,7 @@
 #include <format>
 void State2::rotateY() {
     spinFace(CubeFace::UP);
-    spinFace(CubeFace::DOWN);
-    spinFace(CubeFace::DOWN);
-    spinFace(CubeFace::DOWN);
+    spinFace(CubeFace::DOWN,3);
 
     std::array<Color, FACE_AREA> temp = {};
     std::ranges::copy(face(CubeFace::LEFT), temp.begin());
@@ -19,9 +17,7 @@ void State2::rotateY() {
 
 void State2::rotateX() {
     spinFace(CubeFace::RIGHT);
-    spinFace(CubeFace::LEFT);
-    spinFace(CubeFace::LEFT);
-    spinFace(CubeFace::LEFT);
+    spinFace(CubeFace::LEFT,3);
 
     std::array<Color, FACE_AREA> temp = {};
     std::ranges::copy(face(CubeFace::UP), temp.begin());
@@ -32,10 +28,8 @@ void State2::rotateX() {
 
     std::ranges::copy(face(CubeFace::BACK), face(CubeFace::DOWN).begin());
     std::ranges::copy(temp, face(CubeFace::BACK).begin());
-    spinFace(CubeFace::DOWN);
-    spinFace(CubeFace::DOWN);
-    spinFace(CubeFace::BACK);
-    spinFace(CubeFace::BACK);
+    spinFace(CubeFace::DOWN, 2);
+    spinFace(CubeFace::BACK, 2);
 }
 
 void State2::rotateZ() {

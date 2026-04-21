@@ -24,7 +24,7 @@ public:
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
-    constexpr void spinFace(CubeFace face);
+    constexpr void spinFace(CubeFace faceName, size_t howMuch);
 
 public:
     constexpr State2();
@@ -130,13 +130,18 @@ constexpr bool State2::isSolved() const {
 }
 
 /// Spins stickers on the selected face (not layer) clockwise
-constexpr void State2::spinFace(CubeFace faceName) {
+constexpr void State2::spinFace(CubeFace faceName, size_t howMuch=1) {
+    assert(howMuch < 4 && howMuch > 0);
+
     value_face2 faceStickers = face(faceName);
-    auto temp = faceStickers[0];
-    faceStickers[0] = faceStickers[2];
-    faceStickers[2] = faceStickers[3];
-    faceStickers[3] = faceStickers[1];
-    faceStickers[1] = temp;
+    for (size_t i = 0; i < howMuch; ++i) {
+        auto temp = faceStickers[0];
+
+        faceStickers[0] = faceStickers[2];
+        faceStickers[2] = faceStickers[3];
+        faceStickers[3] = faceStickers[1];
+        faceStickers[1] = temp;
+    }
 }
 
 constexpr void State2::RMove() {
