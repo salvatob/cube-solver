@@ -120,20 +120,21 @@ bool State2::isNormalized() const {
 }
 
 
-void State2::normalize() {
-    if (isNormalized()) return;
+std::tuple<RotationMove, RotationMove> State2::normalize() {
+    if (isNormalized()) return {};
     auto primaryMoves = {RotationMove::Identity, RotationMove::X, RotationMove::X2, RotationMove::Xp, RotationMove::Z, RotationMove::Zp};
     auto secondaryMoves = {RotationMove::Identity, RotationMove::Y, RotationMove::Y2, RotationMove::Yp};
 
 
-    for (auto primary_move: primaryMoves) {
-        for (auto secondary_move: secondaryMoves) {
+    for (auto firstMove: primaryMoves) {
+        for (auto secondMove: secondaryMoves) {
             State2 copy = *this;
-            copy.makeRotation(primary_move);
-            copy.makeRotation(secondary_move);
+            copy.makeRotation(firstMove);
+            copy.makeRotation(secondMove);
+
             if (copy.isNormalized()) {
                 stickers_ = copy.stickers_;
-                return;
+                return {firstMove, secondMove};
             }
         }
     }
