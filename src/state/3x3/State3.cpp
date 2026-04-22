@@ -14,7 +14,7 @@ void setFace(State3::value_face face, Color c) {
 }
 
 State3 State3::initial() {
-    State3 empty = State3();
+     State3 empty = State3();
      setFace(empty.face(CubeFace::UP), Color::W);
      setFace(empty.face(CubeFace::LEFT), Color::O);
      setFace(empty.face(CubeFace::FRONT), Color::G);
@@ -32,6 +32,25 @@ State3::const_face State3::face(CubeFace f) const {
 State3::value_face State3::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
     return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+}
+
+
+
+bool faceIsSolved(State3::const_face f) {
+    return std::ranges::all_of(f,
+        [f](auto s) -> bool {return s==f[0];}
+    );
+}
+
+/// Determines, whether each face of the cube has stickers of the same color.
+bool State3::isSolved() const {
+    if (!faceIsSolved(face(CubeFace::UP))) return false;
+    if (!faceIsSolved(face(CubeFace::DOWN))) return false;
+    if (!faceIsSolved(face(CubeFace::LEFT))) return false;
+    if (!faceIsSolved(face(CubeFace::RIGHT))) return false;
+    if (!faceIsSolved(face(CubeFace::FRONT))) return false;
+    if (!faceIsSolved(face(CubeFace::BACK))) return false;
+    return true;
 }
 
 std::tuple<RotationMove, RotationMove> State3::normalize() {

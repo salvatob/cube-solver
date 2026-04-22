@@ -39,6 +39,7 @@ public:
 
     bool isSolved() const;
     bool isNormalized() const;
+
     std::tuple<RotationMove, RotationMove> normalize();
 
 
