@@ -44,13 +44,23 @@ bool faceIsSolved(State3::const_face f) {
 
 /// Determines, whether each face of the cube has stickers of the same color.
 bool State3::isSolved() const {
-    if (!faceIsSolved(face(CubeFace::UP))) return false;
-    if (!faceIsSolved(face(CubeFace::DOWN))) return false;
-    if (!faceIsSolved(face(CubeFace::LEFT))) return false;
-    if (!faceIsSolved(face(CubeFace::RIGHT))) return false;
-    if (!faceIsSolved(face(CubeFace::FRONT))) return false;
-    if (!faceIsSolved(face(CubeFace::BACK))) return false;
-    return true;
+    return  faceIsSolved(face(CubeFace::UP))&&
+            faceIsSolved(face(CubeFace::DOWN))&&
+            faceIsSolved(face(CubeFace::LEFT))&&
+            faceIsSolved(face(CubeFace::RIGHT))&&
+            faceIsSolved(face(CubeFace::FRONT))&&
+            faceIsSolved(face(CubeFace::BACK));
+}
+
+bool State3::isNormalized() const {
+    // checks that middle stickers have the proper color
+    // index 4 of each face is of course the middle
+    return  face(CubeFace::UP   )[4] == Color::W &&
+            face(CubeFace::LEFT )[4] == Color::O &&
+            face(CubeFace::FRONT)[4] == Color::G &&
+            face(CubeFace::RIGHT)[4] == Color::R &&
+            face(CubeFace::BACK )[4] == Color::B &&
+            face(CubeFace::DOWN )[4] == Color::Y;
 }
 
 std::tuple<RotationMove, RotationMove> State3::normalize() {
