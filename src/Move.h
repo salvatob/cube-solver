@@ -1,8 +1,10 @@
-
 #ifndef CPPCLASS_MOVE_H
 #define CPPCLASS_MOVE_H
+#include <array>
 #include <cassert>
 #include <cstdint>
+#include <iosfwd>
+#include <stdexcept>
 #include <vector>
 
 
@@ -44,8 +46,9 @@ enum class RotationMove : std::uint8_t {
     Z, Z2, Zp
 };
 
-std::ostream& operator<<(std::ostream& os, const Move2& m);
 
+
+std::ostream& operator<<(std::ostream& os, const Move2& m);
 
 inline Move2 parseMove(std::string_view move) {
     if (move == "R") return Move2::R;
@@ -59,7 +62,7 @@ inline Move2 parseMove(std::string_view move) {
     if (move == "F") return Move2::F;
     if (move == "F2") return Move2::F2;
     if (move == "Fp" || move == "F'") return Move2::Fp;
-    throw std::invalid_argument("invalid move signature");
+    throw std::invalid_argument("Invalid move signature : {" + std::string(move) + "}");
 }
 
 constexpr std::array POSSIBLE_MOVES = {
@@ -132,5 +135,20 @@ constexpr const std::array<Move2, FILTERED_MOVES_SIZE>& filteredMovesLookup(Cube
     }
 }
 
+
+
+// WARNING - DO NOT CHANGE ORDERING because of serialization
+enum class Move3 : std::uint8_t {
+    U, U2, Up,
+    L, L2, Lp,
+    F, F2, Fp,
+    R, R2, Rp,
+    B, B2, Bp,
+    D, D2, Dp
+};
+
+std::ostream &operator<<(std::ostream &os, const Move3 &m);
+
+Move3 parseMove3(const std::string_view str);
 
 #endif // CPPCLASS_MOVE_H

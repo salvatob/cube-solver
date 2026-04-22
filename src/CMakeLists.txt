@@ -5,6 +5,7 @@ add_library( cube_solver_lib
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
         Move.h
+        Move.cpp
         state/2x2/State2.h
         state/2x2/State2.cpp
         state/2x2/NCState2.cpp

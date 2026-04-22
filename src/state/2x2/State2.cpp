@@ -156,22 +156,6 @@ std::ostream& operator<<(std::ostream& os, Color c) {
 }
 
 
-std::ostream& operator<<(std::ostream& os, const Move2& m) {
-    switch (m) {
-        case Move2::R : return os << "R";
-        case Move2::R2 : return os << "R2";
-        case Move2::Rp : return os << "R'";
-        case Move2::U : return os << "U";
-        case Move2::U2 : return os << "U2";
-        case Move2::Up : return os << "U'";
-        case Move2::F : return os << "F";
-        case Move2::F2 : return os << "F2";
-        case Move2::Fp : return os << "F'";
-    }
-
-    throw std::invalid_argument("Printing of an unsupported Move value has been called");
-}
-
 std::ostream& printShort(std::ostream& os, Color c) {
     switch (c) {
         case Color::R:  return os << "R";
