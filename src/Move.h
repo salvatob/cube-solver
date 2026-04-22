@@ -28,6 +28,9 @@ enum class Color : std::uint8_t {
     O
 };
 
+std::ostream& operator<<(std::ostream& os, Color c);
+std::ostream& printShort(std::ostream& os, Color c);
+
 constexpr Color bitsToColor(size_t bits) {
     assert(bits < 0b111);
     return static_cast<Color>(bits);

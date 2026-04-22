@@ -143,33 +143,6 @@ State2 State2::toSimple() const {
 }
 
 
-std::ostream& operator<<(std::ostream& os, Color c) {
-    switch (c) {
-        case Color::R:   return os << "Red";
-        case Color::G: return os << "Green";
-        case Color::B:  return os << "Blue";
-        case Color::O:  return os << "Orange";
-        case Color::W:  return os << "White";
-        case Color::Y:  return os << "Yellow";
-    }
-    return os << "Unknown";
-}
-
-
-std::ostream& printShort(std::ostream& os, Color c) {
-    switch (c) {
-        case Color::R:  return os << "R";
-        case Color::G:  return os << "G";
-        case Color::B:  return os << "B";
-        case Color::O:  return os << "O";
-        case Color::W:  return os << "W";
-        case Color::Y:  return os << "Y";
-        default:        return os << "X";
-    }
-}
-
-
-
 void State2::print(std::ostream &os) const {
     os << "   ";
     printShort(os, face(CubeFace::UP)[0]);
