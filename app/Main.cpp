@@ -66,7 +66,7 @@ void testNormalization() {
     // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
     // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
     // std::cout << str << std::endl;
-    State2 s = CubeParser::parse(str);
+    State2 s = CubeParser::parse2(str);
     // State2 s = State2::initial();
     s.print();
     std::cout << s.isNormalized() << std::endl;
@@ -127,7 +127,7 @@ int main() {
     // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
     // std::cout << str << std::endl;
 
-    State2 s = CubeParser::parse(str);
+    State2 s = CubeParser::parse2(str);
     s.print();
     s.normalize();
     s.print();

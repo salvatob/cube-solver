@@ -9,9 +9,9 @@
 static State2 generate_problem(int difficulty) {
     switch (difficulty) {
         case 3:
-            return CubeParser::parse("GROBYWGOBRYWYWBRGOYWBROG");
+            return CubeParser::parse2("GROBYWGOBRYWYWBRGOYWBROG");
     }
-    State2 s = CubeParser::parse("YYROBYBWBGRWWGBYOOGOGRWR");
+    State2 s = CubeParser::parse2("YYROBYBWBGRWWGBYOOGOGRWR");
 
     return s;
 }

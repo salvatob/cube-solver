@@ -19,7 +19,7 @@ Color CubeParser::charToColor(char c) {
 }
 
 
-State2 CubeParser::parse(std::string_view input) {
+State2 CubeParser::parse2(std::string_view input) {
     if (input.length() != State2::NUM_OF_STICKERS)
         throw std::invalid_argument(
             std::format(
