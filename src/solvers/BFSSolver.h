@@ -50,6 +50,7 @@ concept SeenCache =
     { cc.size() } -> std::same_as<size_t>;
 };
 
+// TODO try to make some solver classes final and then test that
 template <typename Cache>
 requires SeenCache<Cache, NCState2>
 class CacheSolver {
