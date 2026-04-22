@@ -16,8 +16,8 @@ public:
     constexpr static size_t NUM_OF_STICKERS = 6*2*2;
     constexpr static size_t FACE_AREA = 2*2;
     using color_t = Color;
-    using const_face2 = std::span<const color_t, FACE_AREA>;
-    using value_face2 = std::span<color_t, FACE_AREA>;
+    using const_face = std::span<const color_t, FACE_AREA>;
+    using value_face = std::span<color_t, FACE_AREA>;
 
     friend class CubeParser;
     friend class NCState2;
@@ -33,8 +33,8 @@ public:
     constexpr static State2 initial();
 
     void print(std::ostream& os = std::cout) const;
-    constexpr const_face2 face(CubeFace f) const;
-    constexpr value_face2 face(CubeFace f);
+    constexpr const_face face(CubeFace f) const;
+    constexpr value_face face(CubeFace f);
 
     bool operator==(const State2 &) const = default;
 
@@ -81,7 +81,7 @@ constexpr State2::State2(Color c) {
     stickers_.fill(c);
 }
 
-constexpr void setFace(State2::value_face2 face, Color c) {
+constexpr void setFace(State2::value_face face, Color c) {
     std::ranges::for_each(face,
         [c](auto& r){r=c;}
     );
@@ -101,18 +101,18 @@ constexpr State2 State2::initial() {
 }
 
 /// Returns a read-only span of a selected face.
-constexpr State2::const_face2 State2::face(CubeFace f) const {
+constexpr State2::const_face State2::face(CubeFace f) const {
     auto offset = static_cast<size_t>(f);
-    return const_face2(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return const_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
 /// Returns a read-write span of a selected face.
-constexpr State2::value_face2 State2::face(CubeFace f) {
+constexpr State2::value_face State2::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
-    return value_face2(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
-constexpr bool faceIsSolved(State2::const_face2 f) {
+constexpr bool faceIsSolved(State2::const_face f) {
     return std::ranges::all_of(f,
         [f](auto s) -> bool {return s==f[0];}
     );
@@ -133,7 +133,7 @@ constexpr bool State2::isSolved() const {
 constexpr void State2::spinFace(CubeFace faceName, size_t howMuch=1) {
     assert(howMuch < 4 && howMuch > 0);
 
-    value_face2 faceStickers = face(faceName);
+    value_face faceStickers = face(faceName);
     for (size_t i = 0; i < howMuch; ++i) {
         auto temp = faceStickers[0];
 
