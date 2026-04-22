@@ -1,3 +1,6 @@
+#include <algorithm>
+
+
 #include "State3.h"
 
 namespace Permutations {
@@ -13,9 +16,7 @@ namespace Permutations {
                {{0 + 6, 36 + 2, 45 + 6, 18 + 6}}}},
 
              // F
-             {{{{0 + 6, 9 + 8, 45 + 2, 27 + 0}},
-                 {{0 + 7, 9 + 5, 45 + 1, 27 + 3}},
-                 {{0 + 8, 9 + 2, 45 + 0, 27 + 6}}}},
+             {{{{0 + 6, 9 + 8, 45 + 2, 27 + 0}}, {{0 + 7, 9 + 5, 45 + 1, 27 + 3}}, {{0 + 8, 9 + 2, 45 + 0, 27 + 6}}}},
 
              // R
              {{{{0 + 2, 18 + 2, 45 + 2, 36 + 6}},
@@ -23,9 +24,7 @@ namespace Permutations {
                {{0 + 8, 18 + 8, 45 + 8, 36 + 0}}}},
 
              // B
-             {{{{0 + 0, 27 + 2, 45 + 8, 9 + 6}},
-                 {{0 + 1, 27 + 5, 45 + 7, 9 + 3}},
-                 {{0 + 2, 27 + 8, 45 + 6, 9 + 0}}}},
+             {{{{0 + 0, 27 + 2, 45 + 8, 9 + 6}}, {{0 + 1, 27 + 5, 45 + 7, 9 + 3}}, {{0 + 2, 27 + 8, 45 + 6, 9 + 0}}}},
 
              // D
              {{{{18 + 6, 9 + 6, 36 + 6, 27 + 6}},
@@ -112,7 +111,7 @@ void State3::cycle4Double(std::array<uint8_t, 4> indices) {
     std::swap(stickers_[indices[1]], stickers_[indices[3]]);
 }
 
-void State3::spinFace(CubeFace face_, size_t amount) {
+void State3::spinFace(CubeFace face_, size_t amount = 1) {
     value_face _face_ = face(face_);
     switch (amount) {
         case 1:
@@ -156,7 +155,65 @@ void State3::makeMove(Move3 m) {
     turnLayer(static_cast<CubeFace>(face), amount);
 }
 
-// TODO implement this
+
+void State3::rotateY(size_t amount = 1) {
+    for (int i = 0; i < amount; ++i) {
+
+        spinFace(CubeFace::UP);
+        spinFace(CubeFace::DOWN, 3);
+
+        std::array<Color, FACE_AREA> temp = {};
+        std::ranges::copy(face(CubeFace::LEFT), temp.begin());
+
+        std::ranges::copy(face(CubeFace::FRONT), face(CubeFace::LEFT).begin());
+        std::ranges::copy(face(CubeFace::RIGHT), face(CubeFace::FRONT).begin());
+        std::ranges::copy(face(CubeFace::BACK), face(CubeFace::RIGHT).begin());
+        std::ranges::copy(temp, face(CubeFace::BACK).begin());
+    }
+}
+
+void State3::rotateX(size_t amount = 1) {
+    for (int i = 0; i < amount; ++i) {
+        spinFace(CubeFace::RIGHT);
+        spinFace(CubeFace::LEFT, 3);
+
+        std::array<Color, FACE_AREA> temp = {};
+        std::ranges::copy(face(CubeFace::UP), temp.begin());
+
+        std::ranges::copy(face(CubeFace::FRONT), face(CubeFace::UP).begin());
+
+        std::ranges::copy(face(CubeFace::DOWN), face(CubeFace::FRONT).begin());
+
+        std::ranges::copy(face(CubeFace::BACK), face(CubeFace::DOWN).begin());
+        std::ranges::copy(temp, face(CubeFace::BACK).begin());
+        spinFace(CubeFace::DOWN, 2);
+        spinFace(CubeFace::BACK, 2);
+    }
+}
+
+void State3::rotateZ(size_t amount = 1) {
+    for (int i = 0; i < amount; ++i) {
+        rotateY();
+        rotateY();
+        rotateY();
+        rotateX();
+        rotateY();
+    }
+}
+
+
 void State3::makeRotation(RotationMove r) {
-    std::cout << "State3 makeRotation() was called even tho it isn't yet implememnted.";
+    auto [dir, amount] = deconstructRotation(r);
+    switch (dir) {
+        case 0:
+            rotateX(amount);
+            break;
+        case 1:
+            rotateY(amount);
+            break;
+        case 3:
+            rotateZ(amount);
+        default:
+            throw std::invalid_argument("State3::makeRotation() - Invalid rotation move.");
+    }
 }

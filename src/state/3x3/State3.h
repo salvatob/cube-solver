@@ -33,6 +33,10 @@ private:
     void spinFace(CubeFace face_, size_t amount);
     void turnLayer(CubeFace face_, size_t amount);
     void printFaceRow(std::ostream &os, CubeFace face_, size_t index) const;
+
+    void rotateX(size_t amount);
+    void rotateY(size_t amount);
+    void rotateZ(size_t amount);
 public:
     /// Creates an EMPTY instance with no Colors.
     /// For the initial solved cube state use the static initial() method.
