@@ -12,15 +12,15 @@
 /// Encapsulates a state of a 2x2 cube.
 class State2 {
 public:
-    constexpr static size_t NUM_OF_STICKERS = 6*2*2;
-    constexpr static size_t FACE_AREA = 2*2;
+    constexpr static size_t SIZE = 2;
+    constexpr static size_t FACE_AREA = SIZE * SIZE;
+    constexpr static size_t NUM_OF_STICKERS = 6 * FACE_AREA;
     using color_t = Color;
     using move_t = Move2;
 
     using const_face = std::span<const color_t, FACE_AREA>;
     using value_face = std::span<color_t, FACE_AREA>;
 
-    friend class CubeParser;
     friend class NCState2;
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
@@ -36,6 +36,8 @@ public:
     void print(std::ostream& os = std::cout) const;
     constexpr const_face face(CubeFace f) const;
     constexpr value_face face(CubeFace f);
+    color_t operator[](size_t index) const;
+    color_t& operator[](size_t index);
 
     bool operator==(const State2 &) const = default;
 
@@ -72,6 +74,7 @@ public:
 static_assert(State2x2<State2>);
 static_assert(SolvableState<State2>);
 static_assert(StateShared::NormalizableState<State2>);
+static_assert(ParsableState<State2>);
 
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.

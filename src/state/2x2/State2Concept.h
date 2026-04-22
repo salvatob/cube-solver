@@ -40,7 +40,15 @@ bool operator==(const A& a, const B& b) {
     return a.toSimple() == b.toSimple();
 }
 
+template<typename State>
+concept ParsableState = requires(State &s, const size_t index) {
+    typename State::color_t;
 
+    { State::SIZE } -> std::same_as<const std::size_t&>;
+    { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t&>;
+    // ReSharper disable once CppRedundantTypenameKeyword
+    { s[index] } -> std::same_as<typename  State::color_t &>;
+};
 
 
 #endif // CPPCLASS_STATECONCEPT_H

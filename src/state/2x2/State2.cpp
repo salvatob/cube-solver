@@ -4,6 +4,16 @@
 #include <format>
 
 #include "../StateShared.h"
+
+
+State2::color_t State2::operator[](size_t index) const {
+    return stickers_[index];
+}
+
+State2::color_t &State2::operator[](size_t index) {
+    return stickers_[index];
+}
+
 void State2::rotateY() {
     spinFace(CubeFace::UP);
     spinFace(CubeFace::DOWN,3);
