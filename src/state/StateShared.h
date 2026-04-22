@@ -38,6 +38,14 @@ namespace StateShared {
     }
 }
 
+template<typename State>
+concept SolvableState = requires(State &s, const State &cs, typename State::move_t m) {
+    // TODO add requirement for MOVE GENERATION injection in the state
+    typename State::move_t;
+    { cs.isSolved() } -> std::same_as<bool>;
+    { s.makeMove(m) } -> std::same_as<void>;
+};
+
 
 template<SolvableState State, std::ranges::input_range R>
 requires std::same_as<std::ranges::range_value_t<R>, typename State::move_t>
@@ -58,5 +66,15 @@ void executeMoves(State& s, std::string moves) {
 
     executeMoves(s, split);
 }
+
+template<typename State>
+concept ParsableState = requires(State &s, const size_t index) {
+    typename State::color_t;
+
+    { State::SIZE } -> std::same_as<const std::size_t &>;
+    { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t &>;
+    // ReSharper disable once CppRedundantTypenameKeyword
+    { s[index] } -> std::same_as<typename State::color_t &>;
+};
 
 #endif // CPPCLASS_STATESHARED_H

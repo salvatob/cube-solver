@@ -4,15 +4,6 @@
 #include "../../Move.h"
 
 
-template<typename State>
-concept SolvableState = requires(State &s, const State &cs, typename State::move_t m) {
-    // TODO add requirement for MOVE GENERATION injection in the state
-    typename State::move_t;
-    { cs.isSolved() } -> std::same_as<bool>;
-    { s.makeMove(m) } -> std::same_as<void>;
-};
-
-
 // forward declaration of the simple 2x2 State class
 class State2;
 
@@ -40,15 +31,6 @@ bool operator==(const A& a, const B& b) {
     return a.toSimple() == b.toSimple();
 }
 
-template<typename State>
-concept ParsableState = requires(State &s, const size_t index) {
-    typename State::color_t;
-
-    { State::SIZE } -> std::same_as<const std::size_t&>;
-    { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t&>;
-    // ReSharper disable once CppRedundantTypenameKeyword
-    { s[index] } -> std::same_as<typename  State::color_t &>;
-};
 
 
 #endif // CPPCLASS_STATECONCEPT_H
