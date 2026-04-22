@@ -104,9 +104,22 @@ void testState3() {
     initial.print();
 }
 
+void testParser() {
+    auto str = "BYRGRGRWYOGWYBOORWYWOBGB";
+    try {
+        auto s1 = CubeParser::parse<State2>(str);
+        auto s2 = CubeParser::parse<State3>(str);
+
+    } catch (std::exception &e) {
+        std::cout << e.what() << std::endl;
+    }
+}
+
 int main() {
-    testState3();
+    testParser();
     return 0;
+    // testState3();
+    // return 0;
     // auto initial = State3::initial();
     // initial.print();
     //
