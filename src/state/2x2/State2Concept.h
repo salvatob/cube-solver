@@ -3,11 +3,21 @@
 #include <ranges>
 #include "../../Move.h"
 
+
+template<typename State>
+concept SolvableState = requires(State &s, const State &cs, typename State::move_t m) {
+    // TODO add requirement for MOVE GENERATION injection in the state
+    typename State::move_t;
+    { cs.isSolved() } -> std::same_as<bool>;
+    { s.makeMove(m) } -> std::same_as<void>;
+};
+
+
 // forward declaration of the simple 2x2 State class
 class State2;
 
 template<typename State>
-concept State2x2 = requires(State s, const State cs, Move2 m) {
+concept State2x2 = requires(State &s, const State &cs, Move2 m) {
     { cs.isSolved() } -> std::same_as<bool>;
 
     { s.makeMove(m) } -> std::same_as<void>;
@@ -31,22 +41,6 @@ bool operator==(const A& a, const B& b) {
 }
 
 
-template<State2x2 State, std::ranges::input_range R>
-void executeMoves(State& s, R moves) {
-    for (auto m: moves) {
-        s.makeMove(m);
-    }
-}
 
-
-template<State2x2 State>
-void executeMoves(State& s, std::string moves) {
-    auto split = moves |
-        std::ranges::views::split(' ') |
-        std::ranges::views::filter([](auto&& x){return ! x.empty();}) |
-        std::ranges::views::transform([](auto&& m) -> Move2 {return parseMove(std::string_view(m));});
-
-    executeMoves(s, split);
-}
 
 #endif // CPPCLASS_STATECONCEPT_H

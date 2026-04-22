@@ -63,31 +63,6 @@ std::ostream &operator<<(std::ostream &os, const Move3 &m) {
     }
 }
 
-Move3 parseMove3(const std::string_view str) {
-    // TODO make it constexpr
-    const std::string layers = "ULFRBD";
-
-    if (str.empty() || str.length() > 2)
-        throw std::invalid_argument("Invalid Move3 string");
-
-    char layer = str[0];
-    size_t layerIndex = layers.find(layer);
-
-    if (layerIndex == std::string::npos)
-        throw std::invalid_argument("Invalid Move3 string");
-
-    uint8_t offset = 0;
-    if (str.length() == 2) {
-        switch (str[1]) {
-            case '2' : offset = 1; break;
-            case '\'': offset = 2; break;
-            default : throw std::invalid_argument("Invalid Move3 string");
-        }
-    }
-
-    uint8_t move = layerIndex * 3 + offset;
-    return Move3{move};
-}
 
 /// Deconstructs a move into face/layer index, and how much to turn (1 means 90° clockwise...)
 std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m) {

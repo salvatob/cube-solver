@@ -28,6 +28,8 @@ class NCState2 {
     friend inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b);
     friend struct std::hash<NCState2>;
 public:
+    using move_t = Move2;
+
     NCState2() = default;
 
     constexpr bool isSolved() const;
@@ -55,6 +57,7 @@ public:
 };
 
 static_assert(State2x2<NCState2>);
+static_assert(SolvableState<NCState2>);
 
 inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b) {
     return a.data_ <=> b.data_;

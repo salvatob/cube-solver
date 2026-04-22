@@ -3,6 +3,7 @@
 #include <iostream>
 #include <span>
 #include "../../Move.h"
+#include "../2x2/State2Concept.h"
 #include "../StateShared.h"
 
 
@@ -11,6 +12,7 @@ public:
     constexpr static size_t FACE_AREA = 3*3;
     constexpr static size_t NUM_OF_STICKERS = 6 * FACE_AREA;
     using color_t = Color;
+    using move_t = Move3;
 
     using const_face = std::span<const color_t, FACE_AREA>;
     using value_face = std::span<color_t, FACE_AREA>;
@@ -50,13 +52,13 @@ public:
     std::tuple<RotationMove, RotationMove> normalize();
 
 
-    void makeMove(Move3 m);
+    void makeMove(move_t m);
 
     void makeRotation(RotationMove r);
 };
 
 static_assert(StateShared::NormalizableState<State3>);
-
+static_assert(SolvableState<State3>);
 
 inline std::ostream &operator<<(std::ostream &os, const State3 &s) {
     s.print(os);

@@ -86,7 +86,10 @@ void testState3() {
     auto initial = State3::initial();
     initial.print();
 
-    initial.makeMove(Move3::U);
+    // initial.makeMove(Move3::U);
+    std::string moves = "B' R' L F R U L' D F' R' B2 R' F2 L' D2 B2 R F2 L' F2 L'";
+    executeMoves(initial, moves);
+
     initial.print();
 }
 

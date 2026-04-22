@@ -15,6 +15,8 @@ public:
     constexpr static size_t NUM_OF_STICKERS = 6*2*2;
     constexpr static size_t FACE_AREA = 2*2;
     using color_t = Color;
+    using move_t = Move2;
+
     using const_face = std::span<const color_t, FACE_AREA>;
     using value_face = std::span<color_t, FACE_AREA>;
 
@@ -43,7 +45,7 @@ public:
 
     State2 toSimple() const;
 
-    constexpr void makeMove(Move2 m);
+    constexpr void makeMove(move_t m);
     constexpr void RMove();
     constexpr void UMove();
     constexpr void FMove();
@@ -68,6 +70,7 @@ public:
 };
 
 static_assert(State2x2<State2>);
+static_assert(SolvableState<State2>);
 static_assert(StateShared::NormalizableState<State2>);
 
 
@@ -234,7 +237,7 @@ constexpr void State2::FpMove() {
     FMove();
 }
 
-constexpr void State2::makeMove(Move2 m) {
+constexpr void State2::makeMove(move_t m) {
     switch (m) {
         case Move2::R:
             RMove();

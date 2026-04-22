@@ -53,20 +53,6 @@ enum class RotationMove : std::uint8_t {
 
 std::ostream& operator<<(std::ostream& os, const Move2& m);
 
-inline Move2 parseMove(std::string_view move) {
-    if (move == "R") return Move2::R;
-    if (move == "R2") return Move2::R2;
-    if (move == "Rp" || move == "R'") return Move2::Rp;
-
-    if (move == "U") return Move2::U;
-    if (move == "U2") return Move2::U2;
-    if (move == "Up" || move == "U'") return Move2::Up;
-
-    if (move == "F") return Move2::F;
-    if (move == "F2") return Move2::F2;
-    if (move == "Fp" || move == "F'") return Move2::Fp;
-    throw std::invalid_argument("Invalid move signature : {" + std::string(move) + "}");
-}
 
 constexpr std::array POSSIBLE_MOVES = {
     Move2::R,
@@ -152,8 +138,55 @@ enum class Move3 : std::uint8_t {
 
 std::ostream &operator<<(std::ostream &os, const Move3 &m);
 
-Move3 parseMove3(const std::string_view str);
-
 std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m);
+
+// TODO I am pretty proud of this template magic
+template<typename MoveType>
+MoveType parseMove(std::string_view move) {
+    throw std::logic_error("Not implemented yet!");
+}
+
+template<>
+constexpr Move2 parseMove<Move2>(std::string_view move) {
+    if (move == "R") return Move2::R;
+    if (move == "R2") return Move2::R2;
+    if (move == "Rp" || move == "R'") return Move2::Rp;
+
+    if (move == "U") return Move2::U;
+    if (move == "U2") return Move2::U2;
+    if (move == "Up" || move == "U'") return Move2::Up;
+
+    if (move == "F") return Move2::F;
+    if (move == "F2") return Move2::F2;
+    if (move == "Fp" || move == "F'") return Move2::Fp;
+    throw std::invalid_argument("Invalid move signature : {" + std::string(move) + "}");
+}
+
+template<>
+constexpr Move3 parseMove<Move3>(const std::string_view str) {
+    // TODO make it constexpr
+    const std::string layers = "ULFRBD";
+
+    if (str.empty() || str.length() > 2)
+        throw std::invalid_argument("Invalid Move3 string");
+
+    char layer = str[0];
+    size_t layerIndex = layers.find(layer);
+
+    if (layerIndex == std::string::npos)
+        throw std::invalid_argument("Invalid Move3 string");
+
+    uint8_t offset = 0;
+    if (str.length() == 2) {
+        switch (str[1]) {
+            case '2' : offset = 1; break;
+            case '\'': offset = 2; break;
+            default : throw std::invalid_argument("Invalid Move3 string");
+        }
+    }
+
+    uint8_t move = layerIndex * 3 + offset;
+    return Move3{move};
+}
 
 #endif // CPPCLASS_MOVE_H

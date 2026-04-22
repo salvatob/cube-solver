@@ -3,6 +3,7 @@
 #include <concepts>
 
 #include "../Move.h"
+#include "2x2/State2Concept.h"
 
 namespace StateShared {
     template<typename S>
@@ -35,6 +36,27 @@ namespace StateShared {
         }
         throw std::logic_error("Can't normalize state, it is probably in an incorrect format");
     }
+}
+
+
+template<SolvableState State, std::ranges::input_range R>
+requires std::same_as<std::ranges::range_value_t<R>, typename State::move_t>
+void executeMoves(State &s, R moves) {
+    for (auto m: moves) {
+        s.makeMove(m);
+    }
+}
+
+template<SolvableState State>
+void executeMoves(State& s, std::string moves) {
+    auto split = moves |
+        std::ranges::views::split(' ') |
+        std::ranges::views::filter([](auto&& x){return ! x.empty();}) |
+        std::ranges::views::transform([](auto&& m) -> State::move_t {
+            return parseMove<typename State::move_t>(std::string_view(m));
+        });
+
+    executeMoves(s, split);
 }
 
 #endif // CPPCLASS_STATESHARED_H
