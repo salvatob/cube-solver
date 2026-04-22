@@ -13,7 +13,9 @@ namespace Permutations {
                {{0 + 6, 36 + 2, 45 + 6, 18 + 6}}}},
 
              // F
-             {{{{0 + 6, 9 + 8, 45 + 2, 27 + 0}}, {{0 + 7, 9 + 5, 45 + 1, 27 + 3}}, {{0 + 8, 9 + 2, 45 + 0, 27 + 6}}}},
+             {{{{0 + 6, 9 + 8, 45 + 2, 27 + 0}},
+                 {{0 + 7, 9 + 5, 45 + 1, 27 + 3}},
+                 {{0 + 8, 9 + 2, 45 + 0, 27 + 6}}}},
 
              // R
              {{{{0 + 2, 18 + 2, 45 + 2, 36 + 6}},
@@ -21,7 +23,9 @@ namespace Permutations {
                {{0 + 8, 18 + 8, 45 + 8, 36 + 0}}}},
 
              // B
-             {{{{0 + 0, 27 + 2, 45 + 8, 9 + 6}}, {{0 + 1, 27 + 5, 45 + 7, 9 + 3}}, {{0 + 2, 27 + 8, 45 + 6, 9 + 0}}}},
+             {{{{0 + 0, 27 + 2, 45 + 8, 9 + 6}},
+                 {{0 + 1, 27 + 5, 45 + 7, 9 + 3}},
+                 {{0 + 2, 27 + 8, 45 + 6, 9 + 0}}}},
 
              // D
              {{{{18 + 6, 9 + 6, 36 + 6, 27 + 6}},
@@ -72,17 +76,17 @@ namespace Permutations {
 
 void State3::rotateRingClockwise(CubeFace face_) {
     auto faceIndex = static_cast<size_t>(face_);
-    for (auto& r : Permutations::RINGS[faceIndex])
+    for (auto &r: Permutations::RINGS[faceIndex])
         cycle4Clockwise(r);
 }
 void State3::rotateRingCounter(CubeFace face_) {
     auto faceIndex = static_cast<size_t>(face_);
-    for (auto& r : Permutations::RINGS[faceIndex])
+    for (auto &r: Permutations::RINGS[faceIndex])
         cycle4Counter(r);
 }
 void State3::rotateRingDouble(CubeFace face_) {
     auto faceIndex = static_cast<size_t>(face_);
-    for (auto& r : Permutations::RINGS[faceIndex])
+    for (auto &r: Permutations::RINGS[faceIndex])
         cycle4Double(r);
 }
 
@@ -156,4 +160,3 @@ void State3::makeMove(Move3 m) {
 void State3::makeRotation(RotationMove r) {
     std::cout << "State3 makeRotation() was called even tho it isn't yet implememnted.";
 }
-

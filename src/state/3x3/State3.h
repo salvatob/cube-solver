@@ -25,9 +25,11 @@ private:
     void cycle4Clockwise(std::array<uint8_t, 4> indices);
     void cycle4Counter(std::array<uint8_t, 4> indices);
     void cycle4Double(std::array<uint8_t, 4> indices);
+
     void rotateRingClockwise(CubeFace face_);
     void rotateRingCounter(CubeFace face_);
     void rotateRingDouble(CubeFace face_);
+
     void spinFace(CubeFace face_, size_t amount);
     void turnLayer(CubeFace face_, size_t amount);
     void printFaceRow(std::ostream &os, CubeFace face_, size_t index) const;

@@ -99,4 +99,5 @@ void State3::print(std::ostream &os) const {
         printFaceRow(os, CubeFace::DOWN, i);
         os << std::endl;
     }
+    os << std::endl;
 }
