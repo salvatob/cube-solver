@@ -88,8 +88,19 @@ void testState3() {
 
     // initial.makeMove(Move3::U);
     std::string moves = "B' R' L F R U L' D F' R' B2 R' F2 L' D2 B2 R F2 L' F2 L'";
+
     executeMoves(initial, moves);
 
+    initial.print();
+    initial.makeRotation(RotationMove::Xp);
+    initial.print();
+    initial.makeRotation(RotationMove::Z);
+    initial.print();
+    initial.makeRotation(RotationMove::X2);
+    initial.print();
+    initial.makeRotation(RotationMove::Y2);
+    initial.print();
+    initial.makeRotation(RotationMove::Xp);
     initial.print();
 }
 

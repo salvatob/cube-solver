@@ -203,6 +203,7 @@ void State3::rotateZ(size_t amount = 1) {
 
 
 void State3::makeRotation(RotationMove r) {
+    if (r == RotationMove::Identity) return;
     auto [dir, amount] = deconstructRotation(r);
     switch (dir) {
         case 0:
@@ -211,8 +212,9 @@ void State3::makeRotation(RotationMove r) {
         case 1:
             rotateY(amount);
             break;
-        case 3:
+        case 2:
             rotateZ(amount);
+            break;
         default:
             throw std::invalid_argument("State3::makeRotation() - Invalid rotation move.");
     }

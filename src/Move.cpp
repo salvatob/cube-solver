@@ -71,6 +71,8 @@ std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m) {
 }
 
 std::tuple<uint8_t, uint8_t> deconstructRotation(RotationMove r) {
-    auto i = static_cast<uint8_t>(r) + 1; // - 1 because first RotationMove is Identity
+    if (r == RotationMove::Identity)
+        throw std::invalid_argument("deconstructRotation(RotationMove) - cannot destruct Identity rotation");
+    auto i = static_cast<uint8_t>(r) - 1; // - 1 because first RotationMove is Identity
     return {i/3,i%3+1};
 }
