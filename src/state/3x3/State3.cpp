@@ -78,7 +78,6 @@ void State3::printFaceRow(std::ostream &os, CubeFace face_, size_t index) const 
     }
 }
 
-
 void State3::print(std::ostream &os) const {
     for (int i = 0; i < 3; ++i) {
         printPadding(os);

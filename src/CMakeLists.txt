@@ -15,6 +15,7 @@ add_library( cube_solver_lib
         state/3x3/State3.h
         state/StateShared.cpp
         state/StateShared.h
+        state/3x3/Permutations.cpp
 )
 
 target_compile_features(cube_solver_lib PUBLIC cxx_std_23)

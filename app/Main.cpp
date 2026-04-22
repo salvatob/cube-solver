@@ -5,6 +5,7 @@
 #include "../src/Parser.h"
 #include "../src/solvers/BFSSolver.h"
 #include "../src/state/2x2/NCState2.h"
+#include "../src/state/3x3/State3.h"
 
 void trySearch() {
     auto initial = State2::initial();
@@ -81,7 +82,21 @@ void idk() {
     std::cout << (fs.isSolved() ? "yes" : "no") << std::endl;
 }
 
+void testState3() {
+    auto initial = State3::initial();
+    initial.print();
+
+    initial.makeMove(Move3::U);
+    initial.print();
+}
+
 int main() {
+    testState3();
+    return 0;
+    // auto initial = State3::initial();
+    // initial.print();
+    //
+    // return 0;
     // idk();
     // testNCState();
     // testNormalization();
@@ -99,8 +114,9 @@ int main() {
     // std::cout << str << std::endl;
 
     State2 s = CubeParser::parse(str);
+    s.print();
     s.normalize();
-
+    s.print();
     auto fs = NCState2(s);
 
     auto node = BFSNode(fs);
