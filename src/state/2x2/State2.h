@@ -5,9 +5,8 @@
 #include <iostream>
 #include <span>
 
+#include "../StateShared.h"
 #include "State2Concept.h"
-
-
 
 
 /// Encapsulates a state of a 2x2 cube.
@@ -69,6 +68,7 @@ public:
 };
 
 static_assert(State2x2<State2>);
+static_assert(StateShared::NormalizableState<State2>);
 
 
 /// Creates an EMPTY instance. Colors needs to be set by the user.

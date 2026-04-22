@@ -13,6 +13,8 @@ add_library( cube_solver_lib
         state/2x2/State2Concept.h
         state/3x3/State3.cpp
         state/3x3/State3.h
+        state/StateShared.cpp
+        state/StateShared.h
 )
 
 target_compile_features(cube_solver_lib PUBLIC cxx_std_23)

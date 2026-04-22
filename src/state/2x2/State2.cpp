@@ -2,6 +2,8 @@
 #include "State2.h"
 
 #include <format>
+
+#include "../StateShared.h"
 void State2::rotateY() {
     spinFace(CubeFace::UP);
     spinFace(CubeFace::DOWN,3);
@@ -115,25 +117,7 @@ bool State2::isNormalized() const {
 
 
 std::tuple<RotationMove, RotationMove> State2::normalize() {
-    if (isNormalized()) return {};
-    auto primaryMoves = {RotationMove::Identity, RotationMove::X, RotationMove::X2, RotationMove::Xp, RotationMove::Z, RotationMove::Zp};
-    auto secondaryMoves = {RotationMove::Identity, RotationMove::Y, RotationMove::Y2, RotationMove::Yp};
-
-
-    for (auto firstMove: primaryMoves) {
-        for (auto secondMove: secondaryMoves) {
-            State2 copy = *this;
-            copy.makeRotation(firstMove);
-            copy.makeRotation(secondMove);
-
-            if (copy.isNormalized()) {
-                stickers_ = copy.stickers_;
-                return {firstMove, secondMove};
-            }
-        }
-    }
-    throw std::logic_error("Can't normalize state, it is probably in an incorrect format");
-
+    return StateShared::normalize(*this);
 }
 
 

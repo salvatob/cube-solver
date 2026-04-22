@@ -34,6 +34,10 @@ State3::value_face State3::face(CubeFace f) {
     return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
+std::tuple<RotationMove, RotationMove> State3::normalize() {
+    return StateShared::normalize(*this);
+}
+
 void printPadding(std::ostream &os) {
     os << "    ";
 }

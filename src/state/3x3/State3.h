@@ -3,6 +3,7 @@
 #include <iostream>
 #include <span>
 #include "../../Move.h"
+#include "../StateShared.h"
 
 
 class State3 {
@@ -45,6 +46,9 @@ public:
 
     void makeRotation(RotationMove r);
 };
+
+static_assert(StateShared::NormalizableState<State3>);
+
 
 inline std::ostream &operator<<(std::ostream &os, const State3 &s) {
     s.print(os);
