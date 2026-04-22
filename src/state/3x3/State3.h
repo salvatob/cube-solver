@@ -20,7 +20,7 @@ private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
     void spinFace(CubeFace face);
-
+    void printFaceRow(std::ostream &os, CubeFace face_, size_t index) const;
 public:
     /// Creates an EMPTY instance with no Colors.
     /// For the initial solved cube state use the static initial() method.
@@ -46,5 +46,9 @@ public:
     void makeRotation(RotationMove r);
 };
 
+inline std::ostream &operator<<(std::ostream &os, const State3 &s) {
+    s.print(os);
+    return os;
+}
 
 #endif // CPPCLASS_STATE3_H

@@ -34,8 +34,37 @@ State3::value_face State3::face(CubeFace f) {
     return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
-// void print()
+void printPadding(std::ostream &os) {
+    os << "    ";
+}
+
+void State3::printFaceRow(std::ostream &os, CubeFace face_, size_t index) const {
+    const_face stickers = face(face_);
+    for (int i = 0; i < 3; ++i) {
+        printShort(os, stickers[ index*3+i]);
+    }
+}
+
 
 void State3::print(std::ostream &os) const {
-
+    for (int i = 0; i < 3; ++i) {
+        printPadding(os);
+        printFaceRow(os, CubeFace::UP, i);
+        os << std::endl;
+    }
+    for (int i = 0; i < 3; ++i) {
+        printFaceRow(os, CubeFace::LEFT, i);
+        os << " ";
+        printFaceRow(os, CubeFace::FRONT, i);
+        os << " ";
+        printFaceRow(os, CubeFace::RIGHT, i);
+        os << " ";
+        printFaceRow(os, CubeFace::BACK, i);
+        os << std::endl;
+    }
+    for (int i = 0; i < 3; ++i) {
+        printPadding(os);
+        printFaceRow(os, CubeFace::DOWN, i);
+        os << std::endl;
+    }
 }
