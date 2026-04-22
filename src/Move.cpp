@@ -62,17 +62,3 @@ std::ostream &operator<<(std::ostream &os, const Move3 &m) {
         default:throw std::logic_error("There is no way this gets called");
     }
 }
-
-
-/// Deconstructs a move into face/layer index, and how much to turn (1 means 90° clockwise...)
-std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m) {
-    auto i = static_cast<uint8_t>(m);
-    return {i/3,i%3+1};
-}
-
-std::tuple<uint8_t, uint8_t> deconstructRotation(RotationMove r) {
-    if (r == RotationMove::Identity)
-        throw std::invalid_argument("deconstructRotation(RotationMove) - cannot destruct Identity rotation");
-    auto i = static_cast<uint8_t>(r) - 1; // - 1 because first RotationMove is Identity
-    return {i/3,i%3+1};
-}
