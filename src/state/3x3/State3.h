@@ -11,37 +11,37 @@ public:
     constexpr static size_t NUM_OF_STICKERS = 6 * FACE_AREA;
     using color_t = Color;
 
-    using const_face2 = std::span<const color_t, FACE_AREA>;
-    using value_face2 = std::span<color_t, FACE_AREA>;
+    using const_face = std::span<const color_t, FACE_AREA>;
+    using value_face = std::span<color_t, FACE_AREA>;
 
     friend class CubeParser;
-    // friend class NCState3;
 
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
-    constexpr void spinFace(CubeFace face);
+    void spinFace(CubeFace face);
 
 public:
-    constexpr State3();
-    explicit constexpr State3(Color c);
+    /// Creates an EMPTY instance with no Colors.
+    /// For the initial solved cube state use the static initial() method.
 
-    constexpr static State3 initial();
+    State3() = default;
+    explicit State3(Color c);
+
+     static State3 initial();
 
     void print(std::ostream& os = std::cout) const;
-    constexpr const_face2 face(CubeFace f) const;
-    constexpr value_face2 face(CubeFace f);
+    const_face face(CubeFace f) const;
+    value_face face(CubeFace f);
 
     bool operator==(const State3 &) const = default;
 
-    constexpr bool isSolved() const;
+    bool isSolved() const;
     bool isNormalized() const;
-    // TODO normalize() should return the rotations it did
-    void normalize();
+    std::tuple<RotationMove, RotationMove> normalize();
 
-    State3 toSimple() const;
 
-    constexpr void makeMove(Move2 m);
+    void makeMove(Move2 m);
 
     void makeRotation(RotationMove r);
 };

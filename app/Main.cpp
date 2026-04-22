@@ -105,6 +105,7 @@ int main() {
 
     auto node = BFSNode(fs);
 
+
     // BFSSolver<SimpleMoveGenerator<NCState2>> solver;
     // BFSSolver<SmartMoveGenerator<NCState2>> solver;
     CacheSolver<std::set<NCState2>> solver;
