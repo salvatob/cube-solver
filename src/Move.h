@@ -154,4 +154,6 @@ std::ostream &operator<<(std::ostream &os, const Move3 &m);
 
 Move3 parseMove3(const std::string_view str);
 
+std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m);
+
 #endif // CPPCLASS_MOVE_H

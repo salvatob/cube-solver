@@ -88,3 +88,9 @@ Move3 parseMove3(const std::string_view str) {
     uint8_t move = layerIndex * 3 + offset;
     return Move3{move};
 }
+
+/// Deconstructs a move into face/layer index, and how much to turn (1 means 90° clockwise...)
+std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m) {
+    auto i = static_cast<uint8_t>(m);
+    return {i/3,i%3+1};
+}
