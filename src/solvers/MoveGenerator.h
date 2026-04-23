@@ -89,9 +89,7 @@ std::span<const Move2> SmartMoveGenerator<StateType>::getPossibleMoves() {
     if (initial_.moves.empty())
         return POSSIBLE_MOVES;
 
-    const CubeFace lastMoveLayer = layer(initial_.moves.back());
-
-    return filteredMovesLookup(lastMoveLayer);
+    return getFilteredMoves(initial_.moves.back());
 }
 
 

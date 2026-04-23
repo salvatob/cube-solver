@@ -82,44 +82,50 @@ constexpr CubeFace layer(Move2 m) {
 
 constexpr size_t FILTERED_2x2_MOVES_SIZE = POSSIBLE_MOVES.size() - 3;
 
-/// Returns all moves, that would move different layer that m
-constexpr auto filteredMoves(Move2 m) {
-    auto forbiddenLayer = layer(m);
+namespace moveLookupSetup {
 
-    size_t i = 0;
-    std::array<Move2, FILTERED_2x2_MOVES_SIZE> result{};
-    for (auto move : POSSIBLE_MOVES) {
-        if (layer(move) != forbiddenLayer) {
-            result[i++] = move;
+
+    /// Returns all moves, that would move different layer that m
+    constexpr auto filteredMoves(Move2 m) {
+        auto forbiddenLayer = layer(m);
+
+        size_t i = 0;
+        std::array<Move2, FILTERED_2x2_MOVES_SIZE> result{};
+        for (auto move : POSSIBLE_MOVES) {
+            if (layer(move) != forbiddenLayer) {
+                result[i++] = move;
+            }
         }
+        return result;
     }
-    return result;
+
+    static_assert(layer(Move2::F2) == CubeFace::FRONT);
+    constexpr auto withoutF = filteredMoves(Move2::F);
+    static_assert(std::ranges::find(withoutF, Move2::F) == withoutF.end());
+    static_assert(std::ranges::find(withoutF, Move2::R) != withoutF.end());
+
+
+
+    constexpr std::array<std::array<Move2, FILTERED_2x2_MOVES_SIZE>, 3> FILTERED_2x2_MOVES_LOOKUP = [] {
+        std::array<std::array<Move2, FILTERED_2x2_MOVES_SIZE>, 3> result{};
+        result[0] = filteredMoves(Move2::R);
+        result[1] = filteredMoves(Move2::U);
+        result[2] = filteredMoves(Move2::F);
+        return result;
+    }();
 }
 
-static_assert(layer(Move2::F2) == CubeFace::FRONT);
-constexpr auto withoutF = filteredMoves(Move2::F);
-static_assert(std::ranges::find(withoutF, Move2::F) == withoutF.end());
-static_assert(std::ranges::find(withoutF, Move2::R) != withoutF.end());
-
-
-
-constexpr std::array<std::array<Move2, FILTERED_2x2_MOVES_SIZE>, 3> FILTERED_2x2_MOVES_LOOKUP = [] {
-    std::array<std::array<Move2, FILTERED_2x2_MOVES_SIZE>, 3> result{};
-    result[0] = filteredMoves(Move2::R);
-    result[1] = filteredMoves(Move2::U);
-    result[2] = filteredMoves(Move2::F);
-    return result;
-}();
-
-constexpr const std::array<Move2, FILTERED_2x2_MOVES_SIZE>& filteredMovesLookup(CubeFace layer) {
-    switch (layer) {
-        case CubeFace::RIGHT:   return FILTERED_2x2_MOVES_LOOKUP[0];
-        case CubeFace::UP:      return FILTERED_2x2_MOVES_LOOKUP[1];
-        case CubeFace::FRONT:   return FILTERED_2x2_MOVES_LOOKUP[2];
+constexpr const auto& getFilteredMoves(Move2 m) {
+    auto l = layer(m);
+    switch (l) {
+        case CubeFace::RIGHT:   return moveLookupSetup::FILTERED_2x2_MOVES_LOOKUP[0];
+        case CubeFace::UP:      return moveLookupSetup::FILTERED_2x2_MOVES_LOOKUP[1];
+        case CubeFace::FRONT:   return moveLookupSetup::FILTERED_2x2_MOVES_LOOKUP[2];
         default:
             throw std::invalid_argument("This layer has no filtered moves lookup.");
     }
 }
+
 
 
 
@@ -202,30 +208,37 @@ constexpr Move3 parseMove<Move3>(const std::string_view str) {
 
 constexpr uint8_t FILTERED_3x3_MOVES_SIZE = 18-3;
 
-/// Returns all moves, that would move different layer that m
-constexpr auto filteredMoves(Move3 m) {
-    auto [layerIndex,_] = deconstructMove(m);
-    std::array<Move3, FILTERED_3x3_MOVES_SIZE> moves{};
-    for (int i = 0; i < FILTERED_3x3_MOVES_SIZE; ++i) {
-        if (i >= layerIndex*3)
-            moves[i] = static_cast<Move3>(i+3);
-        else
-            moves[i] = static_cast<Move3>(i);
+namespace moveLookupSetup {
+
+    /// Returns all moves, that would move different layer that m
+    constexpr auto filteredMoves(CubeFace layer) {
+        auto layerIndex = static_cast<size_t>(layer);
+        std::array<Move3, FILTERED_3x3_MOVES_SIZE> moves{};
+        for (int i = 0; i < FILTERED_3x3_MOVES_SIZE; ++i) {
+            if (i >= layerIndex*3)
+                moves[i] = static_cast<Move3>(i+3);
+            else
+                moves[i] = static_cast<Move3>(i);
+        }
+        return moves;
     }
-    return moves;
+
+    constexpr auto make_lookup() -> std::array<std::array<Move3, FILTERED_3x3_MOVES_SIZE>, 6> {
+        std::array<std::array<Move3, FILTERED_3x3_MOVES_SIZE>, 6> result{};
+        for (int i = 0; i < 6; ++i) {
+            result[i] = filteredMoves(static_cast<CubeFace>(i));
+        }
+        return result;
+    }
+
+    constexpr auto FILTERED_3x3_MOVES_LOOKUP = make_lookup();
 }
 
-constexpr auto make_lookup() -> std::array<std::array<Move3, FILTERED_3x3_MOVES_SIZE>, 6> {
-    std::array<std::array<Move3, FILTERED_3x3_MOVES_SIZE>, 6> result{};
-    result[0] = filteredMoves(Move3::U);
-    result[1] = filteredMoves(Move3::L);
-    result[2] = filteredMoves(Move3::F);
-    result[3] = filteredMoves(Move3::R);
-    result[4] = filteredMoves(Move3::B);
-    result[5] = filteredMoves(Move3::D);
-    return result;
+/// Returns all moves, that would move a different layer that the move m
+constexpr const auto& getFilteredMoves(Move3 m) {
+    auto [layerIndex, _] = deconstructMove(m);
+    return moveLookupSetup::FILTERED_3x3_MOVES_LOOKUP[layerIndex];
 }
 
-constexpr auto FILTERED_3x3_MOVES_LOOKUP = make_lookup();
 
 #endif // CPPCLASS_MOVE_H
