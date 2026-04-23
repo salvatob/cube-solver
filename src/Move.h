@@ -176,8 +176,7 @@ constexpr Move2 parseMove<Move2>(std::string_view move) {
 
 template<>
 constexpr Move3 parseMove<Move3>(const std::string_view str) {
-    // TODO make it constexpr
-    const std::string layers = "ULFRBD";
+    static constexpr std::string_view layers = "ULFRBD";
 
     if (str.empty() || str.length() > 2)
         throw std::invalid_argument("Invalid Move3 string");
