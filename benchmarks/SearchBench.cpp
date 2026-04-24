@@ -51,58 +51,15 @@ static void NCState(benchmark::State& state) {
 }
 
 
-//
-// static void smart_gen_smart_state_tree_cache(benchmark::State& state) {
-//     const int difficulty = state.range(0);
-//
-//     auto problem = generate_problem(difficulty);
-//     // problem.normalize();
-//
-//     for (auto _ : state) {
-//         // const State2 problem = problem;
-//         CacheSolver<std::set<NCState2>> solver;
-//
-//         auto result = solver.solve(problem);
-//
-//         benchmark::DoNotOptimize(result);
-//     }
-// }
-
-
-
-// static void smart_gen_smart_state_hash_cache(benchmark::State& state) {
-//     const int difficulty = state.range(0);
-//
-//     auto problem = generate_problem(difficulty);
-//     // problem.normalize();
-//
-//     for (auto _ : state) {
-//         // const State2 problem = problem;
-//         CacheSolver<std::unordered_set<NCState2>> solver;
-//
-//         auto result = solver.solve(problem);
-//
-//         benchmark::DoNotOptimize(result);
-//     }
-// }
-
-
-
 BENCHMARK(NormalState2)
     ->Arg(3)
     ->Arg(9)
     ->Arg(11);
 
-BENCHMARK(NCState)
-    ->Arg(3)
-    ->Arg(9)
-    ->Arg(11);
+// BENCHMARK(NCState)
+//     ->Arg(3)
+//     ->Arg(9)
+//     ->Arg(11);
 
-// BENCHMARK(smart_gen_smart_state_tree_cache)
-//     ->Arg(3)
-//     ->Arg(9);
-// BENCHMARK(smart_gen_smart_state_hash_cache)
-//     ->Arg(3)
-//     ->Arg(9);
 
 BENCHMARK_MAIN();
