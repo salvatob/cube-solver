@@ -39,8 +39,16 @@ namespace StateShared {
 } // namespace StateShared
 
 
+template<typename T>
+concept Hashable = requires(const T &cr) {
+    { std::hash<T>{}(cr) } -> std::convertible_to<size_t>;
+};
+
 template<typename State>
-concept SolvableState = requires(State &s, const State &cs, const typename State::move_t m) {
+concept SolvableState =
+    std::equality_comparable<State> &&
+    Hashable<State> &&
+    requires(State &s, const State &cs, const typename State::move_t m) {
     typename State::move_t;
 
     { cs.isSolved() } -> std::same_as<bool>;
