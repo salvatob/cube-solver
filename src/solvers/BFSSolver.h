@@ -1,3 +1,4 @@
+// ReSharper disable CppRedundantTypenameKeyword
 #ifndef CPPCLASS_BFSSOLVER_H
 #define CPPCLASS_BFSSOLVER_H
 #include <queue>
@@ -13,29 +14,51 @@
 
 template<RubiksMoveGenerator Generator>
 class BFSSolver {
-    std::queue<BFSNode<typename Generator::state_t>> moveQueue_;
 public:
-    std::vector<typename  Generator::state_t::move_t> solve(Generator::state_t state);
+    using state_t = typename Generator::state_t;
+    using node_t = BFSNode<state_t>;
+    using move_t = typename state_t::move_t;
+private:
+    std::vector<BFSNode<state_t>> moveQueue_;
+    size_t head_ = 0;
+
+    [[nodiscard]] std::vector<move_t> retracePath(size_t nodeIndex);
+public:
+    std::vector<move_t> solve(state_t state);
 };
 
 
+// TODO this deosn't work
+template<RubiksMoveGenerator Generator>
+std::vector<typename BFSSolver<Generator>::move_t> BFSSolver<Generator>::retracePath(size_t nodeIndex) {
+    std::vector<move_t> path;
+    size_t lastIndex = nodeIndex;
+    while (lastIndex > 0) {
+        auto lastNode = moveQueue_[nodeIndex];
+        path.push_back(lastNode.lastMove);
+        lastIndex = lastNode.parentNodeIndex;
+    }
+    std::ranges::reverse(path);
+    return path;
+}
 
-template<RubiksMoveGenerator MoveGenerator>
-std::vector<typename  MoveGenerator::state_t::move_t>
-BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_t state) {
-    moveQueue_.emplace(state); // set initial state
+template<RubiksMoveGenerator Generator>
+std::vector<typename BFSSolver<Generator>::move_t>
+BFSSolver<Generator>::solve(state_t state) {
+    moveQueue_.emplace_back(state); // set initial state
 
     while (!moveQueue_.empty()) {
-        BFSNode currState = std::move(moveQueue_.front());
-        moveQueue_.pop();
+        const node_t &currState = moveQueue_[head_];
 
-        for (auto& nextState : MoveGenerator(currState)) {
-            if (nextState.state.isSolved())
-                return nextState.moves;
+        for (BFSNode<state_t>& nextNode : SmartMoveGenerator<state_t>(currState)) {
+            if (nextNode.state.isSolved())
+                return retracePath(head_);
 
-            moveQueue_.emplace(std::move(nextState));
+            nextNode.parentNodeIndex = head_;
+            moveQueue_.emplace_back(std::move(nextNode));
         }
 
+        ++head_;
     }
 
     return {};
@@ -53,55 +76,55 @@ concept SeenCache =
 };
 
 // TODO try to make some solver classes final and then test that
-
-/// Solver that will keep track of visited nodes and not process them again
-/// Currently only implemented for 2x2 Cube
-template <template<typename...> typename Cache, SolvableState State>
-requires SeenCache<Cache, State>
-class CacheSolver {
-    std::queue<BFSNode<State>> moveQueue_;
-    Cache<State> visited_;
-
-public:
-    std::vector<typename State::move_t> solve(State2 initial, bool verbose=false);
-};
-
-static_assert(SeenCache<std::set, NCState2>);
-static_assert(SeenCache<std::unordered_set, NCState2>);
-
-
-template <template<typename...> typename Cache, SolvableState State>
-requires SeenCache<Cache, State>
-std::vector<typename State::move_t>
-// auto
-CacheSolver<Cache, State>::solve(State2 initial, bool verbose) {
-    if (initial.isSolved()) return {};
-    // todo return the rotations as a part of the solution
-    auto normalizationRotation = initial.normalize();
-    auto fastInitial = NCState2(initial);
-
-    moveQueue_.emplace(fastInitial); // set initial state
-
-    while (!moveQueue_.empty()) {
-        BFSNode currState = std::move(moveQueue_.front());
-        moveQueue_.pop();
-
-        for (auto& nextState : SmartMoveGenerator(currState)) {
-            if (nextState.state.isSolved()) {
-                if (verbose)
-                    std::cout << visited_.size() << " nodes have been visited." << std::endl;
-
-                return nextState.moves;
-            }
-
-            if (visited_.contains(nextState.state))
-                continue;
-            visited_.insert(nextState.state);
-            moveQueue_.emplace(std::move(nextState));
-        }
-    }
-    return {};
-}
+//
+// /// Solver that will keep track of visited nodes and not process them again
+// /// Currently only implemented for 2x2 Cube
+// template <template<typename...> typename Cache, SolvableState State>
+// requires SeenCache<Cache, State>
+// class CacheSolver {
+//     std::queue<BFSNode<State>> moveQueue_;
+//     Cache<State> visited_;
+//
+// public:
+//     std::vector<typename State::move_t> solve(State2 initial, bool verbose=false);
+// };
+//
+// static_assert(SeenCache<std::set, NCState2>);
+// static_assert(SeenCache<std::unordered_set, NCState2>);
+//
+//
+// template <template<typename...> typename Cache, SolvableState State>
+// requires SeenCache<Cache, State>
+// std::vector<typename State::move_t>
+// // auto
+// CacheSolver<Cache, State>::solve(State2 initial, bool verbose) {
+//     if (initial.isSolved()) return {};
+//     // todo return the rotations as a part of the solution
+//     auto normalizationRotation = initial.normalize();
+//     auto fastInitial = NCState2(initial);
+//
+//     moveQueue_.emplace(fastInitial); // set initial state
+//
+//     while (!moveQueue_.empty()) {
+//         BFSNode currState = std::move(moveQueue_.front());
+//         moveQueue_.pop();
+//
+//         for (auto& nextState : SmartMoveGenerator(currState)) {
+//             if (nextState.state.isSolved()) {
+//                 if (verbose)
+//                     std::cout << visited_.size() << " nodes have been visited." << std::endl;
+//
+//                 return nextState.moves;
+//             }
+//
+//             if (visited_.contains(nextState.state))
+//                 continue;
+//             visited_.insert(nextState.state);
+//             moveQueue_.emplace(std::move(nextState));
+//         }
+//     }
+//     return {};
+// }
 
 
 #endif // CPPCLASS_BFSSOLVER_H
