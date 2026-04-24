@@ -75,8 +75,10 @@ BFSSolver<State>::solve(State state) {
         const node_t &currState = moveQueue_[head_];
 
         for (BFSNode<State> nextNode : SmartMoveGenerator<State>(currState)) {
-            nextNode.parentNodeIndex = head_;
             if (visited_.contains(nextNode.state)) continue;
+            visited_.insert(nextNode.state);
+
+            nextNode.parentNodeIndex = head_;
             moveQueue_.emplace_back(std::move(nextNode));
 
             // check after enqueuing, so the retrace path contains the current node as well
