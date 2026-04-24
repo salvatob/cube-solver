@@ -2,6 +2,7 @@
 #define CPPCLASS_STATE2_H
 #include <algorithm>
 #include <array>
+#include <cstring>
 #include <iostream>
 #include <span>
 
@@ -69,10 +70,22 @@ public:
     void rotateZ2();
     void rotateZp();
 
-    std::strong_ordering operator<=>(const State2 &other) const {
-        return stickers_ <=> other.stickers_;
+    // weird ordering trick however not really faster that default ordering
+    bool operator<(const State2& other) const {
+        return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) < 0;
     }
+    friend struct std::hash<State2> ;
+};
 
+template<>
+struct std::hash<State2> {
+    size_t operator()(const State2& s) const noexcept {
+        size_t h = 0;
+        for (auto v : s.stickers_) {
+            h = h * 31 + static_cast<size_t>(v);
+        }
+        return h;
+    }
 };
 
 static_assert(State2x2<State2>);
