@@ -43,7 +43,7 @@ template<SolvableState State>
 std::optional<typename State::move_t> BFSSolver<State>::initQueue(State &initialState) {
     moveQueue_.emplace_back(initialState, static_cast<move_t>(0), 0); // set very first state
 
-    for (BFSNode<State>& nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
+    for (BFSNode<State> nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
         nextNode.parentNodeIndex = head_;
         moveQueue_.emplace_back(std::move(nextNode));
 
@@ -62,18 +62,16 @@ std::vector<typename BFSSolver<State>::move_t>
 BFSSolver<State>::solve(State state) {
     if (state.isSolved()) return {};
 
+    // in case we solve the whole cube during preparation of the first state layer
     auto oneMoveSolution = initQueue(state);
     if (oneMoveSolution.has_value()) {
-        std::vector<move_t> sol = {};
-        auto move = oneMoveSolution.value();
-        sol.push_back(move);
-    return sol;
+        return {oneMoveSolution.value()};
     }
 
-    while (!moveQueue_.empty()) {
+    while (head_ < moveQueue_.size()) {
         const node_t &currState = moveQueue_[head_];
 
-        for (BFSNode<State>& nextNode : SmartMoveGenerator<State>(currState)) {
+        for (BFSNode<State> nextNode : SmartMoveGenerator<State>(currState)) {
             nextNode.parentNodeIndex = head_;
             moveQueue_.emplace_back(std::move(nextNode));
 
