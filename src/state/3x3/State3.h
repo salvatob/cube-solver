@@ -1,5 +1,6 @@
 #ifndef CPPCLASS_STATE3_H
 #define CPPCLASS_STATE3_H
+#include <cstring>
 #include <iostream>
 #include <span>
 #include "../../Move.h"
@@ -52,8 +53,6 @@ public:
     color_t& operator[](size_t index);
 
 
-    bool operator==(const State3 &) const = default;
-
     bool isSolved() const;
     bool isNormalized() const;
 
@@ -68,6 +67,46 @@ public:
          return stickers_ <=> other.stickers_;
     }
 
+    bool operator==(const State3& other) const noexcept {
+        return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) == 0;
+    }
+    friend struct std::hash<State3>;
+};
+
+
+template<>
+struct std::hash<State3> {
+    size_t operator()(const State3& s) const noexcept {
+        const uint8_t* data = reinterpret_cast<const uint8_t*>(s.stickers_.data());
+        size_t len = sizeof(s.stickers_);
+
+        size_t h = 0xcbf29ce484222325ull;
+
+        size_t i = 0;
+
+        // process 8 bytes at a time
+        for (; i + 8 <= len; i += 8) {
+            uint64_t k;
+            std::memcpy(&k, data + i, 8);
+
+            k ^= k >> 33;
+            k *= 0xff51afd7ed558ccdull;
+            k ^= k >> 33;
+            k *= 0xc4ceb9fe1a85ec53ull;
+            k ^= k >> 33;
+
+            h ^= k;
+            h *= 0x100000001b3ull;
+        }
+
+        // remainder
+        for (; i < len; ++i) {
+            h ^= data[i];
+            h *= 0x100000001b3ull;
+        }
+
+        return h;
+    }
 };
 
 
