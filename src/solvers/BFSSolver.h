@@ -1,6 +1,7 @@
 // ReSharper disable CppRedundantTypenameKeyword
 #ifndef CPPCLASS_BFSSOLVER_H
 #define CPPCLASS_BFSSOLVER_H
+#include <set>
 #include <vector>
 
 
@@ -17,6 +18,7 @@ public:
 private:
     std::vector<BFSNode<State>> moveQueue_;
     size_t head_ = 0;
+    std::set<State> visited_;
 
     [[nodiscard]] std::vector<move_t> retracePath(size_t nodeIndex);
     std::optional<move_t> initQueue(State &initialState);
@@ -45,8 +47,8 @@ std::optional<typename State::move_t> BFSSolver<State>::initQueue(State &initial
 
     for (BFSNode<State> nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
         nextNode.parentNodeIndex = head_;
+        visited_.insert(nextNode.state);
         moveQueue_.emplace_back(std::move(nextNode));
-
         // check after enqueuing, so the retrace path
         if (nextNode.state.isSolved())
             return nextNode.lastMove;
@@ -61,7 +63,7 @@ template<SolvableState State>
 std::vector<typename BFSSolver<State>::move_t>
 BFSSolver<State>::solve(State state) {
     if (state.isSolved()) return {};
-
+    visited_.insert(state);
     // in case we solve the whole cube during preparation of the first state layer
     auto oneMoveSolution = initQueue(state);
     if (oneMoveSolution.has_value()) {
@@ -73,6 +75,7 @@ BFSSolver<State>::solve(State state) {
 
         for (BFSNode<State> nextNode : SmartMoveGenerator<State>(currState)) {
             nextNode.parentNodeIndex = head_;
+            if (visited_.contains(nextNode.state)) continue;
             moveQueue_.emplace_back(std::move(nextNode));
 
             // check after enqueuing, so the retrace path contains the current node as well
