@@ -53,9 +53,9 @@ concept SolvableState = requires(State &s, const State &cs, const typename State
     >;
 };
 
-template<SolvableState State, std::ranges::input_range R>
-requires std::same_as<std::ranges::range_value_t<R>, typename State::move_t>
-void executeMoves(State &s, R moves) {
+template<SolvableState State, std::ranges::input_range Range>
+requires std::same_as<std::ranges::range_value_t<Range>, typename State::move_t>
+void executeMoves(State &s, Range moves) {
     for (auto m: moves) {
         s.makeMove(m);
     }
