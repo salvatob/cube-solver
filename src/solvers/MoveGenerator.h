@@ -17,6 +17,7 @@ struct BFSNode {
 template<typename Generator>
 concept RubiksMoveGenerator =
     requires { typename Generator::state_t; } &&
+    SolvableState<typename Generator::state_t> &&
     std::constructible_from<Generator, const BFSNode<typename Generator::state_t> &> &&
   std::ranges::input_range<Generator> &&
   std::same_as<std::ranges::range_value_t<Generator>, BFSNode<typename Generator::state_t>>;
