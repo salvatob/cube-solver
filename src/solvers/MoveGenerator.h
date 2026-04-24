@@ -26,7 +26,7 @@ template<typename Derived, SolvableState StateType>
 class MoveGeneratorBase {
 public:
     using state_t = StateType;
-    using move_t = StateType::move_t;
+    using move_t = typename StateType::move_t;
 
 protected:
     const BFSNode<StateType> &initial_;
@@ -61,23 +61,22 @@ class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateTy
 
     using Base = MoveGeneratorBase<SimpleMoveGenerator, StateType>;
 
-public:
+// public:
     using Base::Base;
 
-    static constexpr auto getMoves(const BFSNode<StateType> &) { return getAllMoves<typename StateType::move_t>(); }
+    static constexpr auto getMoves(const BFSNode<StateType> &) {
+        return getAllMoves<typename StateType::move_t>();
+    }
 };
 
 template<SolvableState StateType>
 class SmartMoveGenerator : public MoveGeneratorBase<SmartMoveGenerator<StateType>, StateType> {
-    using Base = MoveGeneratorBase<SmartMoveGenerator<StateType>, StateType>;
+    using Base = MoveGeneratorBase<SmartMoveGenerator, StateType>;
 
-public:
+// public:
     using Base::Base;
 
     static constexpr auto getMoves(const BFSNode<StateType> &node) {
-        if (node.parentNodeIndex == static_cast<size_t>(-1)) {
-            return getAllMoves<typename StateType::move_t>();
-        }
         return getFilteredMoves(node.lastMove);
     }
 };
