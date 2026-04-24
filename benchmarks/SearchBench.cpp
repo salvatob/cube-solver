@@ -10,10 +10,12 @@ static State2 generate_problem(int difficulty) {
     switch (difficulty) {
         case 3:
             return CubeParser::parse2("GROBYWGOBRYWYWBRGOYWBROG");
+        case 9:
+            return CubeParser::parse2("YYROBYBWBGRWWGBYOOGOGRWR");
+        case 11:
+            return CubeParser::parse2("YYYYORRRGBGGROOOBGBBWWWW");
     }
-    State2 s = CubeParser::parse2("YYROBYBWBGRWWGBYOOGOGRWR");
 
-    return s;
 }
 
 static void NormalState2(benchmark::State& state) {
@@ -88,11 +90,13 @@ static void NCState(benchmark::State& state) {
 
 BENCHMARK(NormalState2)
     ->Arg(3)
-    ->Arg(9);
+    ->Arg(9)
+    ->Arg(11);
 
 BENCHMARK(NCState)
     ->Arg(3)
-    ->Arg(9);
+    ->Arg(9)
+    ->Arg(11);
 
 // BENCHMARK(smart_gen_smart_state_tree_cache)
 //     ->Arg(3)
