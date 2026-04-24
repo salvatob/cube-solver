@@ -11,18 +11,18 @@
 
 
 
-template<Rubiks2x2MoveGenerator Generator>
+template<RubiksMoveGenerator Generator>
 class BFSSolver {
-    std::queue<BFSNode<typename Generator::state_type>> moveQueue_;
-
+    std::queue<BFSNode<typename Generator::state_t>> moveQueue_;
 public:
-    std::vector<Move2> solve(Generator::state_type state);
+    std::vector<typename  Generator::state_t::move_t> solve(Generator::state_t state);
 };
 
 
 
-template<Rubiks2x2MoveGenerator MoveGenerator>
-std::vector<Move2> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_type state) {
+template<RubiksMoveGenerator MoveGenerator>
+std::vector<typename  MoveGenerator::state_t::move_t>
+BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state_t state) {
     moveQueue_.emplace(state); // set initial state
 
     while (!moveQueue_.empty()) {
@@ -41,34 +41,43 @@ std::vector<Move2> BFSSolver<MoveGenerator>::solve(typename MoveGenerator::state
     return {};
 }
 
-template <typename C, typename T>
+/// Template of a data structure, that can be used as a cache of visited elements for a BFS algorithm
+/// Standard types that are satisfying would ba std::set and std::unordered_set
+template <template<typename...> typename C, typename T>
 concept SeenCache =
-    requires(C c, const C cc, T value)
+    requires(C<T> c, const C<T> cc, T value)
 {
     { c.insert(value) };
-    { c.contains(value) } -> std::convertible_to<bool>;
-    { cc.size() } -> std::same_as<size_t>;
+    { cc.contains(value) } -> std::convertible_to<bool>;
+    { cc.size() } -> std::same_as<std::size_t>;
 };
 
 // TODO try to make some solver classes final and then test that
-template <typename Cache>
-requires SeenCache<Cache, NCState2>
-class CacheSolver {
-    std::queue<BFSNode<NCState2>> moveQueue_;
-    // std::set<NCState2> visited_;
-    // std::unordered_set<NCState2> visited_;
-    Cache visited_;
-public:
-    std::vector<Move2> solve(State2 initial);
 
+/// Solver that will keep track of visited nodes and not process them again
+/// Currently only implemented for 2x2 Cube
+template <template<typename...> typename Cache, SolvableState State>
+requires SeenCache<Cache, State>
+class CacheSolver {
+    std::queue<BFSNode<State>> moveQueue_;
+    Cache<State> visited_;
+
+public:
+    std::vector<typename State::move_t> solve(State2 initial, bool verbose=false);
 };
 
+static_assert(SeenCache<std::set, NCState2>);
+static_assert(SeenCache<std::unordered_set, NCState2>);
 
-template <typename Cache>
-requires SeenCache<Cache, NCState2>
-std::vector<Move2> CacheSolver<Cache>::solve(State2 initial) {
+
+template <template<typename...> typename Cache, SolvableState State>
+requires SeenCache<Cache, State>
+std::vector<typename State::move_t>
+// auto
+CacheSolver<Cache, State>::solve(State2 initial, bool verbose) {
     if (initial.isSolved()) return {};
-    initial.normalize();
+    // todo return the rotations as a part of the solution
+    auto normalizationRotation = initial.normalize();
     auto fastInitial = NCState2(initial);
 
     moveQueue_.emplace(fastInitial); // set initial state
@@ -79,7 +88,9 @@ std::vector<Move2> CacheSolver<Cache>::solve(State2 initial) {
 
         for (auto& nextState : SmartMoveGenerator(currState)) {
             if (nextState.state.isSolved()) {
-                // std::cout << visited_.size() << " nodes have been visited." << std::endl;
+                if (verbose)
+                    std::cout << visited_.size() << " nodes have been visited." << std::endl;
+
                 return nextState.moves;
             }
 
@@ -88,15 +99,9 @@ std::vector<Move2> CacheSolver<Cache>::solve(State2 initial) {
             visited_.insert(nextState.state);
             moveQueue_.emplace(std::move(nextState));
         }
-
     }
-
     return {};
 }
-
-static_assert(SeenCache<std::set<NCState2>, NCState2>);
-
-static_assert(SeenCache<std::unordered_set<NCState2>, NCState2>);
 
 
 #endif // CPPCLASS_BFSSOLVER_H
