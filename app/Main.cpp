@@ -9,12 +9,12 @@
 
 void test3x3Solver() {
     auto state = State3::initial();
-    std::cout << "lololo" << std::endl;
+    // std::cout << "lololo" << std::endl;
 
     // state.print();
     // executeMoves(state, "U R U' R'");
-    executeMoves(state, "B R' D2 U' F' R'");
-    // executeMoves(state, "R U R' U' R' F R2 U' R' U' R U R' F'");
+    // executeMoves(state, "B R' D2 U' F' R'");
+    executeMoves(state, "R U R' U' R' F R2 U' R' U'");
     // state.print();
 
     BFSSolver<State3> solver;
@@ -29,7 +29,16 @@ void test3x3Solver() {
 }
 
 int main() {
-    std::cout << "here" << std::endl;
+    // auto state = State3::initial();
+    //
+    // BFSNode<State3> node {state, Move3::F2, 0};
+    // for (auto&& n : SmartMoveGenerator<State3>(node)) {
+    //
+    // }
+
+    // return 0;
+
+    // std::cout << "here" << std::endl;
     test3x3Solver();
     return 0;
     // auto str = "BYRGRGRWYOGWYBOORWYWOBGB";
