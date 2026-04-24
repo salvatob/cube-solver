@@ -63,7 +63,13 @@ public:
     void makeMove(move_t m);
 
     void makeRotation(RotationMove r);
+
+    std::strong_ordering operator<=>(const State3 &other) const {
+         return stickers_ <=> other.stickers_;
+    }
+
 };
+
 
 static_assert(StateShared::NormalizableState<State3>);
 static_assert(SolvableState<State3>);

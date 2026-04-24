@@ -69,6 +69,10 @@ public:
     void rotateZ2();
     void rotateZp();
 
+    std::strong_ordering operator<=>(const State2 &other) const {
+        return stickers_ <=> other.stickers_;
+    }
+
 };
 
 static_assert(State2x2<State2>);
