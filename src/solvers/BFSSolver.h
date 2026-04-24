@@ -33,10 +33,14 @@ template<RubiksMoveGenerator Generator>
 std::vector<typename BFSSolver<Generator>::move_t> BFSSolver<Generator>::retracePath(size_t nodeIndex) {
     std::vector<move_t> path;
     size_t lastIndex = nodeIndex;
+    bool lastMoveFound = false;
     while (lastIndex > 0) {
-        auto lastNode = moveQueue_[nodeIndex];
+        auto lastNode = moveQueue_[lastIndex];
         path.push_back(lastNode.lastMove);
         lastIndex = lastNode.parentNodeIndex;
+
+        // if (lastMoveFound) break;
+        // if (lastIndex == 0) lastMoveFound = true;
     }
     std::ranges::reverse(path);
     return path;
@@ -45,17 +49,20 @@ std::vector<typename BFSSolver<Generator>::move_t> BFSSolver<Generator>::retrace
 template<RubiksMoveGenerator Generator>
 std::vector<typename BFSSolver<Generator>::move_t>
 BFSSolver<Generator>::solve(state_t state) {
-    moveQueue_.emplace_back(state); // set initial state
+    static_assert(SolvableState<state_t>);
+    if (state.isSolved) return {};
+    moveQueue_.push_back(state); // set initial state
 
     while (!moveQueue_.empty()) {
         const node_t &currState = moveQueue_[head_];
 
         for (BFSNode<state_t>& nextNode : SmartMoveGenerator<state_t>(currState)) {
-            if (nextNode.state.isSolved())
-                return retracePath(head_);
 
             nextNode.parentNodeIndex = head_;
             moveQueue_.emplace_back(std::move(nextNode));
+            // check after enqueuing, so the retrace path
+            if (nextNode.state.isSolved())
+                return retracePath(moveQueue_.size()-1);
         }
 
         ++head_;
