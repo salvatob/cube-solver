@@ -22,7 +22,7 @@ concept RubiksMoveGenerator =
   std::same_as<std::ranges::range_value_t<Generator>, BFSNode<typename Generator::state_t>>;
 
 
-template<typename Derived, SolvableState StateType>
+template<typename Derived, SolvableState StateType, size_t N>
 class MoveGeneratorBase {
 public:
     using state_t = StateType;
@@ -30,14 +30,14 @@ public:
 
 protected:
     const BFSNode<StateType> &initial_;
-    std::array<BFSNode<StateType>, getAllMoves<typename StateType::move_t>().size()> nextStates_;
+    std::array<BFSNode<StateType>, N> nextStates_;
 
     void generate() {
         auto &derived = static_cast<const Derived &>(*this);
         auto moves = derived.getMoves(initial_);
 
         size_t i = 0;
-        for (auto move: moves) {
+        for (auto move : moves) {
             auto newState = initial_.state;
             newState.makeMove(move);
 
@@ -57,11 +57,11 @@ public:
 
 
 template<SolvableState StateType>
-class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateType>, StateType> {
+class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateType>, StateType, getAllMoves<typename StateType::move_t>().size()> {
 
-    using Base = MoveGeneratorBase<SimpleMoveGenerator, StateType>;
+    using Base = MoveGeneratorBase<SimpleMoveGenerator, StateType, getAllMoves<typename StateType::move_t>().size()>;
 
-// public:
+public:
     using Base::Base;
 
     static constexpr auto getMoves(const BFSNode<StateType> &) {
@@ -70,10 +70,15 @@ class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateTy
 };
 
 template<SolvableState StateType>
-class SmartMoveGenerator : public MoveGeneratorBase<SmartMoveGenerator<StateType>, StateType> {
-    using Base = MoveGeneratorBase<SmartMoveGenerator, StateType>;
+class SmartMoveGenerator :
+public MoveGeneratorBase<
+    SmartMoveGenerator<StateType>,
+    StateType,
+    getFilteredMovesSize<typename StateType::move_t>()
+> {
+    using Base = MoveGeneratorBase<SmartMoveGenerator, StateType, getFilteredMovesSize<typename StateType::move_t>()>;
 
-// public:
+public:
     using Base::Base;
 
     static constexpr auto getMoves(const BFSNode<StateType> &node) {

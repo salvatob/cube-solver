@@ -243,6 +243,20 @@ constexpr const auto& getFilteredMoves(Move2 m) {
     }
 }
 
+template <typename >
+constexpr size_t getFilteredMovesSize()=delete;
+
+template <>
+constexpr size_t getFilteredMovesSize<Move2>() {
+    return FILTERED_2x2_MOVES_SIZE;
+}
+
+template <>
+constexpr size_t getFilteredMovesSize<Move3>() {
+    return FILTERED_3x3_MOVES_SIZE;
+}
+
+
 /// Returns all moves, that would move a different layer that the move m
 constexpr const auto& getFilteredMoves(Move3 m) {
     auto [layerIndex, _] = deconstructMove(m);
