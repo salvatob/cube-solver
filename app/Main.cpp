@@ -45,22 +45,22 @@ int main() {
 
     // BFSSolver<SimpleMoveGenerator<NCState2>> solver;
     // BFSSolver<SmartMoveGenerator<NCState2>> solver;
-    CacheSolver<std::set, NCState2> solver;
+    // CacheSolver<std::set, NCState2> solver;
 
     // auto gen = SmartMoveGenerator(node);
-
-    std::vector<Move2> solution;
-    try {
-        solution = solver.solve(s);
-
-    } catch (std::exception& e) {
-        std::cout << e.what() << std::endl;
-    }
-
-    std::cout << solution.size() << " moves" << std::endl;
-
-    for (Move2 move: solution) {
-        std::cout << move << " ";
-    }
-    std::cout << std::endl;
+    //
+    // std::vector<Move2> solution;
+    // try {
+    //     solution = solver.solve(s);
+    //
+    // } catch (std::exception& e) {
+    //     std::cout << e.what() << std::endl;
+    // }
+    //
+    // std::cout << solution.size() << " moves" << std::endl;
+    //
+    // for (Move2 move: solution) {
+    //     std::cout << move << " ";
+    // }
+    // std::cout << std::endl;
 }
