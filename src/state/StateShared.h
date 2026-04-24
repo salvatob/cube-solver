@@ -36,16 +36,22 @@ namespace StateShared {
         }
         throw std::logic_error("Can't normalize state, it is probably in an incorrect format");
     }
-}
+} // namespace StateShared
+
 
 template<typename State>
-concept SolvableState = requires(State &s, const State &cs, typename State::move_t m) {
-    // TODO add requirement for MOVE GENERATION injection in the state
+concept SolvableState = requires(State &s, const State &cs, const typename State::move_t m) {
     typename State::move_t;
+
     { cs.isSolved() } -> std::same_as<bool>;
     { s.makeMove(m) } -> std::same_as<void>;
-};
 
+    { getFilteredMoves(m) } -> std::ranges::input_range;
+    requires std::same_as<
+        std::ranges::range_value_t<decltype(getFilteredMoves(m))>,
+        typename State::move_t
+    >;
+};
 
 template<SolvableState State, std::ranges::input_range R>
 requires std::same_as<std::ranges::range_value_t<R>, typename State::move_t>
