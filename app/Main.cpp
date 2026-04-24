@@ -13,7 +13,7 @@ void test3x3Solver() {
 
     // state.print();
     // executeMoves(state, "U R U' R'");
-    executeMoves(state, "B");
+    executeMoves(state, "B R' D2 U' F' R'");
     // executeMoves(state, "R U R' U' R' F R2 U' R' U' R U R' F'");
     // state.print();
 

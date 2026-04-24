@@ -29,6 +29,7 @@ public:
 
 template<SolvableState State>
 std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(size_t nodeIndex) {
+    std::cout << moveQueue_.size() << " nodes have been visited." << std::endl;
     std::vector<move_t> path;
     size_t lastIndex = nodeIndex;
     while (lastIndex > 0) {
