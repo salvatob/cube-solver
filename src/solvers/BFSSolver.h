@@ -1,9 +1,6 @@
 // ReSharper disable CppRedundantTypenameKeyword
 #ifndef CPPCLASS_BFSSOLVER_H
 #define CPPCLASS_BFSSOLVER_H
-#include <queue>
-#include <set>
-#include <unordered_set>
 #include <vector>
 
 
@@ -12,60 +9,81 @@
 
 
 
-template<RubiksMoveGenerator Generator>
+template<SolvableState State>
 class BFSSolver {
 public:
-    using state_t = typename Generator::state_t;
-    using node_t = BFSNode<state_t>;
-    using move_t = typename state_t::move_t;
+    using node_t = BFSNode<State>;
+    using move_t = typename State::move_t;
 private:
-    std::vector<BFSNode<state_t>> moveQueue_;
+    std::vector<BFSNode<State>> moveQueue_;
     size_t head_ = 0;
 
     [[nodiscard]] std::vector<move_t> retracePath(size_t nodeIndex);
+    std::optional<move_t> initQueue(State &initialState);
 public:
-    std::vector<move_t> solve(state_t state);
+    std::vector<move_t> solve(State state);
 };
 
 
-// TODO this deosn't work
-template<RubiksMoveGenerator Generator>
-std::vector<typename BFSSolver<Generator>::move_t> BFSSolver<Generator>::retracePath(size_t nodeIndex) {
+template<SolvableState State>
+std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(size_t nodeIndex) {
     std::vector<move_t> path;
     size_t lastIndex = nodeIndex;
-    bool lastMoveFound = false;
     while (lastIndex > 0) {
         auto lastNode = moveQueue_[lastIndex];
         path.push_back(lastNode.lastMove);
         lastIndex = lastNode.parentNodeIndex;
 
-        // if (lastMoveFound) break;
-        // if (lastIndex == 0) lastMoveFound = true;
     }
     std::ranges::reverse(path);
     return path;
 }
 
-template<RubiksMoveGenerator Generator>
-std::vector<typename BFSSolver<Generator>::move_t>
-BFSSolver<Generator>::solve(state_t state) {
-    static_assert(SolvableState<state_t>);
-    if (state.isSolved) return {};
-    moveQueue_.push_back(state); // set initial state
+template<SolvableState State>
+std::optional<typename State::move_t> BFSSolver<State>::initQueue(State &initialState) {
+    moveQueue_.emplace_back(initialState, static_cast<move_t>(0), 0); // set very first state
+
+    for (BFSNode<State>& nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
+        nextNode.parentNodeIndex = head_;
+        moveQueue_.emplace_back(std::move(nextNode));
+
+        // check after enqueuing, so the retrace path
+        if (nextNode.state.isSolved())
+            return nextNode.lastMove;
+    }
+
+    ++head_;
+
+    return {};
+}
+
+template<SolvableState State>
+std::vector<typename BFSSolver<State>::move_t>
+BFSSolver<State>::solve(State state) {
+    if (state.isSolved()) return {};
+
+    auto oneMoveSolution = initQueue(state);
+    if (oneMoveSolution.has_value()) {
+        std::vector<move_t> sol = {};
+        auto move = oneMoveSolution.value();
+        sol.push_back(move);
+    return sol;
+    }
 
     while (!moveQueue_.empty()) {
         const node_t &currState = moveQueue_[head_];
 
-        for (BFSNode<state_t>& nextNode : SmartMoveGenerator<state_t>(currState)) {
-
+        for (BFSNode<State>& nextNode : SmartMoveGenerator<State>(currState)) {
             nextNode.parentNodeIndex = head_;
             moveQueue_.emplace_back(std::move(nextNode));
-            // check after enqueuing, so the retrace path
+
+            // check after enqueuing, so the retrace path contains the current node as well
             if (nextNode.state.isSolved())
                 return retracePath(moveQueue_.size()-1);
-        }
 
+        }
         ++head_;
+
     }
 
     return {};
