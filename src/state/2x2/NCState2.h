@@ -56,8 +56,6 @@ public:
 
 };
 
-static_assert(State2x2<NCState2>);
-static_assert(SolvableState<NCState2>);
 
 inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b) {
     return a.data_ <=> b.data_;
@@ -67,6 +65,10 @@ template<>
 struct std::hash<NCState2> {
     size_t operator()(const NCState2 &obj) const noexcept { return obj.data_; }
 };
+
+static_assert(State2x2<NCState2>);
+static_assert(Hashable<NCState2>);
+static_assert(SolvableState<NCState2>);
 
 constexpr bool NCState2::isSolved() const {
     return data_ == SOLVED_STICKER_STATE;
