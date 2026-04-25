@@ -9,6 +9,7 @@
 class CubeParser {
     static Color charToColor(char c);
 public:
+    CubeParser() = delete;
 
     template <ParsableState State>
     static State parse(std::string_view input);
