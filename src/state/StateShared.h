@@ -38,6 +38,12 @@ namespace StateShared {
     }
 } // namespace StateShared
 
+template<typename State>
+struct Solution {
+    std::tuple<RotationMove, RotationMove> Rotations = {RotationMove::Identity, RotationMove::Identity};
+    std::vector<typename State::move_t> Moves;
+};
+
 
 template<typename T>
 concept Hashable = requires(const T &cr) {
