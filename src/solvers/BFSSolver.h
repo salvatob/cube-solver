@@ -1,14 +1,14 @@
 // ReSharper disable CppRedundantTypenameKeyword
 #ifndef CPPCLASS_BFSSOLVER_H
 #define CPPCLASS_BFSSOLVER_H
-#include <deque>
-#include <set>
-#include <unordered_set>
-#include <vector>
-
 
 #include "../state/2x2/State2.h"
 #include "MoveGenerator.h"
+
+#include <deque>
+#include <unordered_set>
+#include <vector>
+
 
 
 

@@ -3,18 +3,18 @@
 #include <ostream>
 
 #include "../src/Parser.h"
+// #include "../src/state/2x2/NCState2.h"
+// #include "../src/state/3x3/State3.h"
 #include "../src/solvers/BFSSolver.h"
-#include "../src/state/2x2/NCState2.h"
-#include "../src/state/3x3/State3.h"
 
 void test3x3Solver() {
     auto state = State3::initial();
     // std::cout << "lololo" << std::endl;
 
     // state.print();
-    // executeMoves(state, "U R U' R'");
+    executeMoves(state, "U R U' R'");
     // executeMoves(state, "B R' D2 U' F' R'");
-    executeMoves(state, "R U R' U' R' F R2 U' R' U'");
+    // executeMoves(state, "R U R' U' R' F R2 U' R' U'");
     // state.print();
 
     BFSSolver<State3> solver;

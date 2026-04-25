@@ -75,8 +75,6 @@ public:
     }
     friend struct std::hash<State2>;
 
-    // bool operator==(const State2 &) const = default;
-
     bool operator==(const State2& other) const noexcept {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) == 0;
     }
@@ -85,7 +83,7 @@ public:
 template<>
 struct std::hash<State2> {
     size_t operator()(const State2& s) const noexcept {
-        const uint8_t* data = reinterpret_cast<const uint8_t*>(s.stickers_.data());
+        const auto* data = reinterpret_cast<const uint8_t*>(s.stickers_.data());
         size_t len = sizeof(s.stickers_);
 
         size_t h = 0xcbf29ce484222325ull;

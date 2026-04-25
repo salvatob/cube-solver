@@ -25,8 +25,6 @@ class NCState2 {
     void cycleStickers(std::array<size_t, 4> perm);
     void swapStickers(std::array<size_t, 2> pair);
 
-    friend inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b);
-    friend struct std::hash<NCState2>;
 public:
     using move_t = Move2;
 
@@ -54,6 +52,10 @@ public:
     void UpMove();
     void FpMove();
 
+
+    friend inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b);
+    friend struct std::hash<NCState2>;
+
 };
 
 
@@ -63,7 +65,9 @@ inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b) {
 
 template<>
 struct std::hash<NCState2> {
-    size_t operator()(const NCState2 &obj) const noexcept { return obj.data_; }
+    size_t operator()(const NCState2 &state) const noexcept {
+        return state.data_;
+    }
 };
 
 static_assert(State2x2<NCState2>);
