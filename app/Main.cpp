@@ -28,53 +28,10 @@ void test3x3Solver() {
     std::cout << std::endl;
 }
 
-int main() {
-    // auto state = State3::initial();
-    //
-    // BFSNode<State3> node {state, Move3::F2, 0};
-    // for (auto&& n : SmartMoveGenerator<State3>(node)) {
-    //
-    // }
 
-    // return 0;
 
-    // std::cout << "here" << std::endl;
+int main(int argc, char** argv) {
+
     test3x3Solver();
     return 0;
-    // auto str = "BYRGRGRWYOGWYBOORWYWOBGB";
-    // auto str = "GROBYWGOBRYWYWBRGOYWBROG";
-    auto str = "RYGOGOGWYBOWYRBBGWYWBROR"; // 3 moves
-    // auto str = "YYROBYBWBGRWWGBYOOGOGRWR"; // 9 moves
-    // auto str = "YYYYORRRGBGGROOOBGBBWWWW"; //  Y-perm 11 moves
-    // std::cout << str << std::endl;
-
-    State2 s = CubeParser::parse2(str);
-    // s.print();
-    // s.normalize();
-    // s.print();
-    // auto fs = NCState2(s);
-
-    // auto node = BFSNode(fs);
-
-
-    // BFSSolver<SimpleMoveGenerator<NCState2>> solver;
-    // BFSSolver<SmartMoveGenerator<NCState2>> solver;
-    // CacheSolver<std::set, NCState2> solver;
-
-    // auto gen = SmartMoveGenerator(node);
-    //
-    // std::vector<Move2> solution;
-    // try {
-    //     solution = solver.solve(s);
-    //
-    // } catch (std::exception& e) {
-    //     std::cout << e.what() << std::endl;
-    // }
-    //
-    // std::cout << solution.size() << " moves" << std::endl;
-    //
-    // for (Move2 move: solution) {
-    //     std::cout << move << " ";
-    // }
-    // std::cout << std::endl;
 }
