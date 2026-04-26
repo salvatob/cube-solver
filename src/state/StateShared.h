@@ -7,7 +7,7 @@
 
 namespace StateShared {
     template<typename S>
-    concept NormalizableState = requires(const S& cs, S& s, RotationMove rot) {
+    concept NormalizableState = requires(const S &cs, S &s, RotationMove rot) {
         { cs.isNormalized() } -> std::same_as<bool>;
         { s.makeRotation(rot) } -> std::same_as<void>;
     };
@@ -38,12 +38,30 @@ namespace StateShared {
     }
 } // namespace StateShared
 
-template<typename State>
-struct Solution {
-    std::tuple<RotationMove, RotationMove> Rotations = {RotationMove::Identity, RotationMove::Identity};
-    std::vector<typename State::move_t> Moves;
+template<typename T>
+concept Printable = requires(std::ostream &os, const T &t) {
+    { os << t } -> std::same_as<std::ostream &>;
 };
 
+template<Printable Move>
+struct Solution {
+    std::tuple<RotationMove, RotationMove> Rotations = {RotationMove::Identity, RotationMove::Identity};
+    std::vector<Move> Moves;
+};
+
+
+// TODO print the rotation moves more clearly
+template<Printable Move>
+std::ostream &operator<<(std::ostream &os, const Solution<Move> &s) {
+    if (s.Rotations != std::make_tuple(RotationMove::Identity, RotationMove::Identity)) {
+        os << s.Rotations.first << " " << s.Rotations.second << std::endl;
+    }
+    for (const auto &move: s.Moves) {
+        os << move << " ";
+    }
+    os << std::endl;
+    return os;
+}
 
 template<typename T>
 concept Hashable = requires(const T &cr) {
