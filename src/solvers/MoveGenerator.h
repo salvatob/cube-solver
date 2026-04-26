@@ -15,14 +15,15 @@ struct BFSNode {
 };
 
 
-/** @brief Represents a class, that is able to generate new states from an initial one
+/**
+ *  Represents a class, that is able to generate new states from an initial one
  *  Works as a iterator.
  *  Intended usage is:
  *  BFSNode<StateType> initial;
  *  for (const auto& nextNode : RubiksMoveGenerator(initial)) {
  *      handleNode(nextNode)
  *  }
-*/
+ */
 template<typename Generator>
 concept RubiksMoveGenerator =
     requires { typename Generator::state_t; } &&
