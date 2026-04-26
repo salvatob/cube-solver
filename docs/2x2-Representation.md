@@ -1,8 +1,10 @@
 # 2x2 cube representation
-I implemented two 
+I implemented two version of 2x2 cube. One aimed at nice visibility and approachable debugging. 
+That allowed me to also implement a second, faster, but less transparent one.
+
 
 ## 2x2 Simple State (State2)
-The cube is represented an array of colors, representing individual stickers.
+The cube is represented an array of colors (Enum values), representing individual stickers.
 There are 24 stickers on a 2x2 cube, and 6 colors, represented by an enum, that is backed by uint8_t.
 This state is not ideal for large state searches, since using it in a set (both tree-based and hash-based) is slow.  
 However it still helped to set a baseline for the overall cube state class API, as well as providedd a support for 
