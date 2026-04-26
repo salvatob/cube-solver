@@ -3,15 +3,16 @@
 
 
 root =  document.querySelector(".editcolor0") ??
-        document.querySelector(".editcolor4") ??
-        document.querySelector("#wrapCube")
+    document.querySelector(".editcolor4") ??
+    document.querySelector("#wrapCube")
+
+is3x3 = root.id === "wrapCube"
 
 root=root.children
-is3x3 = root.id === "wrapCube"
 result = ""
-COLORS = "RGWYBO"
 function printFaceColors(div) {
     if (is3x3) {
+        COLORS = "WOGRBY"
         skip = 0
         for (const c of div.children) {
             if (skip++ < 2) continue
@@ -19,6 +20,7 @@ function printFaceColors(div) {
             result += COLORS[parseInt(color) - 1]
         }
     } else {
+        COLORS = "RGWYBO"
         for (const c of div.children) {
             const color = c.className.charAt(3)
             result += COLORS[parseInt(color)]
@@ -27,5 +29,7 @@ function printFaceColors(div) {
 }
 
 for (const face of root) printFaceColors(face)
-console.log(is3x3 ? result : result.substring(0, 24))
+r=is3x3 ? result : result.substring(0, 24)
+console.log(r)
+
 
