@@ -1,6 +1,7 @@
 #ifndef CPPCLASS_STATESHARED_H
 #define CPPCLASS_STATESHARED_H
 #include <concepts>
+#include <ostream>
 
 #include "../Move.h"
 #include "2x2/State2Concept.h"
@@ -105,11 +106,14 @@ void executeMoves(State& s, std::string moves) {
 }
 
 template<typename State>
-concept ParsableState = requires(State &s, const size_t index) {
+concept ParsableState = requires(State &s, const State &cs, const size_t index, std::ostream& os) {
     typename State::color_t;
     { State::SIZE } -> std::same_as<const std::size_t &>;
     { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t &>;
     { s[index] } -> std::same_as<typename State::color_t &>;
+    { cs[index] } -> std::same_as<typename State::color_t>;
+
+    // { cs.printStickers(os) } -> std::same_as<void>;
 };
 
 
