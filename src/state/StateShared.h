@@ -6,13 +6,16 @@
 #include "../Move.h"
 
 namespace StateShared {
+
+    /// Requires a state to be able to be rotated
     template<typename S>
-    concept NormalizableState = requires(const S &cs, S &s, RotationMove rot) {
+    concept NormalizableState = requires(const S &cs, S &s, const RotationMove rot) {
         { cs.isNormalized() } -> std::same_as<bool>;
         { s.makeRotation(rot) } -> std::same_as<void>;
     };
 
 
+    /// Tries all rotation of the cube until isNormalized() returns true
     template<NormalizableState S>
     std::tuple<RotationMove, RotationMove> normalize(S &s) {
         if (s.isNormalized()) return {};
@@ -43,6 +46,7 @@ concept Printable = requires(std::ostream &os, const T &t) {
     { os << t } -> std::same_as<std::ostream &>;
 };
 
+/// A simple struct representing RotationMoves and Moves of a Scramble solution
 template<Printable Move>
 struct Solution {
     std::tuple<RotationMove, RotationMove> Rotations = {RotationMove::Identity, RotationMove::Identity};
@@ -50,9 +54,9 @@ struct Solution {
 };
 
 
-// TODO print the rotation moves more clearly
 template<Printable Move>
 std::ostream &operator<<(std::ostream &os, const Solution<Move> &s) {
+// TODO print the rotation moves more clearly
     if (s.Rotations != std::make_tuple(RotationMove::Identity, RotationMove::Identity)) {
         os << std::get<0>(s.Rotations) << " " << std::get<1>(s.Rotations) << std::endl;
     }
@@ -68,6 +72,7 @@ concept Hashable = requires(const T &cr) {
     { std::hash<T>{}(cr) } -> std::convertible_to<size_t>;
 };
 
+/// Represents a state, that implements methods to turn/move the cube, check if it is solved etc.
 template<typename State>
 concept SolvableState =
     std::equality_comparable<State> &&
@@ -85,6 +90,7 @@ concept SolvableState =
     >;
 };
 
+/// Turns the cube multiple times by a sequence of moves
 template<SolvableState State, std::ranges::input_range Range>
 requires std::same_as<std::ranges::range_value_t<Range>, typename State::move_t>
 void executeMoves(State &s, Range moves) {
@@ -93,6 +99,8 @@ void executeMoves(State &s, Range moves) {
     }
 }
 
+
+/// Turns the cube multiple times by a sequence of moves in their string representation
 template<SolvableState State>
 void executeMoves(State& s, std::string moves) {
     auto split = moves |
@@ -103,6 +111,7 @@ void executeMoves(State& s, std::string moves) {
         });
     executeMoves(s, split);
 }
+
 
 template<typename State>
 concept ParsableState = requires(State &s, const State &cs, const size_t index, std::ostream& os) {

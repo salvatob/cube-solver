@@ -9,8 +9,9 @@
 #include "../StateShared.h"
 
 
-/// Encapsulates a state of a 2x2 cube.
-/// Used as a proxy and a debug tool. For fast state search see @ref <NCState2>
+/** @brief Encapsulates a state of a 2x2 cube.
+* Used as a proxy and a debug tool. For fast state search see @ref <NCState2>
+*/
 class State2 {
 public:
     constexpr static size_t SIZE = 2;
@@ -35,12 +36,14 @@ private:
 
 public:
 
-    /// Creates an EMPTY instance. Colors needs to be set by the user.
-    /// For a predefined correctly colored cube, see @ref State2::State2(Color c)
+    /** @brief Creates an EMPTY instance. Colors needs to be set by the user.
+     * For a predefined correctly colored cube, see @ref State2::State2(Color c)
+    */
     constexpr State2();
 
-    /// Fills all stickers with a single color.
-    /// Useful for debugging
+    /** Fills all stickers with a single color.
+    *   Useful for debugging
+    */
     explicit constexpr State2(Color c);
 
 
