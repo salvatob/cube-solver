@@ -11,6 +11,14 @@ class CubeParser {
 public:
     CubeParser() = delete;
 
+    /**
+     *
+     * @tparam State A ParsableState to be parsed. Mainly specifies the size of the cube;
+     * @param input The string to be parsed
+     * @return
+     * @throws invalid_format if the input has incorrect size for the specified State type
+     * @throws invalid_color if the string contains an invalid character.
+     */
     template <ParsableState State>
     static State parse(std::string_view input);
 
