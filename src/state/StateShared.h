@@ -55,7 +55,7 @@ struct Solution {
 template<Printable Move>
 std::ostream &operator<<(std::ostream &os, const Solution<Move> &s) {
     if (s.Rotations != std::make_tuple(RotationMove::Identity, RotationMove::Identity)) {
-        os << s.Rotations.first << " " << s.Rotations.second << std::endl;
+        os << std::get<0>(s.Rotations) << " " << std::get<1>(s.Rotations) << std::endl;
     }
     for (const auto &move: s.Moves) {
         os << move << " ";
@@ -110,11 +110,17 @@ concept ParsableState = requires(State &s, const State &cs, const size_t index, 
     typename State::color_t;
     { State::SIZE } -> std::same_as<const std::size_t &>;
     { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t &>;
+
     { s[index] } -> std::same_as<typename State::color_t &>;
     { cs[index] } -> std::same_as<typename State::color_t>;
 
     // { cs.printStickers(os) } -> std::same_as<void>;
 };
+
+// template<ParsableState State>
+// void printStickers(const State &s, std::ostream& os = std::cout) {
+//
+// }
 
 
 #endif // CPPCLASS_STATESHARED_H
