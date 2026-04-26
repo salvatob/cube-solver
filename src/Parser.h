@@ -14,8 +14,6 @@ public:
     template <ParsableState State>
     static State parse(std::string_view input);
 
-    static State2 parse2(std::string_view input);
-    static State3 parse3(std::string_view input);
 };
 
 template<ParsableState State>
