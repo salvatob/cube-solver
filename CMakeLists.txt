@@ -10,20 +10,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(FINAL_PROJECT_BUILD_BENCHMARKS "Build benchmarks" ON)
 
 
-include(FetchContent)
-
-FetchContent_Declare(
-        args
-        GIT_REPOSITORY https://github.com/Taywee/args.git
-        GIT_TAG master
-)
-
-FetchContent_MakeAvailable(args)
-
 add_subdirectory(app)
 add_subdirectory(src)
 
-#target_link_libraries(CubeSolver PRIVATE args)
 
 if(FINAL_PROJECT_BUILD_BENCHMARKS)
     add_subdirectory(benchmarks)
