@@ -131,11 +131,14 @@ inline Solution<typename State2::move_t> BFSSolver<State2>::getSolution(const St
 template<>
 inline Solution<typename State3::move_t> BFSSolver<State3>::getSolution(const State3& s) {
 
+    auto copy = s;
+    auto rotations = copy.normalize();
     BFSSolver solver;
     auto moves = solver.search(s);
 
     Solution<State3::move_t> solution;
     solution.Moves = moves;
+    solution.Rotations = rotations;
     return solution;
 }
 
