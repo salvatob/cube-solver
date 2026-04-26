@@ -31,6 +31,31 @@ std::ostream& printShort(std::ostream& os, Color c) {
 }
 
 
+std::ostream &operator<<(std::ostream &os, const RotationMove &m) {
+    switch (m) {
+        case RotationMove::Identity: return os << "Identity";
+        case RotationMove::X:
+            return os << "X";
+        case RotationMove::X2:
+            return os << "X2";
+        case RotationMove::Xp:
+            return os << "X\'";
+        case RotationMove::Y:
+            return os << "Y";
+        case RotationMove::Y2:
+            return os << "Y2";
+        case RotationMove::Yp:
+            return os << "Y\'";
+        case RotationMove::Z:
+            return os << "Z";
+        case RotationMove::Z2:
+            return os << "Z2";
+        case RotationMove::Zp:
+            return os << "Z\'";
+    }
+    throw std::invalid_argument("Printing of an unsupported RotationMove value has been called");
+}
+
 std::ostream& operator <<(std::ostream& os, const Move2& m) {
     switch (m) {
         case Move2::R   : return os << "R";

@@ -49,6 +49,7 @@ enum class RotationMove : std::uint8_t {
     Z, Z2, Zp
 };
 
+std::ostream& operator<<(std::ostream& os, const RotationMove& m);
 std::ostream& operator<<(std::ostream& os, const Move2& m);
 
 
