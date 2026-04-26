@@ -1,7 +1,7 @@
-
 #include "Parser.h"
 
 #include <format>
+
 Color CubeParser::charToColor(char c) {
 
     switch (c) {
@@ -12,9 +12,9 @@ Color CubeParser::charToColor(char c) {
         case 'W':  return Color::W;
         case 'Y':  return Color::Y;
         default:
-                throw std::invalid_argument(
-                    std::format("Provided color {} is not valid. Only RGBOWY are valid colors.", c)
-                );
+            throw invalid_color (
+                std::format("Provided color {{{}}} is not valid. Only RGBOWY are valid color characters.", c)
+            );
     }
 }
 

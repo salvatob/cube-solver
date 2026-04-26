@@ -16,10 +16,20 @@ public:
 
 };
 
+class invalid_format : public std::invalid_argument {
+    public:
+    using invalid_argument::invalid_argument;
+};
+
+class invalid_color : public std::invalid_argument {
+    public:
+    using invalid_argument::invalid_argument;
+};
+
 template<ParsableState State>
 State CubeParser::parse(std::string_view input) {
     if (input.length() != State::NUM_OF_STICKERS)
-        throw std::invalid_argument(
+        throw invalid_format (
             std::format(
                 "Provided color string for {}x{} cube should have {} characters, but has {}.",
                 State::SIZE,
