@@ -30,8 +30,23 @@ void test3x3Solver() {
 }
 
 
+void tryParseAndSolve(const std::string_view input) {
+    try {
+        State2 state = CubeParser::parse<State2>(input);
+        auto solution = BFSSolver<State2>::getSolution(state);
+
+
+    } catch (const std::exception& e) {
+        std::cout << e.what() << std::endl;
+    }
+}
 
 int main(int argc, char** argv) {
+    if (argc < 2) {
+        std::cerr << "Usage: " << argv[0] << " input_file" << std::endl;
+    }
+
+    tryParseAndSolve(argv[1]);
 
     test3x3Solver();
     return 0;

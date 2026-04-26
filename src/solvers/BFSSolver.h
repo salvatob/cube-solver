@@ -38,7 +38,7 @@ public:
     static std::vector<move_t> solve(const State &state);
 
     /// Generates a solution in the best possible way
-    static Solution<State> getSolution(const State &s) = delete;
+    static Solution<typename State::move_t> getSolution(const State &s) = delete;
 };
 
 
@@ -116,25 +116,25 @@ std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::solve(const Sta
 
 
 template<>
-inline Solution<State2> BFSSolver<State2>::getSolution(const State2& s) {
+inline Solution<typename State2::move_t> BFSSolver<State2>::getSolution(const State2& s) {
     State2 copy = s;
     auto rotations = copy.normalize();
 
     NCState2 fast {copy};
     BFSSolver<NCState2> solver;
-    auto moves = solver.solve(fast);
+    auto moves = solver.search(fast);
 
-    Solution<State2> solution {rotations, moves};
+    Solution solution {rotations, moves};
     return solution;
 }
 
 template<>
-inline Solution<State3> BFSSolver<State3>::getSolution(const State3& s) {
+inline Solution<typename State3::move_t> BFSSolver<State3>::getSolution(const State3& s) {
 
-    BFSSolver<State3> solver;
-    auto moves = solver.solve(s);
+    BFSSolver solver;
+    auto moves = solver.search(s);
 
-    Solution<State3> solution;
+    Solution<State3::move_t> solution;
     solution.Moves = moves;
     return solution;
 }
