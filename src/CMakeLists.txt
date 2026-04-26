@@ -1,7 +1,6 @@
 add_library( cube_solver_lib
         Parser.cpp
         Parser.h
-        solvers/BFSSolver.cpp
         solvers/BFSSolver.h
         solvers/MoveGenerator.h
         Move.h
@@ -12,7 +11,6 @@ add_library( cube_solver_lib
         state/2x2/NCState2.h
         state/3x3/State3.cpp
         state/3x3/State3.h
-        state/StateShared.cpp
         state/StateShared.h
         state/3x3/Permutations.cpp
 )
