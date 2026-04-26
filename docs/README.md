@@ -11,6 +11,7 @@ It should print a scramble string.
 Here are some simple inputs to try:
 - `RBWOBGOGRBRRYOWOWYWYYBGG`
 - `RRWRRORROGGGGGGGGGWWBWWWWWYYYOYYYRYWYBBRBBRBBOOBOOBOOY`
+- `RWGWWWWWOGRROOOOOOBGWGGGGGGBBWRRRRRROOWBBBBBBYYYYYYYYY`
 
 So to run the program you do:
 ```powershell
