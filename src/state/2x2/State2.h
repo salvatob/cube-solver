@@ -11,7 +11,7 @@
 
 
 /// Encapsulates a state of a 2x2 cube.
-/// Used as a proxy and a debug tool. For fast state search see
+/// Used as a proxy and a debug tool. For fast state search see @ref <NCState2>
 class State2 {
 public:
     constexpr static size_t SIZE = 2;
@@ -21,7 +21,7 @@ public:
     using move_t = Move2;
 
     using const_face = std::span<const color_t, FACE_AREA>;
-    using value_face = std::span<color_t, FACE_AREA>;
+    using ref_face = std::span<color_t, FACE_AREA>;
 
     friend class NCState2;
 private:
@@ -53,7 +53,7 @@ public:
     /// Returns a read-only span of a selected face.
     constexpr const_face face(CubeFace f) const;
     /// Returns a read-write span of a selected face.
-    constexpr value_face face(CubeFace f);
+    constexpr ref_face face(CubeFace f);
     /// Accesses sticker at index index
     color_t operator[](size_t index) const;
     /// Accesses sticker at index index
@@ -161,7 +161,7 @@ constexpr State2::State2(Color c) {
     stickers_.fill(c);
 }
 
-constexpr void setFace(State2::value_face face, Color c) {
+constexpr void setFace(State2::ref_face face, Color c) {
     std::ranges::for_each(face,
         [c](auto& r){r=c;}
     );
@@ -184,9 +184,9 @@ constexpr State2::const_face State2::face(CubeFace f) const {
     return const_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
-constexpr State2::value_face State2::face(CubeFace f) {
+constexpr State2::ref_face State2::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
-    return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return ref_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
 constexpr bool faceIsSolved(State2::const_face f) {
@@ -208,7 +208,7 @@ constexpr bool State2::isSolved() const {
 constexpr void State2::spinFace(CubeFace faceName, size_t howMuch=1) {
     assert(howMuch < 4 && howMuch > 0);
 
-    value_face faceStickers = face(faceName);
+    ref_face faceStickers = face(faceName);
     for (size_t i = 0; i < howMuch; ++i) {
         auto temp = faceStickers[0];
 

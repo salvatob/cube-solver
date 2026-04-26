@@ -31,7 +31,7 @@ namespace Permutations {
                {{18 + 7, 9 + 7, 36 + 7, 27 + 7}},
                {{18 + 8, 9 + 8, 36 + 8, 27 + 8}}}}}};
 
-    void spinFace(State3::value_face f) {
+    void spinFace(State3::ref_face f) {
         // corners
         Color tmp = f[0];
         f[0] = f[6];
@@ -47,7 +47,7 @@ namespace Permutations {
         f[5] = tmp;
     }
 
-    void spinFaceDouble(State3::value_face f) {
+    void spinFaceDouble(State3::ref_face f) {
         // corners
         std::swap(f[0], f[8]);
         std::swap(f[1], f[7]);
@@ -56,7 +56,7 @@ namespace Permutations {
         std::swap(f[3], f[5]);
     }
 
-    void spinFaceCounter(State3::value_face f) {
+    void spinFaceCounter(State3::ref_face f) {
         // corners
         Color tmp = f[0];
         f[0] = f[2];
@@ -112,7 +112,7 @@ void State3::cycle4Double(std::array<uint8_t, 4> indices) {
 }
 
 void State3::spinFace(CubeFace face_, size_t amount = 1) {
-    value_face _face_ = face(face_);
+    ref_face _face_ = face(face_);
     switch (amount) {
         case 1:
             Permutations::spinFace(_face_);
@@ -129,7 +129,7 @@ void State3::spinFace(CubeFace face_, size_t amount = 1) {
 }
 
 void State3::turnLayer(CubeFace face_, size_t amount) {
-    value_face _face_ = face(face_);
+    ref_face _face_ = face(face_);
 
     switch (amount) {
         case 1:

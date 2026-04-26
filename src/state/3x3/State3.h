@@ -8,6 +8,8 @@
 #include "../StateShared.h"
 
 
+
+/// Encapsulates a simple representation of a 3x3 cube state.
 class State3 {
 public:
     constexpr static size_t SIZE = 3;
@@ -17,7 +19,7 @@ public:
     using move_t = Move3;
 
     using const_face = std::span<const color_t, FACE_AREA>;
-    using value_face = std::span<color_t, FACE_AREA>;
+    using ref_face = std::span<color_t, FACE_AREA>;
 
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
@@ -40,28 +42,48 @@ private:
 public:
     /// Creates an EMPTY instance with no Colors.
     /// For the initial solved cube state use the static initial() method.
-
     State3() = default;
+
+    /// Returns an invalid state where all stickers are the same color
     explicit State3(Color c);
 
-     static State3 initial();
+    /// Solved state of a 3x3 sube.
+    static State3 initial();
 
+    /// Nicely print the 3x3 cube
     void print(std::ostream& os = std::cout) const;
+    /// Print in a serialized format
     void printStickers(std::ostream& os = std::cout) const;
+
+    /// Returns a read-only span of a selected face.
     const_face face(CubeFace f) const;
-    value_face face(CubeFace f);
+    /// Returns a read-write span of a selected face.
+    ref_face face(CubeFace f);
+    /// Accesses sticker at index index
     color_t operator[](size_t index) const;
+    /// Accesses sticker at index index
     color_t& operator[](size_t index);
 
-
+    /// Determines, if each face of the cube has stickers of the same color.
     bool isSolved() const;
+
+    /// 3x3 Cube is normalized, if all center stickers have the proper color given by the
+    /// WCA regulations. That is white top, green front, orange left, red right,
+    /// blue back and yellow bottom
     bool isNormalized() const;
 
+    /// Makes the necessary Rotation moves and returns them
     std::tuple<RotationMove, RotationMove> normalize();
 
-
+    /**
+     * @brief Executes a move selected from the move_t enum.
+     * @param m The Move to make.
+     */
     void makeMove(move_t m);
-
+    /**
+         * @brief Executes a rotation selected from the RotationMove enum.
+         * @param r The Rotation to make.
+         */
     void makeRotation(RotationMove r);
 
     std::strong_ordering operator<=>(const State3 &other) const {
