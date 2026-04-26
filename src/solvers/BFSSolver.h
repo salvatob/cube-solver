@@ -9,7 +9,10 @@
 #include <unordered_set>
 #include <vector>
 
-
+class not_solvable : public std::invalid_argument {
+public:
+    using std::invalid_argument::invalid_argument;
+};
 
 /// Solver using a BFS algorithm to find solution for any SolvableState
 template<SolvableState State>
@@ -104,8 +107,7 @@ BFSSolver<State>::search(const State &state) {
         ++head_;
 
     }
-
-    return {};
+    throw not_solvable("State is not solvable, most probably due to incorrect format");
 }
 
 template<SolvableState State>
