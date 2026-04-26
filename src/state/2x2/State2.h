@@ -11,6 +11,7 @@
 
 
 /// Encapsulates a state of a 2x2 cube.
+/// Used as a proxy and a debug tool. For fast state search see
 class State2 {
 public:
     constexpr static size_t SIZE = 2;
@@ -26,27 +27,54 @@ public:
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
+    /**
+     * Spins stickers on a selected side clockwise
+     * @param faceName Which face to spin.
+     * @param howMuch Amount by which to spin. Valid input is {1,2,3}
+     */
     constexpr void spinFace(CubeFace faceName, size_t howMuch);
 
 public:
+
+    /// Creates an EMPTY instance. Colors needs to be set by the user.
+    /// For a predefined correctly colored cube, see @ref State2::State2(Color c)
     constexpr State2();
+
+    /// Fills all stickers with a single color.
+    /// Useful for debugging
     explicit constexpr State2(Color c);
 
+
+    /// Solved state of a 2x2 sube.
     constexpr static State2 initial();
 
     void print(std::ostream& os = std::cout) const;
+
+    /// Returns a read-only span of a selected face.
     constexpr const_face face(CubeFace f) const;
+    /// Returns a read-write span of a selected face.
     constexpr value_face face(CubeFace f);
+    /// Accesses sticker at index index
     color_t operator[](size_t index) const;
+    /// Accesses sticker at index index
     color_t& operator[](size_t index);
 
 
+    /// Determines, whether each face of the cube has stickers of the same color.
     constexpr bool isSolved() const;
+    /// 2x2 Cube is normalized, if the Blue-Yellow-Orange corner is positioned at
+    /// back-bottom-left place with yellow facing down
     bool isNormalized() const;
+    /// Makes the cube normalized, returns the Rotation moves needed for that operation
     std::tuple<RotationMove, RotationMove> normalize();
 
+    /// Returns a State2 representation
     State2 toSimple() const;
 
+    /**
+     * @brief Executes a move selected from the move_t enum.
+     * @param m The Move to make.
+     */
     constexpr void makeMove(move_t m);
     constexpr void RMove();
     constexpr void UMove();
@@ -58,6 +86,10 @@ public:
     constexpr void UpMove();
     constexpr void FpMove();
 
+    /**
+     * @brief Executes a rotation selected from the RotationMove enum.
+     * @param r The Rotation to make.
+     */
     void makeRotation(RotationMove r);
     void rotateX();
     void rotateX2();
@@ -73,11 +105,12 @@ public:
     bool operator<(const State2& other) const {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) < 0;
     }
-    friend struct std::hash<State2>;
 
+    // interestingly a LOT faster than default == operator
     bool operator==(const State2& other) const noexcept {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) == 0;
     }
+    friend struct std::hash<State2>;
 };
 
 template<>
@@ -121,12 +154,9 @@ static_assert(StateShared::NormalizableState<State2>);
 static_assert(ParsableState<State2>);
 
 
-/// Creates an EMPTY instance. Colors needs to be set by the user.
-/// For a predefined correctly colored cube, see
 constexpr State2::State2() = default;
 
-/// Fills all stickers with a single color.
-/// Useful for debugging
+
 constexpr State2::State2(Color c) {
     stickers_.fill(c);
 }
@@ -137,7 +167,6 @@ constexpr void setFace(State2::value_face face, Color c) {
     );
 }
 
-/// Initial state of a solved 2x2 sube.
 constexpr State2 State2::initial() {
     State2 state;
     setFace(state.face(CubeFace::UP), Color::W);
@@ -150,13 +179,11 @@ constexpr State2 State2::initial() {
     return state;
 }
 
-/// Returns a read-only span of a selected face.
 constexpr State2::const_face State2::face(CubeFace f) const {
     auto offset = static_cast<size_t>(f);
     return const_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
 }
 
-/// Returns a read-write span of a selected face.
 constexpr State2::value_face State2::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
     return value_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
@@ -168,7 +195,6 @@ constexpr bool faceIsSolved(State2::const_face f) {
     );
 }
 
-/// Determines, whether each face of the cube has stickers of the same color.
 constexpr bool State2::isSolved() const {
     if (!faceIsSolved(face(CubeFace::UP))) return false;
     if (!faceIsSolved(face(CubeFace::DOWN))) return false;
@@ -179,7 +205,6 @@ constexpr bool State2::isSolved() const {
     return true;
 }
 
-/// Spins stickers on the selected face (not layer) clockwise
 constexpr void State2::spinFace(CubeFace faceName, size_t howMuch=1) {
     assert(howMuch < 4 && howMuch > 0);
 
