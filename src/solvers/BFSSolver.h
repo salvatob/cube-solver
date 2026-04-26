@@ -30,11 +30,12 @@ private:
     std::optional<move_t> initQueue(const State &initialState);
     BFSSolver() = default;
 
+    std::vector<move_t> search(const State &state);
 public:
     /// Solves a SolvableState instance. \n
     /// Should only be called on a fresh instance \n
     /// Meant for more direct usage. For a simple way to solva a cube see getSolution()
-    std::vector<move_t> solve(const State &state);
+    static std::vector<move_t> solve(const State &state);
 
     /// Generates a solution in the best possible way
     static Solution<State> getSolution(const State &s) = delete;
@@ -76,7 +77,7 @@ std::optional<typename State::move_t> BFSSolver<State>::initQueue(const State &i
 
 template<SolvableState State>
 std::vector<typename BFSSolver<State>::move_t>
-BFSSolver<State>::solve(const State &state) {
+BFSSolver<State>::search(const State &state) {
     if (state.isSolved()) return {};
     visited_.insert(state);
     // in case we solve the whole cube during preparation of the first state layer
@@ -105,6 +106,12 @@ BFSSolver<State>::solve(const State &state) {
     }
 
     return {};
+}
+
+template<SolvableState State>
+std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::solve(const State &state) {
+    BFSSolver<State> solver;
+    return solver.search(state);
 }
 
 

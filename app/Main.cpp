@@ -7,6 +7,7 @@
 // #include "../src/state/3x3/State3.h"
 #include "../src/solvers/BFSSolver.h"
 
+
 void test3x3Solver() {
     auto state = State3::initial();
     // std::cout << "lololo" << std::endl;
@@ -17,8 +18,8 @@ void test3x3Solver() {
     // executeMoves(state, "R U R' U' R' F R2 U' R' U'");
     // state.print();
 
-    BFSSolver<State3> solver;
-    auto solution = solver.solve(state);
+
+    auto solution = BFSSolver<State3>::solve(state);
     std::cout << "I wanna see solution: " << std::endl << "R U R' U'" << std::endl;
     std::cout << solution.size() << " moves" << std::endl;
 

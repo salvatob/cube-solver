@@ -25,9 +25,8 @@ static void NormalState2(benchmark::State& state) {
 
     for (auto _ : state) {
         State2 problem = base_problem;  // copy
-        BFSSolver<State2> solver;
 
-        auto result = solver.solve(problem);
+        auto result = BFSSolver<State2>::solve(problem);
 
         benchmark::DoNotOptimize(result);
     }
@@ -42,9 +41,8 @@ static void NCState(benchmark::State& state) {
 
     for (auto _ : state) {
         NCState2 problem = base_problem;  // copy
-        BFSSolver<NCState2> solver;
 
-        auto result = solver.solve(problem);
+        auto result = BFSSolver<NCState2>::solve(problem);
 
         benchmark::DoNotOptimize(result);
     }
