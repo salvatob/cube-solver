@@ -17,24 +17,32 @@ class BFSSolver {
 public:
     using node_t = BFSNode<State>;
     using move_t = typename State::move_t;
+
+    template<SolvableState>
+    friend class BFSSolver;
+
 private:
     std::vector<BFSNode<State>> moveQueue_;
-    // std::deque<BFSNode<State>> moveQueue_;
     size_t head_ = 0;
-    // std::set<State> visited_;
     std::unordered_set<State> visited_;
 
-    [[nodiscard]] std::vector<move_t> retracePath(size_t nodeIndex);
-    std::optional<move_t> initQueue(State &initialState);
+    [[nodiscard]] std::vector<move_t> retracePath(size_t nodeIndex) const;
+    std::optional<move_t> initQueue(const State &initialState);
+    BFSSolver() = default;
+
 public:
-    std::vector<move_t> solve(State state);
+    /// Solves a SolvableState instance. \n
+    /// Should only be called on a fresh instance \n
+    /// Meant for more direct usage. For a simple way to solva a cube see getSolution()
+    std::vector<move_t> solve(const State &state);
+
+    /// Generates a solution in the best possible way
+    static Solution<State> getSolution(const State &s) = delete;
 };
 
 
-
-
 template<SolvableState State>
-std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(size_t nodeIndex) {
+std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(size_t nodeIndex) const {
     // std::cout << moveQueue_.size() << " nodes have been visited." << std::endl;
     std::vector<move_t> path;
     size_t lastIndex = nodeIndex;
@@ -49,7 +57,7 @@ std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(siz
 }
 
 template<SolvableState State>
-std::optional<typename State::move_t> BFSSolver<State>::initQueue(State &initialState) {
+std::optional<typename State::move_t> BFSSolver<State>::initQueue(const State &initialState) {
     moveQueue_.emplace_back(initialState, static_cast<move_t>(0), 0); // set very first state
 
     for (BFSNode<State> nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
@@ -68,7 +76,7 @@ std::optional<typename State::move_t> BFSSolver<State>::initQueue(State &initial
 
 template<SolvableState State>
 std::vector<typename BFSSolver<State>::move_t>
-BFSSolver<State>::solve(State state) {
+BFSSolver<State>::solve(const State &state) {
     if (state.isSolved()) return {};
     visited_.insert(state);
     // in case we solve the whole cube during preparation of the first state layer
@@ -99,15 +107,30 @@ BFSSolver<State>::solve(State state) {
     return {};
 }
 
-/// Template of a data structure, that can be used as a cache of visited elements for a BFS algorithm
-/// Standard types that are satisfying would ba std::set and std::unordered_set
-template <template<typename...> typename C, typename T>
-concept SeenCache =
-    requires(C<T> c, const C<T> cc, T value)
-{
-    { c.insert(value) };
-    { cc.contains(value) } -> std::convertible_to<bool>;
-    { cc.size() } -> std::same_as<std::size_t>;
-};
+
+template<>
+inline Solution<State2> BFSSolver<State2>::getSolution(const State2& s) {
+    State2 copy = s;
+    auto rotations = copy.normalize();
+
+    NCState2 fast {copy};
+    BFSSolver<NCState2> solver;
+    auto moves = solver.solve(fast);
+
+    Solution<State2> solution {rotations, moves};
+    return solution;
+}
+
+template<>
+inline Solution<State3> BFSSolver<State3>::getSolution(const State3& s) {
+
+    BFSSolver<State3> solver;
+    auto moves = solver.solve(s);
+
+    Solution<State3> solution;
+    solution.Moves = moves;
+    return solution;
+}
+
 
 #endif // CPPCLASS_BFSSOLVER_H
