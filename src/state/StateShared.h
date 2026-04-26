@@ -17,8 +17,10 @@ namespace StateShared {
     /// Tries all rotation of the cube until isNormalized() returns true
     template<NormalizableState S>
     std::tuple<RotationMove, RotationMove> normalize(S &s) {
-        if (s.isNormalized()) return {};
-        auto primaryMoves = {RotationMove::Identity, RotationMove::X, RotationMove::X2, RotationMove::Xp, RotationMove::Z, RotationMove::Zp};
+        if (s.isNormalized())
+            return {};
+        auto primaryMoves = {RotationMove::Identity, RotationMove::X, RotationMove::X2,
+                             RotationMove::Xp,       RotationMove::Z, RotationMove::Zp};
         auto secondaryMoves = {RotationMove::Identity, RotationMove::Y, RotationMove::Y2, RotationMove::Yp};
 
 
@@ -56,7 +58,7 @@ struct Solution {
 
 template<Printable Move>
 std::ostream &operator<<(std::ostream &os, const Solution<Move> &s) {
-// TODO print the rotation moves more clearly
+    // TODO print the rotation moves more clearly
     if (s.Rotations != std::make_tuple(RotationMove::Identity, RotationMove::Identity)) {
         os << std::get<0>(s.Rotations) << " " << std::get<1>(s.Rotations) << std::endl;
     }
@@ -76,24 +78,20 @@ concept Hashable = requires(const T &cr) {
 /// Represents a state, that implements methods to turn/move the cube, check if it is solved etc.
 template<typename State>
 concept SolvableState =
-    std::equality_comparable<State> &&
-    Hashable<State> &&
-    requires(State &s, const State &cs, const typename State::move_t m) {
-    typename State::move_t;
+        std::equality_comparable<State> && Hashable<State> &&
+        requires(State &s, const State &cs, const typename State::move_t m) {
+            typename State::move_t;
 
-    { cs.isSolved() } -> std::same_as<bool>;
-    { s.makeMove(m) } -> std::same_as<void>;
+            { cs.isSolved() } -> std::same_as<bool>;
+            { s.makeMove(m) } -> std::same_as<void>;
 
-    { getFilteredMoves(m) } -> std::ranges::input_range;
-    requires std::same_as<
-        std::ranges::range_value_t<decltype(getFilteredMoves(m))>,
-        typename State::move_t
-    >;
-};
+            { getFilteredMoves(m) } -> std::ranges::input_range;
+            requires std::same_as<std::ranges::range_value_t<decltype(getFilteredMoves(m))>, typename State::move_t>;
+        };
 
 /// Turns the cube multiple times by a sequence of moves
 template<SolvableState State, std::ranges::input_range Range>
-requires std::same_as<std::ranges::range_value_t<Range>, typename State::move_t>
+    requires std::same_as<std::ranges::range_value_t<Range>, typename State::move_t>
 void executeMoves(State &s, Range moves) {
     for (auto m: moves) {
         s.makeMove(m);
@@ -103,19 +101,18 @@ void executeMoves(State &s, Range moves) {
 
 /// Turns the cube multiple times by a sequence of moves in their string representation
 template<SolvableState State>
-void executeMoves(State& s, std::string moves) {
-    auto split = moves |
-        std::ranges::views::split(' ') |
-        std::ranges::views::filter([](auto&& x){return ! x.empty();}) |
-        std::ranges::views::transform([](auto&& m) -> State::move_t {
-            return parseMove<typename State::move_t>(std::string_view(m));
-        });
+void executeMoves(State &s, std::string moves) {
+    auto split = moves | std::ranges::views::split(' ') |
+                 std::ranges::views::filter([](auto &&x) { return !x.empty(); }) |
+                 std::ranges::views::transform([](auto &&m) -> State::move_t {
+                     return parseMove<typename State::move_t>(std::string_view(m));
+                 });
     executeMoves(s, split);
 }
 
 /// Ensures the type is parsable from string
 template<typename State>
-concept ParsableState = requires(State &s, const State &cs, const size_t index, std::ostream& os) {
+concept ParsableState = requires(State &s, const State &cs, const size_t index, std::ostream &os) {
     typename State::color_t;
     { State::SIZE } -> std::same_as<const std::size_t &>;
     { State::NUM_OF_STICKERS } -> std::same_as<const std::size_t &>;

@@ -10,8 +10,8 @@
 
 
 /** @brief Encapsulates a state of a 2x2 cube.
-* Used as a proxy and a debug tool. For fast state search see @ref <NCState2>
-*/
+ * Used as a proxy and a debug tool. For fast state search see @ref <NCState2>
+ */
 class State2 {
 public:
     constexpr static size_t SIZE = 2;
@@ -24,6 +24,7 @@ public:
     using ref_face = std::span<color_t, FACE_AREA>;
 
     friend class NCState2;
+
 private:
     std::array<color_t, NUM_OF_STICKERS> stickers_{};
 
@@ -35,22 +36,21 @@ private:
     constexpr void spinFace(CubeFace faceName, size_t howMuch);
 
 public:
-
     /** @brief Creates an EMPTY instance. Colors needs to be set by the user.
      * For a predefined correctly colored cube, see @ref State2::State2(Color c)
-    */
+     */
     constexpr State2();
 
     /** Fills all stickers with a single color.
-    *   Useful for debugging
-    */
+     *   Useful for debugging
+     */
     explicit constexpr State2(Color c);
 
 
     /// Solved state of a 2x2 sube.
     constexpr static State2 initial();
 
-    void print(std::ostream& os = std::cout) const;
+    void print(std::ostream &os = std::cout) const;
 
     /// Returns a read-only span of a selected face.
     constexpr const_face face(CubeFace f) const;
@@ -59,7 +59,7 @@ public:
     /// Accesses sticker at index index
     color_t operator[](size_t index) const;
     /// Accesses sticker at index index
-    color_t& operator[](size_t index);
+    color_t &operator[](size_t index);
 
 
     /// Determines, whether each face of the cube has stickers of the same color.
@@ -104,12 +104,12 @@ public:
     void rotateZp();
 
     // weird ordering trick however not really faster that default ordering
-    bool operator<(const State2& other) const {
+    bool operator<(const State2 &other) const {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) < 0;
     }
 
     // interestingly a LOT faster than default == operator
-    bool operator==(const State2& other) const noexcept {
+    bool operator==(const State2 &other) const noexcept {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) == 0;
     }
     friend struct std::hash<State2>;
@@ -117,8 +117,8 @@ public:
 
 template<>
 struct std::hash<State2> {
-    size_t operator()(const State2& s) const noexcept {
-        const auto* data = reinterpret_cast<const uint8_t*>(s.stickers_.data());
+    size_t operator()(const State2 &s) const noexcept {
+        const auto *data = reinterpret_cast<const uint8_t *>(s.stickers_.data());
         size_t len = sizeof(s.stickers_);
 
         size_t h = 0xcbf29ce484222325ull;
@@ -183,31 +183,30 @@ constexpr State2 State2::initial() {
 
 constexpr State2::const_face State2::face(CubeFace f) const {
     auto offset = static_cast<size_t>(f);
-    return const_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return const_face(stickers_.data() + FACE_AREA * offset, (offset + 1) * FACE_AREA);
 }
 
 constexpr State2::ref_face State2::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
-    return ref_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return ref_face(stickers_.data() + FACE_AREA * offset, (offset + 1) * FACE_AREA);
 }
 
 constexpr bool faceIsSolved(State2::const_face f) {
     return std::ranges::all_of(f,
-        [f](auto s) -> bool {return s==f[0];}
-    );
+        [f](auto s) -> bool { return s == f[0]; });
 }
 
 constexpr bool State2::isSolved() const {
-    if (!faceIsSolved(face(CubeFace::UP))) return false;
-    if (!faceIsSolved(face(CubeFace::DOWN))) return false;
-    if (!faceIsSolved(face(CubeFace::LEFT))) return false;
-    if (!faceIsSolved(face(CubeFace::RIGHT))) return false;
-    if (!faceIsSolved(face(CubeFace::FRONT))) return false;
-    if (!faceIsSolved(face(CubeFace::BACK))) return false;
+    if (!faceIsSolved(face(CubeFace::UP)))      return false;
+    if (!faceIsSolved(face(CubeFace::DOWN)))    return false;
+    if (!faceIsSolved(face(CubeFace::LEFT)))    return false;
+    if (!faceIsSolved(face(CubeFace::RIGHT)))   return false;
+    if (!faceIsSolved(face(CubeFace::FRONT)))   return false;
+    if (!faceIsSolved(face(CubeFace::BACK)))    return false;
     return true;
 }
 
-constexpr void State2::spinFace(CubeFace faceName, size_t howMuch=1) {
+constexpr void State2::spinFace(CubeFace faceName, size_t howMuch = 1) {
     assert(howMuch < 4 && howMuch > 0);
 
     ref_face faceStickers = face(faceName);

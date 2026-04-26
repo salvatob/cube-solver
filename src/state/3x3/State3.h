@@ -7,7 +7,6 @@
 #include "../StateShared.h"
 
 
-
 /// Encapsulates a simple representation of a 3x3 cube state.
 class State3 {
 public:
@@ -38,6 +37,7 @@ private:
     void rotateX(size_t amount);
     void rotateY(size_t amount);
     void rotateZ(size_t amount);
+
 public:
     /// Creates an EMPTY instance with no Colors.
     /// For the initial solved cube state use the static initial() method.
@@ -50,9 +50,9 @@ public:
     static State3 initial();
 
     /// Nicely print the 3x3 cube
-    void print(std::ostream& os = std::cout) const;
+    void print(std::ostream &os = std::cout) const;
     /// Print in a serialized format
-    void printStickers(std::ostream& os = std::cout) const;
+    void printStickers(std::ostream &os = std::cout) const;
 
     /// Returns a read-only span of a selected face.
     const_face face(CubeFace f) const;
@@ -61,7 +61,7 @@ public:
     /// Accesses sticker at index index
     color_t operator[](size_t index) const;
     /// Accesses sticker at index index
-    color_t& operator[](size_t index);
+    color_t &operator[](size_t index);
 
     /// Determines, if each face of the cube has stickers of the same color.
     bool isSolved() const;
@@ -80,16 +80,16 @@ public:
      */
     void makeMove(move_t m);
     /**
-         * @brief Executes a rotation selected from the RotationMove enum.
-         * @param r The Rotation to make.
-         */
+     * @brief Executes a rotation selected from the RotationMove enum.
+     * @param r The Rotation to make.
+     */
     void makeRotation(RotationMove r);
 
     std::strong_ordering operator<=>(const State3 &other) const {
          return stickers_ <=> other.stickers_;
     }
 
-    bool operator==(const State3& other) const noexcept {
+    bool operator==(const State3 &other) const noexcept {
         return std::memcmp(stickers_.data(), other.stickers_.data(), sizeof(stickers_)) == 0;
     }
     friend struct std::hash<State3>;
@@ -98,8 +98,8 @@ public:
 
 template<>
 struct std::hash<State3> {
-    size_t operator()(const State3& s) const noexcept {
-        const uint8_t* data = reinterpret_cast<const uint8_t*>(s.stickers_.data());
+    size_t operator()(const State3 &s) const noexcept {
+        const auto *data = reinterpret_cast<const uint8_t *>(s.stickers_.data());
         size_t len = sizeof(s.stickers_);
 
         size_t h = 0xcbf29ce484222325ull;

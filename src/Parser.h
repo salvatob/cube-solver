@@ -1,14 +1,14 @@
 
 #ifndef CPPCLASS_PARSER_H
 #define CPPCLASS_PARSER_H
-#include "state/2x2/State2.h"
-#include "state/3x3/State3.h"
 #include <format>
+#include "state/3x3/State3.h"
 
 
 /// Class providing a static method for parsing a cube scramble/state into internal representation
 class CubeParser {
     static Color charToColor(char c);
+
 public:
     CubeParser() = delete;
 
@@ -20,18 +20,17 @@ public:
      * @throws invalid_format if the input has incorrect size for the specified State type
      * @throws invalid_color if the string contains an invalid character.
      */
-    template <ParsableState State>
+    template<ParsableState State>
     static State parse(std::string_view input);
-
 };
 
 class invalid_format : public std::invalid_argument {
-    public:
+public:
     using invalid_argument::invalid_argument;
 };
 
 class invalid_color : public std::invalid_argument {
-    public:
+public:
     using invalid_argument::invalid_argument;
 };
 

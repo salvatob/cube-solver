@@ -44,9 +44,9 @@ public:
     constexpr explicit NCState2(State2 s);
 
     /// Converts into a normal @ref State2 instance and prints that
-    std::ostream& print(std::ostream &os = std::cout) const;
+    std::ostream &print(std::ostream &os = std::cout) const;
     /// Prints the raw bits of the state
-    std::ostream& printBits(std::ostream &os = std::cout) const;
+    std::ostream &printBits(std::ostream &os = std::cout) const;
     /// Converts the raw bits of the state into a string for debugging
     std::string toString() const;
 
@@ -97,8 +97,8 @@ constexpr bool NCState2::isSolved() const {
 }
 
 constexpr NCState2::NCState2(State2 s) {
-    if (!s.isNormalized()) throw std::invalid_argument(
-    "State2 s must be normalized before turning into NCSState2");
+    if (!s.isNormalized())
+        throw std::invalid_argument("State2 s must be normalized before turning into NCSState2");
     for (size_t i = 0; i < State2::NUM_OF_STICKERS; ++i) {
         auto colorBits = static_cast<uint8_t>(s.stickers_[i]);
         set(i, colorBits);
@@ -106,9 +106,9 @@ constexpr NCState2::NCState2(State2 s) {
 }
 
 
-
 constexpr void NCState2::set(size_t index, uint8_t colorBits) {
-    if (index == 6 || index == 19 || index == 22) return;
+    if (index == 6 || index == 19 || index == 22)
+        return;
     std::uint64_t bits = colorBits;
     auto offset = calculateIndex(index) * STICKER_BIT_SIZE;
     data_ &= ~(SINGLE_STICKER_MASK << offset);
@@ -117,9 +117,9 @@ constexpr void NCState2::set(size_t index, uint8_t colorBits) {
 
 
 constexpr uint8_t NCState2::get(size_t index) const {
-    if (index == 6) return static_cast<uint8_t>(Color::O);
-    if (index == 19) return static_cast<uint8_t>(Color::B);
-    if (index == 22) return static_cast<uint8_t>(Color::Y);
+    if (index == 6)     return static_cast<uint8_t>(Color::O);
+    if (index == 19)    return static_cast<uint8_t>(Color::B);
+    if (index == 22)    return static_cast<uint8_t>(Color::Y);
 
     size_t dataIndex = calculateIndex(index) * STICKER_BIT_SIZE;
     return (data_ >> dataIndex) & SINGLE_STICKER_MASK;

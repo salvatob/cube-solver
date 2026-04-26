@@ -9,29 +9,28 @@ State3::State3(Color c) {
 // this function is intentionally hidden from the global scope
 void setFace(State3::ref_face face, Color c) {
     std::ranges::for_each(face,
-        [c](auto& r){r=c;}
-    );
+        [c](auto &r) { r = c; });
 }
 
 State3 State3::initial() {
-     State3 empty = State3();
-     setFace(empty.face(CubeFace::UP), Color::W);
-     setFace(empty.face(CubeFace::LEFT), Color::O);
-     setFace(empty.face(CubeFace::FRONT), Color::G);
-     setFace(empty.face(CubeFace::RIGHT), Color::R);
-     setFace(empty.face(CubeFace::BACK), Color::B);
-     setFace(empty.face(CubeFace::DOWN), Color::Y);
+    State3 empty = State3();
+    setFace(empty.face(CubeFace::UP), Color::W);
+    setFace(empty.face(CubeFace::LEFT), Color::O);
+    setFace(empty.face(CubeFace::FRONT), Color::G);
+    setFace(empty.face(CubeFace::RIGHT), Color::R);
+    setFace(empty.face(CubeFace::BACK), Color::B);
+    setFace(empty.face(CubeFace::DOWN), Color::Y);
     return empty;
 }
 
 State3::const_face State3::face(CubeFace f) const {
     auto offset = static_cast<size_t>(f);
-    return const_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return const_face(stickers_.data() + FACE_AREA * offset, (offset + 1) * FACE_AREA);
 }
 
 State3::ref_face State3::face(CubeFace f) {
     auto offset = static_cast<size_t>(f);
-    return ref_face(stickers_.data() + FACE_AREA * offset, (offset+1)*FACE_AREA);
+    return ref_face(stickers_.data() + FACE_AREA * offset, (offset + 1) * FACE_AREA);
 }
 State3::color_t State3::operator[](size_t index) const {
     return stickers_[index];
@@ -43,8 +42,7 @@ State3::color_t &State3::operator[](size_t index) {
 
 bool faceIsSolved(State3::const_face f) {
     return std::ranges::all_of(f,
-        [f](auto s) -> bool {return s==f[0];}
-    );
+        [f](auto s) -> bool { return s == f[0]; });
 }
 
 /// Determines, whether each face of the cube has stickers of the same color.
@@ -79,7 +77,7 @@ void printPadding(std::ostream &os) {
 void State3::printFaceRow(std::ostream &os, CubeFace face_, size_t index) const {
     const_face stickers = face(face_);
     for (int i = 0; i < 3; ++i) {
-        printShort(os, stickers[ index*3+i]);
+        printShort(os, stickers[index * 3 + i]);
     }
 }
 
@@ -108,7 +106,7 @@ void State3::print(std::ostream &os) const {
 }
 
 void State3::printStickers(std::ostream &os) const {
-    for (auto && s: stickers_) {
+    for (auto &&s: stickers_) {
         printShort(os, s);
     }
     os << std::endl;

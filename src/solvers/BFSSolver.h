@@ -34,6 +34,7 @@ private:
     BFSSolver() = default;
 
     std::vector<move_t> search(const State &state);
+
 public:
     /// Solves a SolvableState instance. \n
     /// Should only be called on a fresh instance \n
@@ -54,7 +55,6 @@ std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::retracePath(siz
         auto lastNode = moveQueue_[lastIndex];
         path.push_back(lastNode.lastMove);
         lastIndex = lastNode.parentNodeIndex;
-
     }
     std::ranges::reverse(path);
     return path;
@@ -64,7 +64,7 @@ template<SolvableState State>
 std::optional<typename State::move_t> BFSSolver<State>::initQueue(const State &initialState) {
     moveQueue_.emplace_back(initialState, static_cast<move_t>(0), 0); // set very first state
 
-    for (BFSNode<State> nextNode : SimpleMoveGenerator<State>(moveQueue_.front())) {
+    for (BFSNode<State> nextNode: SimpleMoveGenerator<State>(moveQueue_.front())) {
         nextNode.parentNodeIndex = head_;
         visited_.insert(nextNode.state);
         moveQueue_.emplace_back(std::move(nextNode));
@@ -79,9 +79,9 @@ std::optional<typename State::move_t> BFSSolver<State>::initQueue(const State &i
 }
 
 template<SolvableState State>
-std::vector<typename BFSSolver<State>::move_t>
-BFSSolver<State>::search(const State &state) {
-    if (state.isSolved()) return {};
+std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::search(const State &state) {
+    if (state.isSolved())
+        return {};
     visited_.insert(state);
     // in case we solve the whole cube during preparation of the first state layer
     auto oneMoveSolution = initQueue(state);
@@ -92,7 +92,7 @@ BFSSolver<State>::search(const State &state) {
     while (head_ < moveQueue_.size()) {
         const node_t &currState = moveQueue_[head_];
 
-        for (BFSNode<State> nextNode : SmartMoveGenerator<State>(currState)) {
+        for (BFSNode<State> nextNode: SmartMoveGenerator<State>(currState)) {
             // weird trick to check for occurence and insert at the same time
             if (!visited_.insert(nextNode.state).second) continue;
 
@@ -101,11 +101,9 @@ BFSSolver<State>::search(const State &state) {
 
             // check after enqueuing, so the retrace path contains the current node as well
             if (nextNode.state.isSolved())
-                return retracePath(moveQueue_.size()-1);
-
+                return retracePath(moveQueue_.size() - 1);
         }
         ++head_;
-
     }
     throw not_solvable("State is not solvable, most probably due to incorrect format");
 }
@@ -118,20 +116,20 @@ std::vector<typename BFSSolver<State>::move_t> BFSSolver<State>::solve(const Sta
 
 
 template<>
-inline Solution<typename State2::move_t> BFSSolver<State2>::getSolution(const State2& s) {
+inline Solution<typename State2::move_t> BFSSolver<State2>::getSolution(const State2 &s) {
     State2 copy = s;
     auto rotations = copy.normalize();
 
-    NCState2 fast {copy};
+    NCState2 fast{copy};
     BFSSolver<NCState2> solver;
     auto moves = solver.search(fast);
 
-    Solution solution {rotations, moves};
+    Solution solution{rotations, moves};
     return solution;
 }
 
 template<>
-inline Solution<typename State3::move_t> BFSSolver<State3>::getSolution(const State3& s) {
+inline Solution<typename State3::move_t> BFSSolver<State3>::getSolution(const State3 &s) {
 
     auto copy = s;
     auto rotations = copy.normalize();

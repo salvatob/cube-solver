@@ -203,7 +203,8 @@ void State3::rotateZ(size_t amount = 1) {
 
 
 void State3::makeRotation(RotationMove r) {
-    if (r == RotationMove::Identity) return;
+    if (r == RotationMove::Identity)
+        return;
     auto [dir, amount] = deconstructRotation(r);
     switch (dir) {
         case 0:

@@ -1,14 +1,14 @@
 #include "Move.h"
 
-#include <stdexcept>
 #include <iosfwd>
 #include <iostream>
+#include <stdexcept>
 
 
-std::ostream& operator<<(std::ostream& os, Color c) {
+std::ostream &operator<<(std::ostream &os, Color c) {
     switch (c) {
-        case Color::R:   return os << "Red";
-        case Color::G: return os << "Green";
+        case Color::R:  return os << "Red";
+        case Color::G:  return os << "Green";
         case Color::B:  return os << "Blue";
         case Color::O:  return os << "Orange";
         case Color::W:  return os << "White";
@@ -18,7 +18,7 @@ std::ostream& operator<<(std::ostream& os, Color c) {
 }
 
 
-std::ostream& printShort(std::ostream& os, Color c) {
+std::ostream &printShort(std::ostream &os, Color c) {
     switch (c) {
         case Color::R:  return os << "R";
         case Color::G:  return os << "G";
@@ -33,7 +33,8 @@ std::ostream& printShort(std::ostream& os, Color c) {
 
 std::ostream &operator<<(std::ostream &os, const RotationMove &m) {
     switch (m) {
-        case RotationMove::Identity: return os << "Identity";
+        case RotationMove::Identity:
+            return os << "Identity";
         case RotationMove::X:
             return os << "X";
         case RotationMove::X2:
@@ -56,7 +57,7 @@ std::ostream &operator<<(std::ostream &os, const RotationMove &m) {
     throw std::invalid_argument("Printing of an unsupported RotationMove value has been called");
 }
 
-std::ostream& operator <<(std::ostream& os, const Move2& m) {
+std::ostream &operator<<(std::ostream &os, const Move2 &m) {
     switch (m) {
         case Move2::R   : return os << "R";
         case Move2::R2  : return os << "R2";
@@ -78,7 +79,7 @@ std::ostream& operator <<(std::ostream& os, const Move2& m) {
 std::ostream &operator<<(std::ostream &os, const Move3 &m) {
     constexpr char LAYERS[] = "ULFRBD";
     auto raw = static_cast<std::underlying_type_t<Move3>>(m);
-    os << LAYERS[raw/3];
+    os << LAYERS[raw / 3];
 
     switch (raw % 3) {
         case 0: return os;

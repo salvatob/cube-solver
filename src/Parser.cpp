@@ -12,9 +12,7 @@ Color CubeParser::charToColor(char c) {
         case 'W':  return Color::W;
         case 'Y':  return Color::Y;
         default:
-            throw invalid_color (
-                std::format("Provided color {{{}}} is not valid. Only RGBOWY are valid color characters.", c)
-            );
+            throw invalid_color(
+                    std::format("Provided color {{{}}} is not valid. Only RGBOWY are valid color characters.", c));
     }
 }
-

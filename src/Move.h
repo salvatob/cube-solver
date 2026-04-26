@@ -30,8 +30,8 @@ enum class Color : std::uint8_t {
     O
 };
 
-std::ostream& operator<<(std::ostream& os, Color c);
-std::ostream& printShort(std::ostream& os, Color c);
+std::ostream &operator<<(std::ostream &os, Color c);
+std::ostream &printShort(std::ostream &os, Color c);
 
 constexpr Color bitsToColor(size_t bits) {
     assert(bits < 0b111);
@@ -53,8 +53,8 @@ enum class RotationMove : std::uint8_t {
     Z, Z2, Zp
 };
 
-std::ostream& operator<<(std::ostream& os, const RotationMove& m);
-std::ostream& operator<<(std::ostream& os, const Move2& m);
+std::ostream &operator<<(std::ostream &os, const RotationMove &m);
+std::ostream &operator<<(std::ostream &os, const Move2 &m);
 
 
 constexpr std::array POSSIBLE_2x2_MOVES = {
@@ -85,7 +85,6 @@ constexpr CubeFace layer(Move2 m) {
 }
 
 
-
 /// Enum representing all possible moves for a 3x3 cube
 enum class Move3 : std::uint8_t {
 // WARNING - DO NOT CHANGE ORDERING because of serialization
@@ -100,11 +99,10 @@ enum class Move3 : std::uint8_t {
 std::ostream &operator<<(std::ostream &os, const Move3 &m);
 
 
-
 /// Deconstructs a move into face/layer index, and how much to turn (1 means 90° clockwise...)
 constexpr std::tuple<uint8_t, uint8_t> deconstructMove(Move3 m) {
     auto i = static_cast<uint8_t>(m);
-    return {i/3,i%3+1};
+    return {i / 3, i % 3 + 1};
 }
 
 /// Deconstructs a rotationMove into direction index, and how much to turn (1 means 90° ...)
@@ -112,7 +110,7 @@ constexpr std::tuple<uint8_t, uint8_t> deconstructRotation(RotationMove r) {
     if (r == RotationMove::Identity)
         throw std::invalid_argument("deconstructRotation(RotationMove) - cannot destruct Identity rotation");
     auto i = static_cast<uint8_t>(r) - 1; // - 1 because first RotationMove is Identity
-    return {i/3,i%3+1};
+    return {i / 3, i % 3 + 1};
 }
 
 
@@ -165,7 +163,7 @@ constexpr Move3 parseMove<Move3>(const std::string_view str) {
 }
 
 constexpr size_t FILTERED_2x2_MOVES_SIZE = POSSIBLE_2x2_MOVES.size() - 3;
-constexpr uint8_t FILTERED_3x3_MOVES_SIZE = 18-3;
+constexpr uint8_t FILTERED_3x3_MOVES_SIZE = 18 - 3;
 
 namespace moveLookupSetup {
 
@@ -174,8 +172,8 @@ namespace moveLookupSetup {
         auto layerIndex = static_cast<size_t>(layer);
         std::array<Move3, FILTERED_3x3_MOVES_SIZE> moves{};
         for (int i = 0; i < FILTERED_3x3_MOVES_SIZE; ++i) {
-            if (i >= layerIndex*3)
-                moves[i] = static_cast<Move3>(i+3);
+            if (i >= layerIndex * 3)
+                moves[i] = static_cast<Move3>(i + 3);
             else
                 moves[i] = static_cast<Move3>(i);
         }
@@ -199,7 +197,7 @@ namespace moveLookupSetup {
 
         size_t i = 0;
         std::array<Move2, FILTERED_2x2_MOVES_SIZE> result{};
-        for (auto move : POSSIBLE_2x2_MOVES) {
+        for (auto move: POSSIBLE_2x2_MOVES) {
             if (layer(move) != forbiddenLayer) {
                 result[i++] = move;
             }
@@ -232,9 +230,9 @@ namespace moveLookupSetup {
     }
 
     inline constexpr std::array<Move3, 18> POSSIBLE_3X3_MOVES = generateAllMove3();
-}
+} // namespace moveLookupSetup
 
-constexpr const auto& getFilteredMoves(Move2 m) {
+constexpr const auto &getFilteredMoves(Move2 m) {
     auto l = layer(m);
     switch (l) {
         case CubeFace::RIGHT:   return moveLookupSetup::FILTERED_2x2_MOVES_LOOKUP[0];
@@ -245,23 +243,24 @@ constexpr const auto& getFilteredMoves(Move2 m) {
     }
 }
 
-/// Dereference a static lookup table for filtered moves. Deleted by default, must be explicitely implemented for each new type
-template <typename >
-constexpr size_t getFilteredMovesSize()=delete;
+/// Dereference a static lookup table for filtered moves. Deleted by default, must be explicitely implemented for each
+/// new type
+template<typename>
+constexpr size_t getFilteredMovesSize() = delete;
 
-template <>
+template<>
 constexpr size_t getFilteredMovesSize<Move2>() {
     return FILTERED_2x2_MOVES_SIZE;
 }
 
-template <>
+template<>
 constexpr size_t getFilteredMovesSize<Move3>() {
     return FILTERED_3x3_MOVES_SIZE;
 }
 
 
 /// Returns all moves, that would move a different layer that the move m
-constexpr const auto& getFilteredMoves(Move3 m) {
+constexpr const auto &getFilteredMoves(Move3 m) {
     auto [layerIndex, _] = deconstructMove(m);
     return moveLookupSetup::FILTERED_3x3_MOVES_LOOKUP[layerIndex];
 }
@@ -270,14 +269,14 @@ constexpr const auto& getFilteredMoves(Move3 m) {
 template <typename M>
 constexpr const auto& getAllMoves() = delete;
 
-template <>
-constexpr const auto& getAllMoves<Move2>() {
+template<>
+constexpr const auto &getAllMoves<Move2>() {
     return POSSIBLE_2x2_MOVES;
 }
 
-template <>
-constexpr const auto& getAllMoves<Move3>() {
-    return  moveLookupSetup::POSSIBLE_3X3_MOVES;
+template<>
+constexpr const auto &getAllMoves<Move3>() {
+    return moveLookupSetup::POSSIBLE_3X3_MOVES;
 }
 
 

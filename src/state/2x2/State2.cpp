@@ -16,7 +16,7 @@ State2::color_t &State2::operator[](size_t index) {
 
 void State2::rotateY() {
     spinFace(CubeFace::UP);
-    spinFace(CubeFace::DOWN,3);
+    spinFace(CubeFace::DOWN, 3);
 
     std::array<Color, FACE_AREA> temp = {};
     std::ranges::copy(face(CubeFace::LEFT), temp.begin());
@@ -29,7 +29,7 @@ void State2::rotateY() {
 
 void State2::rotateX() {
     spinFace(CubeFace::RIGHT);
-    spinFace(CubeFace::LEFT,3);
+    spinFace(CubeFace::LEFT, 3);
 
     std::array<Color, FACE_AREA> temp = {};
     std::ranges::copy(face(CubeFace::UP), temp.begin());
@@ -188,5 +188,4 @@ void State2::print(std::ostream &os) const {
     os << "     ";
     os << std::endl;
     os << std::endl;
-
 }

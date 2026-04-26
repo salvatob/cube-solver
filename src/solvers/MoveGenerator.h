@@ -48,7 +48,7 @@ protected:
         auto moves = derived.getMoves(initial_);
 
         size_t i = 0;
-        for (auto move : moves) {
+        for (auto move: moves) {
             auto newState = initial_.state;
             newState.makeMove(move);
 
@@ -68,7 +68,8 @@ public:
 
 
 template<SolvableState StateType>
-class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateType>, StateType, getAllMoves<typename StateType::move_t>().size()> {
+class SimpleMoveGenerator : public MoveGeneratorBase<SimpleMoveGenerator<StateType>, StateType,
+                                                     getAllMoves<typename StateType::move_t>().size()> {
 
     using Base = MoveGeneratorBase<SimpleMoveGenerator, StateType, getAllMoves<typename StateType::move_t>().size()>;
 
