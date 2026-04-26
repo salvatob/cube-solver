@@ -11,7 +11,7 @@
 
 
 
-
+/// Solver using a BFS algorithm to find solution for any SolvableState
 template<SolvableState State>
 class BFSSolver {
 public:

@@ -5,6 +5,8 @@
 #include "../state/2x2/NCState2.h"
 #include "../state/3x3/State3.h"
 
+
+/// Class used for encapsulation the State in BFSSolver internal methods
 template<SolvableState State>
 struct BFSNode {
     State state;
@@ -13,7 +15,14 @@ struct BFSNode {
 };
 
 
-/// Represents a class, that is able to generate new states from an initial one
+/** @brief Represents a class, that is able to generate new states from an initial one
+ *  Works as a iterator.
+ *  Intended usage is:
+ *  BFSNode<StateType> initial;
+ *  for (const auto& nextNode : RubiksMoveGenerator(initial)) {
+ *      handleNode(nextNode)
+ *  }
+*/
 template<typename Generator>
 concept RubiksMoveGenerator =
     requires { typename Generator::state_t; } &&

@@ -6,6 +6,7 @@
 #include <format>
 
 
+/// Class providing a static method for parsing a cube scramble/state into internal representation
 class CubeParser {
     static Color charToColor(char c);
 public:

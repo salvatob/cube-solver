@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <vector>
 
-
+/// Enum representing cube faces/layers
 enum class CubeFace {
     // Ordering is VERY important
     UP = 0,
@@ -18,6 +18,8 @@ enum class CubeFace {
     DOWN
 };
 
+
+/// Enum representing all colors of the cube stricker
 enum class Color : std::uint8_t {
     UNKNOWN = 0,
     R,
@@ -36,12 +38,14 @@ constexpr Color bitsToColor(size_t bits) {
     return static_cast<Color>(bits);
 }
 
+/// Enum representing all possible moves for a 2x2 cube
 enum class Move2 : std::uint8_t {
     R, R2, Rp,
     U, U2, Up,
     F, F2, Fp
 };
 
+/// Enum representing all possible moves for a 2x2 cube
 enum class RotationMove : std::uint8_t {
     Identity, // Identity must be first because it is the default value
     X, X2, Xp, // Do not change ordering
@@ -82,9 +86,9 @@ constexpr CubeFace layer(Move2 m) {
 
 
 
-
-// WARNING - DO NOT CHANGE ORDERING because of serialization
+/// Enum representing all possible moves for a 3x3 cube
 enum class Move3 : std::uint8_t {
+// WARNING - DO NOT CHANGE ORDERING because of serialization
     U, U2, Up,
     L, L2, Lp,
     F, F2, Fp,
@@ -113,12 +117,13 @@ constexpr std::tuple<uint8_t, uint8_t> deconstructRotation(RotationMove r) {
 
 
 // TODO I am pretty proud of this template magic
+/// Template method that parses the expected move from a string. Deleted by default, needs explicit type implementation
 template<typename MoveType>
-MoveType parseMove(std::string_view move) = delete;
+MoveType parseMove(const std::string_view move) = delete;
 
 
 template<>
-constexpr Move2 parseMove<Move2>(std::string_view move) {
+constexpr Move2 parseMove<Move2>(const std::string_view move) {
     if (move == "R") return Move2::R;
     if (move == "R2") return Move2::R2;
     if (move == "Rp" || move == "R'") return Move2::Rp;
@@ -188,9 +193,6 @@ namespace moveLookupSetup {
     constexpr auto FILTERED_3x3_MOVES_LOOKUP = make_lookup();
 
 
-
-
-
     /// Returns all moves, that would move different layer that m
     constexpr auto filteredMoves(Move2 m) {
         auto forbiddenLayer = layer(m);
@@ -209,7 +211,6 @@ namespace moveLookupSetup {
     constexpr auto withoutF = filteredMoves(Move2::F);
     static_assert(std::ranges::find(withoutF, Move2::F) == withoutF.end());
     static_assert(std::ranges::find(withoutF, Move2::R) != withoutF.end());
-
 
 
     constexpr std::array<std::array<Move2, FILTERED_2x2_MOVES_SIZE>, 3> FILTERED_2x2_MOVES_LOOKUP = [] {
@@ -244,6 +245,7 @@ constexpr const auto& getFilteredMoves(Move2 m) {
     }
 }
 
+/// Dereference a static lookup table for filtered moves. Deleted by default, must be explicitely implemented for each new type
 template <typename >
 constexpr size_t getFilteredMovesSize()=delete;
 
@@ -264,6 +266,7 @@ constexpr const auto& getFilteredMoves(Move3 m) {
     return moveLookupSetup::FILTERED_3x3_MOVES_LOOKUP[layerIndex];
 }
 
+/// Dereference a static lookup table for all possible moves. Deleted by default, must be explicitely implemented for each new type
 template <typename M>
 constexpr const auto& getAllMoves() = delete;
 

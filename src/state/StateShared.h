@@ -6,7 +6,6 @@
 #include "../Move.h"
 
 namespace StateShared {
-
     /// Requires a state to be able to be rotated
     template<typename S>
     concept NormalizableState = requires(const S &cs, S &s, const RotationMove rot) {
@@ -41,6 +40,7 @@ namespace StateShared {
     }
 } // namespace StateShared
 
+/// Requires the type has ostream << operator
 template<typename T>
 concept Printable = requires(std::ostream &os, const T &t) {
     { os << t } -> std::same_as<std::ostream &>;
@@ -67,6 +67,7 @@ std::ostream &operator<<(std::ostream &os, const Solution<Move> &s) {
     return os;
 }
 
+/// Ensures type has std::hash<T> implemented
 template<typename T>
 concept Hashable = requires(const T &cr) {
     { std::hash<T>{}(cr) } -> std::convertible_to<size_t>;
@@ -112,7 +113,7 @@ void executeMoves(State& s, std::string moves) {
     executeMoves(s, split);
 }
 
-
+/// Ensures the type is parsable from string
 template<typename State>
 concept ParsableState = requires(State &s, const State &cs, const size_t index, std::ostream& os) {
     typename State::color_t;
@@ -121,14 +122,7 @@ concept ParsableState = requires(State &s, const State &cs, const size_t index, 
 
     { s[index] } -> std::same_as<typename State::color_t &>;
     { cs[index] } -> std::same_as<typename State::color_t>;
-
-    // { cs.printStickers(os) } -> std::same_as<void>;
 };
-
-// template<ParsableState State>
-// void printStickers(const State &s, std::ostream& os = std::cout) {
-//
-// }
 
 
 #endif // CPPCLASS_STATESHARED_H
