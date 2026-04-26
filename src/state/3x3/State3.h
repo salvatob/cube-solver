@@ -47,6 +47,7 @@ public:
      static State3 initial();
 
     void print(std::ostream& os = std::cout) const;
+    void printStickers(std::ostream& os = std::cout) const;
     const_face face(CubeFace f) const;
     value_face face(CubeFace f);
     color_t operator[](size_t index) const;

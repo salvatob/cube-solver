@@ -106,3 +106,10 @@ void State3::print(std::ostream &os) const {
     }
     os << std::endl;
 }
+
+void State3::printStickers(std::ostream &os) const {
+    for (auto && s: stickers_) {
+        printShort(os, s);
+    }
+    os << std::endl;
+}
