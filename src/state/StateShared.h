@@ -2,9 +2,8 @@
 #define CPPCLASS_STATESHARED_H
 #include <concepts>
 #include <ostream>
-
+#include <ranges>
 #include "../Move.h"
-#include "2x2/State2Concept.h"
 
 namespace StateShared {
     template<typename S>

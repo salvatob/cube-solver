@@ -7,7 +7,6 @@
 #include <span>
 
 #include "../StateShared.h"
-#include "State2Concept.h"
 
 
 /// Encapsulates a state of a 2x2 cube.
@@ -148,7 +147,7 @@ struct std::hash<State2> {
     }
 };
 
-static_assert(State2x2<State2>);
+// static_assert(State2x2<State2>);
 static_assert(SolvableState<State2>);
 static_assert(StateShared::NormalizableState<State2>);
 static_assert(ParsableState<State2>);

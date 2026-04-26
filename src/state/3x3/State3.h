@@ -4,7 +4,6 @@
 #include <iostream>
 #include <span>
 #include "../../Move.h"
-#include "../2x2/State2Concept.h"
 #include "../StateShared.h"
 
 

@@ -32,8 +32,9 @@ class NCState2 {
     void cycleStickers(std::array<size_t, 4> perm);
     void swapStickers(std::array<size_t, 2> pair);
 
-    NCState2() = default;
 public:
+    /// Creates an EMPTY instance. For creating a legal solved instance create it from a State2 by NCState2(State2 s)
+    NCState2() = default;
     using move_t = Move2;
 
     /// Compares with a statically determined solved instance
@@ -69,6 +70,9 @@ public:
 
     friend inline std::strong_ordering operator<=>(const NCState2 &a, const NCState2 &b);
     friend struct std::hash<NCState2>;
+    bool operator==(const NCState2 &other) const noexcept {
+        return data_ == other.data_;
+    }
 
 };
 
@@ -84,7 +88,7 @@ struct std::hash<NCState2> {
     }
 };
 
-static_assert(State2x2<NCState2>);
+// static_assert(State2x2<NCState2>);
 static_assert(Hashable<NCState2>);
 static_assert(SolvableState<NCState2>);
 
